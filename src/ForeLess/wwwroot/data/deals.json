@@ -1,0 +1,93 @@
+[
+  {
+    "id": "golfnow-hot-deals",
+    "name": "Hot Deals",
+    "provider": "GolfNow",
+    "kind": "Deal marketplace",
+    "summary": "Discounted tee times that courses release on GolfNow, the largest tee time marketplace. Each round also earns GolfPass Points.",
+    "howToSave": "Search your area, then filter to Hot Deals. Discounts are biggest close to the tee time and at off-peak hours.",
+    "fees": "Booking fees can apply at checkout, and Hot Deals often have stricter cancellation rules. Read the terms before you pay.",
+    "url": "https://www.golfnow.com/hotdeals",
+    "sourceUrl": "https://www.golfnow.com/hotdeals",
+    "lastVerified": "2026-12-07",
+    "tags": [ "Discount tee times", "Rewards points" ]
+  },
+  {
+    "id": "teeoff-deal-times",
+    "name": "DEAL Times",
+    "provider": "TeeOff",
+    "kind": "Deal marketplace",
+    "summary": "TeeOff's discounted tee times, which come with weather protection. TeeOff says it charges no booking fees on any tee time.",
+    "howToSave": "Open DEAL Times and sort by Best Deals. Optional Tee Time Protection lets you cancel a DEAL Time up to one hour before play.",
+    "fees": "No booking fees, per TeeOff. Tee Time Protection is an optional paid add-on.",
+    "url": "https://www.teeoff.com/deal-times/search",
+    "sourceUrl": "https://blog.teeoff.com/faqs/",
+    "lastVerified": "2026-12-07",
+    "tags": [ "Discount tee times", "No booking fees", "Weather protection" ]
+  },
+  {
+    "id": "teeoff-promo-codes",
+    "name": "Promo codes and offers",
+    "provider": "TeeOff",
+    "kind": "Promo codes",
+    "summary": "TeeOff's own page of current promo codes and offers for tee time bookings.",
+    "howToSave": "Check this page before you pay. Codes usually apply only to DEAL Times and may have a minimum spend.",
+    "fees": "Free to use. Each code has its own rules and expiry date.",
+    "url": "https://www.teeoff.com/tee-times/promo-codes-and-offers",
+    "sourceUrl": "https://www.teeoff.com/tee-times/promo-codes-and-offers",
+    "lastVerified": "2026-12-07",
+    "tags": [ "Promo codes" ]
+  },
+  {
+    "id": "supreme-golf",
+    "name": "Tee time price comparison",
+    "provider": "Supreme Golf",
+    "kind": "Comparison site",
+    "summary": "A tee time search engine that lists times from GolfNow, TeeOff, Golf18 Network and other sellers side by side, so you can spot the cheapest seller for the same slot.",
+    "howToSave": "Search a course and date, then compare the same tee time across sellers before you book.",
+    "fees": "Supreme Golf says it doesn't add fees. You pay the seller's price, and the seller's own fees and cancellation rules apply.",
+    "url": "https://supremegolf.com",
+    "sourceUrl": "https://apps.apple.com/app/id909762897",
+    "lastVerified": "2026-12-07",
+    "tags": [ "Compares sellers", "No added fees" ]
+  },
+  {
+    "id": "golfpass",
+    "name": "GolfPass membership",
+    "provider": "GolfNow / GolfPass",
+    "kind": "Membership",
+    "summary": "A paid membership linked to GolfNow and TeeOff. Members get up to 12 fee-free bookings a year and a $10 promo code each month toward Hot Deals or DEAL Times.",
+    "howToSave": "Worth it if you book online often enough that the waived fees and monthly codes add up to more than the membership price.",
+    "fees": "Paid yearly membership. Check the current price and plan levels on the GolfPass page.",
+    "url": "https://golfnow.com/memberships/golfpass",
+    "sourceUrl": "https://golfnow.com/memberships/golfpass",
+    "lastVerified": "2026-12-07",
+    "tags": [ "Waived fees", "Monthly credits" ]
+  },
+  {
+    "id": "chronogolf",
+    "name": "Book direct with the course",
+    "provider": "Chronogolf by Lightspeed",
+    "kind": "Course booking",
+    "summary": "Many courses run their own tee sheet on Lightspeed (Chronogolf). Booking there goes straight to the course, and participating clubs post discounted tee times.",
+    "howToSave": "Follow your favorite courses in the Chronogolf app and watch for their discounted times and prepaid round packages.",
+    "fees": "Set by each course.",
+    "url": "https://www.chronogolf.com",
+    "sourceUrl": "https://apps.apple.com/us/app/id1268751136",
+    "lastVerified": "2026-12-07",
+    "tags": [ "Book direct", "Course specials" ]
+  },
+  {
+    "id": "course-direct-tips",
+    "name": "Ask the pro shop",
+    "provider": "Your local course",
+    "kind": "Course specials",
+    "summary": "Many of the best rates never reach the booking sites: twilight and super-twilight rates, 9-hole rates, resident or city cards, and senior, junior, student and military rates.",
+    "howToSave": "Join the course's email list or loyalty program, ask about resident cards at city and county courses, and play late afternoons or weekdays.",
+    "fees": "None. Some resident cards and loyalty programs charge a yearly fee.",
+    "url": "",
+    "sourceUrl": "",
+    "lastVerified": "2026-12-07",
+    "tags": [ "Twilight", "Resident rates", "Senior & military" ]
+  }
+]

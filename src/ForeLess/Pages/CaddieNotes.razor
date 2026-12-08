@@ -1,0 +1,88 @@
+@page "/caddie-notes"
+
+<PageTitle>Caddie Notes · Fore Less</PageTitle>
+
+<section class="page-head">
+    <p class="eyebrow">Caddie Notes</p>
+    <h1>Where the numbers come from</h1>
+    <p class="lede">
+        A good caddie never guesses the yardage. Here's exactly where Fore Less gets its data, what it can and
+        can't do, and how it treats your information.
+    </p>
+</section>
+
+<div class="notes-grid">
+    <section class="panel">
+        <h2>Data sources</h2>
+        <table class="scorecard-table sources">
+            <thead>
+                <tr><th scope="col">What</th><th scope="col">Source</th><th scope="col">How it's used</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Golf courses</td>
+                    <td><a href="https://wiki.openstreetmap.org/wiki/Tag:leisure%3Dgolf_course" target="_blank" rel="noopener">OpenStreetMap</a> via the <a href="https://wiki.openstreetmap.org/wiki/Overpass_API" target="_blank" rel="noopener">Overpass API</a></td>
+                    <td>Live search for courses near your ZIP code or across your state. Private, members-only and driving-range-only listings are left out.</td>
+                </tr>
+                <tr>
+                    <td>ZIP codes</td>
+                    <td><a href="https://docs.zippopotam.us/docs/getting-started/" target="_blank" rel="noopener">Zippopotam.us</a></td>
+                    <td>Turns a ZIP code into a city, state and map point.</td>
+                </tr>
+                <tr>
+                    <td>Rates and deals</td>
+                    <td>
+                        <a href="https://www.golfnow.com/hotdeals" target="_blank" rel="noopener">GolfNow</a>,
+                        <a href="https://www.teeoff.com/deal-times/search" target="_blank" rel="noopener">TeeOff</a>,
+                        <a href="https://supremegolf.com" target="_blank" rel="noopener">Supreme Golf</a>,
+                        <a href="https://www.chronogolf.com" target="_blank" rel="noopener">Chronogolf</a>
+                    </td>
+                    <td>Each course card links straight to that course on these sites, where the current prices live.</td>
+                </tr>
+                <tr>
+                    <td>Deal programs</td>
+                    <td>Each provider's own pages (linked on every card)</td>
+                    <td>Hand-checked summaries on Pro Shop Deals, each with the date it was last checked.</td>
+                </tr>
+                <tr>
+                    <td>Your rates</td>
+                    <td>You</td>
+                    <td>Prices you log on My Scorecard, ranked by price per hole.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="panel">
+        <h2>Why rates open on the booking sites</h2>
+        <p>
+            Tee time prices change by the hour, and the companies that sell them don't publish a free, open feed.
+            GolfNow offers an Affiliate API, but only to approved partners, and the terms of service that cover
+            GolfNow and TeeOff license their content for personal, non-commercial use. So instead of showing
+            numbers that could be stale or used without permission, Fore Less sends you to each seller's live
+            page for that course in one tap.
+        </p>
+        <p>
+            If the project is approved as a GolfNow or TeeOff partner, a small back-end service can feed real
+            tee times into the <strong>Live tee sheet</strong> panel. The README explains how to switch it on.
+        </p>
+    </section>
+
+    <section class="panel">
+        <h2>Fair warning on accuracy</h2>
+        <ul>
+            <li>Map data is written by volunteers. A course may be missing, closed or listed without its access type. "Access not listed" means call ahead.</li>
+            <li>Distances are straight-line miles from the center of your ZIP code, not driving distance.</li>
+            <li>Deals and memberships change. Always confirm the price, fees and cancellation rules before you pay.</li>
+        </ul>
+    </section>
+
+    <section class="panel">
+        <h2>Privacy</h2>
+        <p>
+            Fore Less has no accounts, ads or tracking. Your ZIP code is sent only to Zippopotam.us and a map point
+            to the Overpass API to run your search. Your scorecard is saved in this browser's local storage and
+            never leaves your device unless you export it.
+        </p>
+    </section>
+</div>

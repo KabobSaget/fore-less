@@ -1,0 +1,75 @@
+name: Build and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Repository name path for https://<user>.github.io/<repo>/.
+      # Using a custom domain or subdomain? Set a repository variable BASE_PATH to "/".
+      BASE_PATH: ${{ vars.BASE_PATH || format('/{0}/', github.event.repository.name) }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore
+        run: dotnet restore src/ForeLess/ForeLess.csproj
+
+      - name: Build (warnings shown, errors fail the run)
+        run: dotnet build src/ForeLess/ForeLess.csproj -c Release --no-restore --nologo
+
+      - name: Validate data files
+        run: python3 -c "import json; json.load(open('src/ForeLess/wwwroot/data/deals.json')); json.load(open('src/ForeLess/wwwroot/appsettings.json')); print('JSON OK')"
+
+      - name: Publish
+        run: dotnet publish src/ForeLess/ForeLess.csproj -c Release -o release --no-restore --nologo
+
+      - name: Prepare site for GitHub Pages
+        run: |
+          site=release/wwwroot
+          # Point the app at the right base path.
+          sed -i "s|<base href=\"/\" />|<base href=\"${BASE_PATH}\" />|" "$site/index.html"
+          grep -q "<base href=\"${BASE_PATH}\" />" "$site/index.html" || { echo "Base href was not set"; exit 1; }
+          # Deep links like /deals load the app instead of a GitHub 404 page.
+          cp "$site/index.html" "$site/404.html"
+          # Keep Jekyll from hiding the _framework folder.
+          touch "$site/.nojekyll"
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: release/wwwroot
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

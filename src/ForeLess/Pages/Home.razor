@@ -1,0 +1,420 @@
+@page "/"
+@implements IDisposable
+@inject GeoService Geo
+@inject CourseService Courses
+@inject ScorecardService Scorecard
+@inject LiveRatesService LiveRates
+@inject SearchState State
+@inject NavigationManager Nav
+
+<PageTitle>Fore Less · Cheaper tee times near you</PageTitle>
+
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Tee times for the frugal golfer</p>
+        <h1>Play more. Pay <em>fore</em> less.</h1>
+        <p class="lede">
+            Pick a state and ZIP code to find public courses near you, check each course's rates on the big
+            booking sites in one tap, and keep a scorecard of the best prices you find.
+        </p>
+    </div>
+
+    <form class="search-card" @onsubmit="SearchAsync" @onsubmit:preventDefault>
+        <h2 class="search-title">Find your tee box</h2>
+
+        <div class="field">
+            <label for="state">State</label>
+            <select id="state" @bind="stateCode">
+                <option value="">Choose a state…</option>
+                @foreach (var s in UsStates.All)
+                {
+                    <option value="@s.Code">@s.Name</option>
+                }
+            </select>
+        </div>
+
+        <div class="field-row">
+            <div class="field">
+                <label for="zip">ZIP code <span class="hint">(optional)</span></label>
+                <input id="zip" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code"
+                       placeholder="e.g. 92101" @bind="zip" @bind:event="oninput" />
+            </div>
+            <div class="field">
+                <label for="radius">Within</label>
+                <select id="radius" @bind="radius" disabled="@(string.IsNullOrWhiteSpace(zip))">
+                    <option value="5">5 miles</option>
+                    <option value="10">10 miles</option>
+                    <option value="25">25 miles</option>
+                    <option value="50">50 miles</option>
+                </select>
+            </div>
+        </div>
+
+        <p class="hint small">No ZIP code? We'll list public courses across the whole state.</p>
+
+        <button type="submit" class="btn btn-primary btn-block" disabled="@busy">
+            @(busy ? "Lining up the putt…" : "Tee it up")
+        </button>
+    </form>
+</section>
+
+<div aria-live="polite">
+    @if (error is not null)
+    {
+        <div class="alert alert-error" role="alert">@error</div>
+    }
+    @if (State.Notice is not null)
+    {
+        <div class="alert alert-info">@State.Notice</div>
+    }
+</div>
+
+@if (busy)
+{
+    <div class="loading" role="status">
+        <span class="ball" aria-hidden="true"></span>
+        <span>@loadingLine</span>
+    </div>
+}
+else if (State.HasSearched)
+{
+    <section class="results" aria-labelledby="results-title">
+        <div class="results-head">
+            <h2 id="results-title">@ResultsTitle</h2>
+            <label class="sort">
+                Sort by
+                <select @bind="State.SortBy" @bind:after="ApplySort">
+                    @if (State.Place is not null)
+                    {
+                        <option value="distance">Closest first</option>
+                    }
+                    <option value="rate">Lowest logged rate</option>
+                    <option value="name">Course name (A–Z)</option>
+                </select>
+            </label>
+        </div>
+
+        @if (State.Results.Count == 0)
+        {
+            <div class="panel empty">
+                <h3>Whiff!</h3>
+                <p>No public courses turned up here. Try a wider radius or a nearby ZIP code.</p>
+            </div>
+        }
+        else
+        {
+            <p class="hint">
+                Tap a booking site to see that course's current rates and deals there. Saw a good price?
+                Use <strong>Log a rate</strong> to add it to your scorecard so you can compare later.
+            </p>
+
+            <ol class="course-grid">
+                @foreach (var c in State.Results)
+                {
+                    <li class="course-card" @key="c.Id">
+                        <div class="card-top">
+                            <h3>@c.Name</h3>
+                            @if (c.DistanceMiles is double d)
+                            {
+                                <span class="distance">@Fmt.Miles(d)</span>
+                            }
+                        </div>
+
+                        <p class="meta">
+                            @c.Locality
+                            @if (c.Holes is not null)
+                            {
+                                <span> · @c.Holes</span>
+                            }
+                        </p>
+
+                        <div class="badges">
+                            <span class="badge @(c.IsMarkedPublic ? "badge-public" : "badge-unknown")"
+                                  title="@(c.IsMarkedPublic ? "Mapped as open to the public" : "Map data doesn't say. Call ahead to confirm public play.")">
+                                @c.AccessLabel
+                            </span>
+                            @if (lows.TryGetValue(c.Id, out var low))
+                            {
+                                <span class="badge badge-low">Your low card: @Fmt.Money(low.PricePerPlayer) · @low.Holes holes</span>
+                            }
+                        </div>
+
+                        <div class="compare">
+                            <span class="compare-label">Check rates on</span>
+                            <a href="@LinkBuilder.SiteSearch("golfnow.com", c)" target="_blank" rel="noopener">GolfNow</a>
+                            <a href="@LinkBuilder.SiteSearch("teeoff.com", c)" target="_blank" rel="noopener">TeeOff</a>
+                            <a href="@LinkBuilder.SiteSearch("supremegolf.com", c)" target="_blank" rel="noopener">Supreme Golf</a>
+                            <a href="@LinkBuilder.SiteSearch("chronogolf.com", c)" target="_blank" rel="noopener">Chronogolf</a>
+                        </div>
+
+                        <div class="card-actions">
+                            @if (LinkBuilder.SafeWebsite(c.Website) is string site)
+                            {
+                                <a class="btn btn-small" href="@site" target="_blank" rel="noopener">Course site</a>
+                            }
+                            <a class="btn btn-small btn-ghost" href="@LinkBuilder.Directions(c)" target="_blank" rel="noopener">Directions</a>
+                            <button type="button" class="btn btn-small btn-ghost" @onclick="() => LogRate(c)">Log a rate</button>
+                        </div>
+                    </li>
+                }
+            </ol>
+        }
+    </section>
+
+    @if (LiveRates.IsConfigured && State.Place is not null)
+    {
+        <section class="panel live" aria-labelledby="live-title">
+            <div class="results-head">
+                <h2 id="live-title">Live tee sheet</h2>
+                <label class="sort">
+                    Date
+                    <input type="date" @bind="liveDate" @bind:after="LoadLiveAsync" />
+                </label>
+            </div>
+
+            @if (liveError is not null)
+            {
+                <div class="alert alert-error">@liveError</div>
+            }
+            else if (liveOffers.Count == 0)
+            {
+                <p class="hint">No live tee times for that date yet.</p>
+            }
+            else
+            {
+                <div class="table-wrap">
+                    <table class="scorecard-table">
+                        <thead>
+                            <tr><th scope="col">Course</th><th scope="col">Time</th><th scope="col">Holes</th><th scope="col" class="num">Per player</th><th scope="col">Book</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var o in liveOffers)
+                            {
+                                <tr class="@(o.IsDeal ? "row-deal" : null)">
+                                    <td>@o.CourseName</td>
+                                    <td>@o.TeeTime.ToString("h:mm tt", CultureInfo.InvariantCulture)</td>
+                                    <td>@o.Holes</td>
+                                    <td class="num">@Fmt.Money(o.PricePerPlayer)</td>
+                                    <td><a href="@o.BookingUrl" target="_blank" rel="noopener">@o.Provider</a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+    }
+}
+else
+{
+    <section class="how">
+        <h2>How to shoot under par on green fees</h2>
+        <ol class="steps">
+            <li><strong>Find your courses.</strong> Search by state, or add a ZIP code to see what's closest.</li>
+            <li><strong>Compare the field.</strong> One tap opens each course on GolfNow, TeeOff, Supreme Golf and Chronogolf.</li>
+            <li><strong>Keep score.</strong> Log the rates you find and Fore Less ranks them, lowest first.</li>
+            <li><strong>Check the Pro Shop.</strong> Deal programs, memberships and money-saving tips live on <a href="deals">Pro Shop Deals</a>.</li>
+        </ol>
+    </section>
+}
+
+@code {
+    private static readonly string[] LoadingLines =
+    [
+        "Raking the bunkers…",
+        "Reading the green…",
+        "Checking the wind…",
+        "Asking the starter…",
+        "Replacing the divots…"
+    ];
+
+    private string stateCode = "";
+    private string zip = "";
+    private int radius = 25;
+    private bool busy;
+    private string? error;
+    private string loadingLine = LoadingLines[0];
+    private Dictionary<string, RateEntry> lows = new();
+    private CancellationTokenSource? cts;
+
+    private DateOnly liveDate = DateOnly.FromDateTime(DateTime.Today);
+    private List<TeeTimeOffer> liveOffers = [];
+    private string? liveError;
+
+    private string ResultsTitle
+    {
+        get
+        {
+            var count = State.Results.Count;
+            var noun = count == 1 ? "course" : "courses";
+            return State.Place is { } p
+                ? $"{count} {noun} within {State.RadiusMiles} miles of {p.City}, {p.StateCode} {p.Zip}"
+                : $"{count} {noun} in {UsStates.NameFor(State.StateCode)}";
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        stateCode = State.StateCode;
+        zip = State.Zip;
+        radius = State.RadiusMiles;
+        if (State.HasSearched)
+        {
+            await RefreshLowsAsync();
+        }
+    }
+
+    private async Task SearchAsync()
+    {
+        error = null;
+        State.Notice = null;
+        var zipText = (zip ?? "").Trim();
+
+        if (zipText.Length == 0 && string.IsNullOrEmpty(stateCode))
+        {
+            error = "Pick a state, enter a ZIP code, or both.";
+            return;
+        }
+        if (zipText.Length > 0 && !GeoService.IsValidZip(zipText))
+        {
+            error = "A ZIP code is five digits, like 92101.";
+            return;
+        }
+
+        cts?.Cancel();
+        cts?.Dispose();
+        cts = new CancellationTokenSource();
+        var ct = cts.Token;
+
+        busy = true;
+        loadingLine = LoadingLines[Random.Shared.Next(LoadingLines.Length)];
+
+        try
+        {
+            ZipPlace? place = null;
+            List<Course> found;
+
+            if (zipText.Length > 0)
+            {
+                place = await Geo.LookupZipAsync(zipText, ct);
+                if (place is null)
+                {
+                    error = $"We couldn't find ZIP code {zipText}. Double-check it and try again.";
+                    return;
+                }
+
+                if (!string.IsNullOrEmpty(stateCode) &&
+                    !string.Equals(stateCode, place.StateCode, StringComparison.OrdinalIgnoreCase))
+                {
+                    State.Notice = $"ZIP code {zipText} is in {place.StateName}, not {UsStates.NameFor(stateCode)}, " +
+                                   "so we searched around the ZIP code and switched the state to match.";
+                }
+                stateCode = place.StateCode;
+
+                found = (await Courses.FindNearAsync(place.Lat, place.Lon, radius, ct)).ToList();
+                foreach (var c in found)
+                {
+                    c.DistanceMiles = GeoService.DistanceMiles(place.Lat, place.Lon, c.Lat, c.Lon);
+                }
+            }
+            else
+            {
+                found = (await Courses.FindInStateAsync(stateCode, ct)).ToList();
+            }
+
+            State.StateCode = stateCode;
+            State.Zip = zipText;
+            State.RadiusMiles = radius;
+            State.Place = place;
+            State.Results = found;
+            State.HasSearched = true;
+            if (place is null && State.SortBy == "distance") State.SortBy = "name";
+            if (place is not null && State.SortBy == "name") State.SortBy = "distance";
+
+            await RefreshLowsAsync();
+            ApplySort();
+
+            if (LiveRates.IsConfigured && place is not null)
+            {
+                await LoadLiveAsync();
+            }
+        }
+        catch (TaskCanceledException) when (!ct.IsCancellationRequested)
+        {
+            error = "The search timed out. The course map server may be busy, so please try again.";
+        }
+        catch (OperationCanceledException)
+        {
+            // A newer search replaced this one.
+        }
+        catch (CourseLookupException ex)
+        {
+            error = ex.Message;
+        }
+        catch (HttpRequestException)
+        {
+            error = "We lost the connection to the course data. Check your internet and try again.";
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+
+    private async Task RefreshLowsAsync()
+    {
+        var map = new Dictionary<string, RateEntry>();
+        foreach (var c in State.Results)
+        {
+            var low = await Scorecard.LowestForAsync(c);
+            if (low is not null) map[c.Id] = low;
+        }
+        lows = map;
+    }
+
+    private void ApplySort()
+    {
+        IEnumerable<Course> sorted = State.SortBy switch
+        {
+            "name" => State.Results.OrderBy(c => c.Name, StringComparer.OrdinalIgnoreCase),
+            "rate" => State.Results
+                .OrderBy(c => lows.TryGetValue(c.Id, out var r) ? r.PricePerPlayer : decimal.MaxValue)
+                .ThenBy(c => c.DistanceMiles ?? double.MaxValue)
+                .ThenBy(c => c.Name, StringComparer.OrdinalIgnoreCase),
+            _ => State.Results
+                .OrderBy(c => c.DistanceMiles ?? double.MaxValue)
+                .ThenBy(c => c.Name, StringComparer.OrdinalIgnoreCase)
+        };
+        State.Results = sorted.ToList();
+    }
+
+    private async Task LoadLiveAsync()
+    {
+        liveError = null;
+        if (State.Place is not { } p) return;
+        try
+        {
+            liveOffers = (await LiveRates.GetAsync(p.Lat, p.Lon, State.RadiusMiles, liveDate))
+                .OrderBy(o => o.PricePerPlayer)
+                .ToList();
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
+        {
+            liveOffers = [];
+            liveError = "The live tee sheet isn't answering right now. The course list above still works.";
+        }
+    }
+
+    private void LogRate(Course c)
+    {
+        var url = $"scorecard?courseId={Uri.EscapeDataString(c.Id)}&course={Uri.EscapeDataString(c.Name)}";
+        if (!string.IsNullOrEmpty(State.Zip)) url += $"&zip={Uri.EscapeDataString(State.Zip)}";
+        Nav.NavigateTo(url);
+    }
+
+    public void Dispose()
+    {
+        cts?.Cancel();
+        cts?.Dispose();
+    }
+}

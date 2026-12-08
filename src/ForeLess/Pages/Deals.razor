@@ -1,0 +1,93 @@
+@page "/deals"
+@inject DealService DealsSvc
+
+<PageTitle>Pro Shop Deals · Fore Less</PageTitle>
+
+<section class="page-head">
+    <p class="eyebrow">Pro Shop Deals</p>
+    <h1>Specials, memberships and money-saving moves</h1>
+    <p class="lede">
+        Where golfers find cheaper rounds: deal marketplaces, a comparison site, a membership, booking direct, and
+        the specials your pro shop may not advertise. Each card says when we last checked it.
+    </p>
+</section>
+
+@if (deals is null && loadError is null)
+{
+    <div class="loading" role="status"><span class="ball" aria-hidden="true"></span><span>Stocking the shelves…</span></div>
+}
+else if (loadError is not null)
+{
+    <div class="alert alert-error" role="alert">@loadError</div>
+}
+else if (deals is not null)
+{
+    <div class="chips" role="group" aria-label="Filter deals">
+        <button type="button" class="chip @(filter is null ? "chip-on" : null)" aria-pressed="@(filter is null ? "true" : "false")" @onclick="() => filter = null">All</button>
+        @foreach (var kind in deals.Select(d => d.Kind).Distinct())
+        {
+            <button type="button" class="chip @(filter == kind ? "chip-on" : null)" aria-pressed="@(filter == kind ? "true" : "false")" @onclick="() => filter = kind">@kind</button>
+        }
+    </div>
+
+    <div class="deal-grid">
+        @foreach (var d in deals.Where(d => filter is null || d.Kind == filter))
+        {
+            <article class="deal-card" @key="d.Id">
+                <header>
+                    <p class="deal-kind">@d.Kind</p>
+                    <h2>@d.Provider <span class="deal-name">· @d.Name</span></h2>
+                </header>
+                <p>@d.Summary</p>
+                <dl>
+                    <dt>How to save</dt>
+                    <dd>@d.HowToSave</dd>
+                    <dt>Fees</dt>
+                    <dd>@d.Fees</dd>
+                </dl>
+                <div class="badges">
+                    @foreach (var t in d.Tags)
+                    {
+                        <span class="badge badge-tag">@t</span>
+                    }
+                </div>
+                <footer class="deal-foot">
+                    <span class="hint small">Checked @d.LastVerified</span>
+                    @if (!string.IsNullOrEmpty(d.Url))
+                    {
+                        <a class="btn btn-small" href="@d.Url" target="_blank" rel="noopener">Visit @d.Provider</a>
+                    }
+                </footer>
+            </article>
+        }
+    </div>
+
+    <section class="panel tips">
+        <h2>Caddie's tips for a lower green fee</h2>
+        <ul>
+            <li><strong>Go late.</strong> Twilight and super-twilight rates can cut the price a lot. Check the start time.</li>
+            <li><strong>Play nine.</strong> A 9-hole rate costs less up front when you're short on time, though per hole it can cost a little more than 18.</li>
+            <li><strong>Pick a weekday.</strong> Monday through Thursday rates usually beat Friday through Sunday.</li>
+            <li><strong>Compare price per hole.</strong> Your scorecard does this for you, so 9- and 18-hole rates line up fairly.</li>
+            <li><strong>Read the fine print.</strong> Check whether a cart is included, whether there's a booking fee, and the cancellation policy.</li>
+        </ul>
+    </section>
+}
+
+@code {
+    private IReadOnlyList<Deal>? deals;
+    private string? loadError;
+    private string? filter;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            deals = await DealsSvc.GetAllAsync();
+        }
+        catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException)
+        {
+            loadError = "The pro shop is closed for a moment. Please refresh the page.";
+        }
+    }
+}

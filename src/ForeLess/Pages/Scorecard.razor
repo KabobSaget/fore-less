@@ -1,0 +1,248 @@
+@page "/scorecard"
+@inject ScorecardService Scorecard
+@inject IJSRuntime JS
+
+<PageTitle>My Scorecard · Fore Less</PageTitle>
+
+<section class="page-head">
+    <p class="eyebrow">My Scorecard</p>
+    <h1>Every rate you've found, lowest first</h1>
+    <p class="lede">
+        Log the prices you see on booking sites or at the pro shop. Fore Less ranks them by price per hole, so
+        9- and 18-hole rates compare fairly. Your scorecard stays in this browser and is never uploaded.
+    </p>
+</section>
+
+<div class="scorecard-layout">
+    <form class="panel rate-form" @onsubmit="AddAsync" @onsubmit:preventDefault>
+        <h2>Log a rate</h2>
+
+        <div class="field">
+            <label for="course">Course</label>
+            <input id="course" type="text" maxlength="120" @bind="form.CourseName" placeholder="e.g. Torrey Pines South" />
+        </div>
+
+        <div class="field-row">
+            <div class="field">
+                <label for="date">Play date</label>
+                <input id="date" type="date" @bind="form.PlayDate" />
+            </div>
+            <div class="field">
+                <label for="time">Tee time</label>
+                <input id="time" type="time" @bind="form.TeeTime" />
+            </div>
+        </div>
+
+        <div class="field-row">
+            <div class="field">
+                <label for="price">Price per player ($)</label>
+                <input id="price" type="number" min="0" max="2000" step="0.01" @bind="form.PricePerPlayer" />
+            </div>
+            <div class="field">
+                <label for="holes">Holes</label>
+                <select id="holes" @bind="form.Holes">
+                    <option value="9">9</option>
+                    <option value="18">18</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="source">Where you saw it</label>
+            <select id="source" @bind="form.Source">
+                @foreach (var s in Sources)
+                {
+                    <option value="@s">@s</option>
+                }
+            </select>
+        </div>
+
+        <label class="check">
+            <input type="checkbox" @bind="form.CartIncluded" />
+            Cart included
+        </label>
+
+        <div class="field">
+            <label for="notes">Notes <span class="hint">(optional)</span></label>
+            <input id="notes" type="text" maxlength="200" @bind="form.Notes" placeholder="e.g. Twilight rate after 3 p.m." />
+        </div>
+
+        @if (formError is not null)
+        {
+            <div class="alert alert-error" role="alert">@formError</div>
+        }
+
+        <button type="submit" class="btn btn-primary btn-block">Add to scorecard</button>
+    </form>
+
+    <section class="panel">
+        <div class="results-head">
+            <h2>@CardTitle</h2>
+            @if (entries.Count > 0)
+            {
+                <div class="head-actions">
+                    <button type="button" class="btn btn-small btn-ghost" @onclick="ExportAsync">Export CSV</button>
+                    @if (confirmClear)
+                    {
+                        <button type="button" class="btn btn-small btn-danger" @onclick="ClearAsync">Yes, clear it all</button>
+                        <button type="button" class="btn btn-small btn-ghost" @onclick="() => confirmClear = false">Keep it</button>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn btn-small btn-ghost" @onclick="() => confirmClear = true">Clear card</button>
+                    }
+                </div>
+            }
+        </div>
+
+        @if (entries.Count == 0)
+        {
+            <div class="empty">
+                <h3>Blank card</h3>
+                <p>No rates yet. Find a course in the <a href="">Clubhouse</a>, check its price, then log it here.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table class="scorecard-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Course</th>
+                            <th scope="col">When</th>
+                            <th scope="col" class="num">Holes</th>
+                            <th scope="col" class="num">Per player</th>
+                            <th scope="col" class="num">Per hole</th>
+                            <th scope="col">Cart</th>
+                            <th scope="col">Source</th>
+                            <th scope="col"><span class="sr-only">Remove</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ var rank = 0; }
+                        @foreach (var e in Ranked)
+                        {
+                            rank++;
+                            <tr class="@(rank == 1 ? "row-best" : null)" @key="e.Id">
+                                <td class="num">@(rank == 1 ? "★" : rank.ToString(CultureInfo.InvariantCulture))</td>
+                                <td>
+                                    <span class="cell-strong">@e.CourseName</span>
+                                    @if (!string.IsNullOrWhiteSpace(e.Notes))
+                                    {
+                                        <span class="cell-note">@e.Notes</span>
+                                    }
+                                </td>
+                                <td class="nowrap">@e.PlayDate.ToString("MMM d", CultureInfo.InvariantCulture)@(string.IsNullOrEmpty(e.TeeTime) ? "" : $" · {FormatTime(e.TeeTime)}")</td>
+                                <td class="num">@e.Holes</td>
+                                <td class="num">@Fmt.Money(e.PricePerPlayer)</td>
+                                <td class="num">@Fmt.Money(e.PricePerHole)</td>
+                                <td>@(e.CartIncluded ? "Yes" : "No")</td>
+                                <td>@e.Source</td>
+                                <td>
+                                    <button type="button" class="icon-btn" aria-label="Remove @e.CourseName" @onclick="() => RemoveAsync(e.Id)">×</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="hint small">★ marks your low card: the cheapest price per hole you've logged.</p>
+        }
+    </section>
+</div>
+
+@code {
+    private static readonly string[] Sources =
+    [
+        "Course website", "Pro shop / phone", "GolfNow", "TeeOff", "Supreme Golf", "Chronogolf", "GolfPass", "Other"
+    ];
+
+    [SupplyParameterFromQuery(Name = "courseId")] public string? CourseId { get; set; }
+    [SupplyParameterFromQuery(Name = "course")] public string? CourseName { get; set; }
+    [SupplyParameterFromQuery(Name = "zip")] public string? Zip { get; set; }
+
+    private RateEntry form = new();
+    private List<RateEntry> entries = [];
+    private string? formError;
+    private bool confirmClear;
+
+    private IEnumerable<RateEntry> Ranked =>
+        entries.OrderBy(e => e.PricePerHole).ThenBy(e => e.PricePerPlayer).ThenBy(e => e.PlayDate);
+
+    private string CardTitle => entries.Count == 1 ? "1 rate logged" : $"{entries.Count} rates logged";
+
+    protected override async Task OnInitializedAsync()
+    {
+        entries = (await Scorecard.GetAllAsync()).ToList();
+        ResetForm();
+    }
+
+    private void ResetForm()
+    {
+        form = new RateEntry
+        {
+            CourseId = CourseId,
+            CourseName = CourseName ?? "",
+            Zip = GeoService.IsValidZip(Zip) ? Zip : null
+        };
+    }
+
+    private async Task AddAsync()
+    {
+        formError = null;
+        form.CourseName = (form.CourseName ?? "").Trim();
+
+        if (form.CourseName.Length == 0)
+        {
+            formError = "Which course? Add a course name.";
+            return;
+        }
+        if (form.PricePerPlayer <= 0 || form.PricePerPlayer > 2000)
+        {
+            formError = "Enter a price per player between $0.01 and $2,000.";
+            return;
+        }
+        if (form.Holes is not (9 or 18))
+        {
+            formError = "Choose 9 or 18 holes.";
+            return;
+        }
+
+        // A typed-in name that differs from the course we came from is a different course.
+        if (!string.Equals(form.CourseName, CourseName, StringComparison.OrdinalIgnoreCase)) form.CourseId = null;
+
+        form.Notes = string.IsNullOrWhiteSpace(form.Notes) ? null : form.Notes.Trim();
+        form.LoggedOn = DateTime.UtcNow;
+        await Scorecard.AddAsync(form);
+        entries = (await Scorecard.GetAllAsync()).ToList();
+
+        // Keep the course filled in so several tee times at one course are quick to log.
+        var keep = form;
+        form = new RateEntry { CourseId = keep.CourseId, CourseName = keep.CourseName, Zip = keep.Zip, PlayDate = keep.PlayDate, Holes = keep.Holes, Source = keep.Source };
+    }
+
+    private async Task RemoveAsync(Guid id)
+    {
+        await Scorecard.RemoveAsync(id);
+        entries = (await Scorecard.GetAllAsync()).ToList();
+    }
+
+    private async Task ClearAsync()
+    {
+        await Scorecard.ClearAsync();
+        entries = [];
+        confirmClear = false;
+    }
+
+    private async Task ExportAsync()
+    {
+        var csv = await Scorecard.ToCsvAsync();
+        await JS.InvokeVoidAsync("foreLess.downloadText", "fore-less-scorecard.csv", csv, "text/csv");
+    }
+
+    private static string FormatTime(string hhmm) =>
+        TimeOnly.TryParseExact(hhmm, "HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out var t)
+            ? t.ToString("h:mm tt", CultureInfo.InvariantCulture)
+            : hhmm;
+}

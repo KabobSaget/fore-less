@@ -1,0 +1,24 @@
+version: 2
+updates:
+  # .NET packages used by the Blazor app
+  - package-ecosystem: "nuget"
+    directory: "/src/ForeLess"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+    groups:
+      aspnetcore:
+        patterns:
+          - "Microsoft.AspNetCore.*"
+
+  # GitHub Actions used by the deploy workflow
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "dependencies"
