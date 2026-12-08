@@ -1,6 +1,6 @@
 # ⛳ Fore Less
 
-**Play more. Pay *fore* less.** Fore Less helps everyday golfers find public courses by state and ZIP code, compare each course's tee time rates across the big booking sites, and keep a scorecard of the cheapest rates they find.
+**Play more. Pay *For* less.** Fore Less helps everyday golfers find public courses by state and ZIP code, compare each course's tee time rates across the big booking sites, and keep a scorecard of the cheapest rates they find.
 
 Built with **C# and HTML** (Blazor WebAssembly on .NET 10) and hosted free on **GitHub Pages** at https://foreless.pixelpeaktools.com. It works in desktop browsers and on iPad, Android tablets, iPhone and Android phones, and can be added to a home screen like an app.
 
