@@ -15,7 +15,7 @@ public sealed class CourseService(HttpClient http)
     private static readonly string[] Endpoints =
     [
         "https://overpass-api.de/api/interpreter",
-        "https://overpass.kumi.systems/api/interpreter"
+        "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
     ];
 
     private static readonly HashSet<string> ClosedAccess =
@@ -51,7 +51,14 @@ public sealed class CourseService(HttpClient http)
                 if (!response.IsSuccessStatusCode)
                 {
                     lastError = new HttpRequestException($"Overpass returned {(int)response.StatusCode}.");
-                    continue; // 429 / 504 are common when the server is busy; try the mirror.
+                    continue; // 429 / 502 / 504 are common when the server is busy; try the mirror.
+                }
+
+                var mediaType = response.Content.Headers.ContentType?.MediaType ?? "";
+                if (!mediaType.Contains("json", StringComparison.OrdinalIgnoreCase))
+                {
+                    lastError = new HttpRequestException($"Overpass mirror answered with {mediaType}, not data.");
+                    continue; // Some mirrors answer with a web page when busy or moved.
                 }
 
                 var body = await response.Content.ReadFromJsonAsync<OverpassResponse>(cancellationToken: ct);
