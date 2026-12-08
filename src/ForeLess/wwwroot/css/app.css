@@ -152,7 +152,7 @@ a { color: var(--ink-2); text-underline-offset: 2px; }
 }
 .avatar + .avatar { margin-left: -12px; }
 .avatar svg { display: block; width: 100%; height: 100%; }
-.avatar-caption { margin: 0; max-width: 26ch; font-weight: 600; font-size: .95rem; color: var(--ink); line-height: 1.35; }
+.avatar-caption { margin: 0; max-width: 34ch; font-weight: 600; font-size: .95rem; color: var(--ink); line-height: 1.35; }
 
 /* ---------- Hero + search ---------- */
 .hero {
@@ -432,6 +432,11 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
   .course-card, .deal-card { transition: transform .15s ease, box-shadow .15s ease; }
   .course-card:hover, .deal-card:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(6, 35, 26, .6), 0 0 0 1px rgba(14, 59, 44, .1); }
   .footer a:hover { color: var(--sand); }
+}
+
+/* ---------- Leave the course scene in view below the hero (tablet and up) ---------- */
+@media (min-width: 761px) {
+  .hero { min-height: calc(clamp(440px, 40vw, 560px) - 3.5rem); margin-bottom: 1.25rem; }
 }
 
 /* ---------- Large desktop ---------- */
