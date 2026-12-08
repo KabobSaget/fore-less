@@ -1,5 +1,5 @@
 @* Decorative golf-hole backdrop behind the top of every page: sky, tree line, rolling fairway,
-   cart path, golf carts, bunker and green with flag. Original artwork. *@
+   cart path, golf carts with bags, a stand bag, bunker and green with flag. Original artwork. *@
 <div class="scene" aria-hidden="true">
     <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" focusable="false">
         <defs>
@@ -17,17 +17,76 @@
                 <stop offset="1" stop-color="#fff8d8" stop-opacity="0" />
             </radialGradient>
 
-            @* Golf cart, side view, facing right. Wheels touch y=0. *@
+            @* Golf bag (stand bag with headcovers and irons). Bottom centre at (0,0). *@
+            <g id="bag">
+                <path d="M-1 -58 L-3 -79 M2 -58 L3 -80 M5 -58 L9 -76 M7 -58 L12 -73" stroke="#b9c0bc" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M8 -77 l5 -1 l1.6 3.4 l-5.2 .8 z M11 -74 l5 -1 l1.4 3.2 l-5 .8 z" fill="#d9dedb" stroke="#9aa39e" stroke-width=".5" />
+                <ellipse cx="-4" cy="-81" rx="5.2" ry="6" fill="var(--cover)" />
+                <path d="M-8.6 -79 q4.6 3 9.2 0" fill="none" stroke="#fbf8ef" stroke-width="1.4" opacity=".85" />
+                <circle cx="-4" cy="-87.5" r="1.8" fill="#fbf8ef" />
+                <ellipse cx="3.5" cy="-82" rx="4.4" ry="5" fill="var(--cover2)" />
+                <path d="M-8.5 -50 Q-8.5 -55 -4 -55 H4 Q8.5 -55 8.5 -50 V-5 Q8.5 0 4 0 H-4 Q-8.5 0 -8.5 -5 Z" fill="var(--bag)" />
+                <path d="M3 -55 H4 Q8.5 -55 8.5 -50 V-5 Q8.5 0 4 0 H3 Z" fill="#000" opacity=".12" />
+                <rect x="-9.5" y="-60" width="19" height="8" rx="3.5" fill="var(--bag-trim)" />
+                <rect x="-9.5" y="-60" width="19" height="2.4" rx="1.2" fill="#fff" opacity=".25" />
+                <rect x="-8.5" y="-46" width="17" height="2.6" fill="#fbf8ef" opacity=".9" />
+                <rect x="-6.5" y="-38" width="9" height="22" rx="3.5" fill="var(--bag-trim)" />
+                <path d="M-5 -35 V-19" stroke="#fbf8ef" stroke-width=".7" opacity=".7" />
+                <rect x="3" y="-30" width="4.5" height="12" rx="2" fill="var(--bag-trim)" opacity=".8" />
+                <path d="M-8.5 -36 C-13 -34 -13 -22 -8.5 -20" fill="none" stroke="#2b2f2d" stroke-width="1.6" />
+                <rect x="-9" y="-7" width="18" height="7" rx="2.5" fill="var(--bag-trim)" />
+            </g>
+
+            @* Golf cart, side view facing right. Ground at y=0, about 112 long. *@
             <g id="cart">
-                <rect x="6" y="-58" width="62" height="5" rx="2.5" fill="var(--roof)" />
-                <rect x="10" y="-54" width="3" height="34" fill="#9aa39e" />
-                <rect x="61" y="-54" width="3" height="40" fill="#9aa39e" />
-                <path d="M2 -22 H52 L66 -14 L74 -14 L76 -6 H2 Z" fill="var(--body)" />
-                <rect x="14" y="-34" width="20" height="12" rx="3" fill="#2f3a35" />
-                <rect x="0" y="-44" width="10" height="26" rx="3" fill="var(--bagcart)" />
-                <path d="M2 -46 l-2 -7 M5 -46 l0 -8 M8 -46 l2 -7" stroke="#3a3a3a" stroke-width="1.6" stroke-linecap="round" />
-                <circle cx="16" cy="-6" r="7.5" fill="#1f2724" /><circle cx="16" cy="-6" r="3" fill="#c9cfcb" />
-                <circle cx="62" cy="-6" r="7.5" fill="#1f2724" /><circle cx="62" cy="-6" r="3" fill="#c9cfcb" />
+                <ellipse cx="58" cy="0.5" rx="58" ry="3.5" fill="#173d29" opacity=".28" />
+                @* Bag strapped in the rear well *@
+                <g transform="translate(14 -14) rotate(-8)"><use href="#bag" /></g>
+                @* Canopy posts and windshield *@
+                <path d="M20 -83 L23 -34" stroke="#8e9893" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M98 -83 L90 -40" stroke="#8e9893" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M96.5 -82 L88.5 -41 L93 -40.5 L101 -81.5 Z" fill="#cfe7f2" opacity=".55" />
+                @* Roof *@
+                <path d="M12 -84 Q58 -92 106 -85 L106 -80.5 Q58 -87 12 -80 Z" fill="var(--roof)" />
+                <path d="M12 -80 Q58 -87 106 -80.5 L106 -79 Q58 -85 12 -78.5 Z" fill="#000" opacity=".25" />
+                @* Seat back and cushion *@
+                <rect x="30" y="-60" width="9" height="25" rx="3.5" fill="#2b2f2d" />
+                <rect x="31" y="-40" width="38" height="8" rx="3.5" fill="#2b2f2d" />
+                <rect x="33" y="-39" width="34" height="2" rx="1" fill="#4a514d" />
+                @* Steering column and wheel *@
+                <path d="M83 -36 L74 -55" stroke="#2b2f2d" stroke-width="2.4" stroke-linecap="round" />
+                <ellipse cx="73" cy="-56" rx="7.5" ry="2.6" fill="none" stroke="#1f2321" stroke-width="2.2" transform="rotate(-24 73 -56)" />
+                @* Body: rear deck, rocker and front cowl *@
+                <path d="M4 -30 H82 L88 -42 Q100 -45 107 -36 L112 -26 Q113 -22 111 -19 L109 -11 Q108 -8 104 -8 H9 Q4 -8 4 -13 Z" fill="var(--body)" />
+                <path d="M88 -42 Q100 -45 107 -36 L112 -26 L84 -30 Z" fill="var(--body-dark)" />
+                <path d="M4 -16 H111 L109 -11 Q108 -8 104 -8 H9 Q4 -8 4 -13 Z" fill="var(--body-dark)" />
+                <rect x="30" y="-28" width="52" height="2.4" rx="1.2" fill="#000" opacity=".12" />
+                <ellipse cx="108.5" cy="-29" rx="2.4" ry="3" fill="#fff6c8" stroke="#c9b86a" stroke-width=".6" />
+                <rect x="100" y="-21" width="10" height="3" rx="1.5" fill="#2b2f2d" />
+                @* Wheel wells, tyres and hubs *@
+                <circle cx="24" cy="-10" r="13" fill="#141816" opacity=".55" />
+                <circle cx="94" cy="-10" r="13" fill="#141816" opacity=".55" />
+                <g>
+                    <circle cx="24" cy="-10" r="10" fill="#1c1f1e" />
+                    <circle cx="24" cy="-10" r="8.6" fill="none" stroke="#323735" stroke-width="1.6" stroke-dasharray="2 1.6" />
+                    <circle cx="24" cy="-10" r="5.2" fill="#c7cdc9" />
+                    <circle cx="24" cy="-10" r="1.8" fill="#7d8581" />
+                    <path d="M24 -14 V-6 M20 -10 H28" stroke="#9aa39e" stroke-width=".9" />
+                </g>
+                <g>
+                    <circle cx="94" cy="-10" r="10" fill="#1c1f1e" />
+                    <circle cx="94" cy="-10" r="8.6" fill="none" stroke="#323735" stroke-width="1.6" stroke-dasharray="2 1.6" />
+                    <circle cx="94" cy="-10" r="5.2" fill="#c7cdc9" />
+                    <circle cx="94" cy="-10" r="1.8" fill="#7d8581" />
+                    <path d="M94 -14 V-6 M90 -10 H98" stroke="#9aa39e" stroke-width=".9" />
+                </g>
+            </g>
+
+            @* Stand bag with its legs out. *@
+            <g id="stand-bag">
+                <path d="M-3 -36 L-14 0 M1 -36 L-7 0" stroke="#6c7570" stroke-width="1.8" stroke-linecap="round" />
+                <g transform="rotate(10 0 0)"><use href="#bag" /></g>
+                <ellipse cx="-4" cy="0.5" rx="14" ry="2.2" fill="#173d29" opacity=".25" />
             </g>
         </defs>
 
@@ -54,9 +113,9 @@
         <path d="M-20 444 C160 420 320 404 470 404 C600 404 700 400 860 394 C1040 387 1250 386 1460 380" fill="none" stroke="#e4dbbf" stroke-width="15" stroke-linecap="round" />
 
         @* Parked cart beside the path *@
-        <g transform="translate(560 406)" style="--body:#f4efe1;--roof:#0e3b2c;--bagcart:#e0503d"><use href="#cart" /></g>
+        <g transform="translate(520 414) scale(.78)" style="--body:#f4f1e8;--body-dark:#d9d4c4;--roof:#1f4d36;--bag:#1f3b5c;--bag-trim:#c8102e;--cover:#c8102e;--cover2:#1f3b5c"><use href="#cart" /></g>
         @* Second cart further down the path *@
-        <g transform="translate(1040 390) scale(.9)" style="--body:#ffffff;--roof:#e0503d;--bagcart:#2f6fb2"><use href="#cart" /></g>
+        <g transform="translate(1030 394) scale(.62)" style="--body:#ffffff;--body-dark:#dfe3e1;--roof:#2b2f2d;--bag:#2b2f2d;--bag-trim:#f2c14e;--cover:#f2c14e;--cover2:#4a514d"><use href="#cart" /></g>
 
         @* Bunker *@
         <path fill="#ead9a8" d="M240 470 C280 450 380 448 420 462 C450 472 440 490 400 494 C340 500 270 496 246 488 C228 482 228 476 240 470Z" />
@@ -69,6 +128,8 @@
         <rect x="829" y="278" width="5" height="158" rx="2.5" fill="#f4efe1" />
         <path fill="#e0503d" d="M834 278 C860 282 878 292 906 288 L888 308 L906 328 C878 332 860 322 834 318Z" />
         <circle cx="806" cy="440" r="5.5" fill="#ffffff" />
+        @* Stand bag waiting beside the green *@
+        <g transform="translate(990 452) scale(.9)" style="--bag:#ffffff;--bag-trim:#1f4d36;--cover:#1f4d36;--cover2:#c8102e"><use href="#stand-bag" /></g>
 
         @* Foreground rough blends into the page background *@
         <path fill="#2f7a48" d="M0 496 C260 482 520 488 760 494 C1000 500 1220 486 1440 490 V520 H0Z" />
