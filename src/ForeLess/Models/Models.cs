@@ -60,7 +60,7 @@ public sealed class RateEntry
     public string CourseName { get; set; } = "";
     public string? Zip { get; set; }
     public DateOnly PlayDate { get; set; } = DateOnly.FromDateTime(DateTime.Today);
-    public string TeeTime { get; set; } = "";
+    public TimeOnly? TeeTime { get; set; }
     public decimal PricePerPlayer { get; set; }
     public int Holes { get; set; } = 18;
     public bool CartIncluded { get; set; }

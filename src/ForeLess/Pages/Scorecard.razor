@@ -133,7 +133,7 @@
                                         <span class="cell-note">@e.Notes</span>
                                     }
                                 </td>
-                                <td class="nowrap">@e.PlayDate.ToString("MMM d", CultureInfo.InvariantCulture)@(string.IsNullOrEmpty(e.TeeTime) ? "" : $" · {FormatTime(e.TeeTime)}")</td>
+                                <td class="nowrap">@e.PlayDate.ToString("MMM d", CultureInfo.InvariantCulture)@(e.TeeTime is TimeOnly t ? " · " + t.ToString("h:mm tt", CultureInfo.InvariantCulture) : "")</td>
                                 <td class="num">@e.Holes</td>
                                 <td class="num">@Fmt.Money(e.PricePerPlayer)</td>
                                 <td class="num">@Fmt.Money(e.PricePerHole)</td>
@@ -240,9 +240,4 @@
         var csv = await Rates.ToCsvAsync();
         await JS.InvokeVoidAsync("foreLess.downloadText", "fore-less-scorecard.csv", csv, "text/csv");
     }
-
-    private static string FormatTime(string hhmm) =>
-        TimeOnly.TryParseExact(hhmm, "HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out var t)
-            ? t.ToString("h:mm tt", CultureInfo.InvariantCulture)
-            : hhmm;
 }

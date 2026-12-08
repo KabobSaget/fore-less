@@ -96,7 +96,7 @@ public sealed class ScorecardService(IJSRuntime js)
         {
             sb.AppendLine(string.Join(",",
                 Csv(e.CourseName), Csv(e.Zip), e.PlayDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-                Csv(e.TeeTime), e.PricePerPlayer.ToString("0.00", CultureInfo.InvariantCulture),
+                e.TeeTime?.ToString("h:mm tt", CultureInfo.InvariantCulture) ?? "", e.PricePerPlayer.ToString("0.00", CultureInfo.InvariantCulture),
                 e.Holes.ToString(CultureInfo.InvariantCulture),
                 e.PricePerHole.ToString("0.00", CultureInfo.InvariantCulture),
                 e.CartIncluded ? "Yes" : "No", Csv(e.Source), Csv(e.Notes)));
