@@ -1,5 +1,5 @@
 @page "/scorecard"
-@inject ScorecardService Scorecard
+@inject ScorecardService Rates
 @inject IJSRuntime JS
 
 <PageTitle>My Scorecard · Fore Less</PageTitle>
@@ -174,7 +174,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        entries = (await Scorecard.GetAllAsync()).ToList();
+        entries = (await Rates.GetAllAsync()).ToList();
         ResetForm();
     }
 
@@ -214,8 +214,8 @@
 
         form.Notes = string.IsNullOrWhiteSpace(form.Notes) ? null : form.Notes.Trim();
         form.LoggedOn = DateTime.UtcNow;
-        await Scorecard.AddAsync(form);
-        entries = (await Scorecard.GetAllAsync()).ToList();
+        await Rates.AddAsync(form);
+        entries = (await Rates.GetAllAsync()).ToList();
 
         // Keep the course filled in so several tee times at one course are quick to log.
         var keep = form;
@@ -224,20 +224,20 @@
 
     private async Task RemoveAsync(Guid id)
     {
-        await Scorecard.RemoveAsync(id);
-        entries = (await Scorecard.GetAllAsync()).ToList();
+        await Rates.RemoveAsync(id);
+        entries = (await Rates.GetAllAsync()).ToList();
     }
 
     private async Task ClearAsync()
     {
-        await Scorecard.ClearAsync();
+        await Rates.ClearAsync();
         entries = [];
         confirmClear = false;
     }
 
     private async Task ExportAsync()
     {
-        var csv = await Scorecard.ToCsvAsync();
+        var csv = await Rates.ToCsvAsync();
         await JS.InvokeVoidAsync("foreLess.downloadText", "fore-less-scorecard.csv", csv, "text/csv");
     }
 
