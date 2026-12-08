@@ -86,13 +86,13 @@ a { color: var(--ink-2); text-underline-offset: 2px; }
 }
 .brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--chalk); text-decoration: none; min-height: var(--tap); }
 .brand-mark { width: 42px; height: 42px; flex: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
-.brand-text { font-family: var(--display); font-size: 1.7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1; }
+.brand-text { white-space: nowrap; font-family: var(--display); font-size: 1.7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1; }
 .brand-accent { color: #7fd497; }
 
 .nav { display: flex; gap: .3rem; }
 .nav-link {
   display: inline-flex; align-items: center; gap: .45rem;
-  min-height: var(--tap); padding: .45rem .85rem;
+  min-height: var(--tap); padding: .45rem .85rem; white-space: nowrap;
   color: var(--chalk); text-decoration: none; border-radius: 999px;
   font-family: var(--display); font-size: .98rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
   border: 1px solid transparent;
@@ -436,9 +436,42 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
 /* ---------- Tablet portrait (iPad, iPad mini, Android tablets) ---------- */
 @media (max-width: 900px) {
   .nav-long { display: none; }
-  .nav-link { padding: .45rem .7rem; }
+  .nav-link { padding: .45rem .65rem; }
   .brand-text { font-size: 1.5rem; }
   .notes-grid { grid-template-columns: 1fr; }
+
+  /* Tables turn into stacked cards on tablets and phones */
+  .stack-table thead { display: none; }
+  .stack-table, .stack-table tbody, .stack-table tr, .stack-table td { display: block; width: 100%; }
+  .stack-table tr {
+    position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm);
+    padding: .6rem .75rem; margin-bottom: .6rem;
+  }
+  .card-list .stack-table tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .card-list .stack-table tr { margin-bottom: 0; }
+  .stack-table tbody tr:nth-child(even) td, .stack-table .row-best td { background: transparent !important; }
+  .stack-table .row-best { background: #fff6dd; border-color: var(--gold); }
+  .stack-table td {
+    display: flex; justify-content: space-between; gap: 1rem;
+    border: 0; padding: .25rem 0; text-align: right;
+  }
+  .stack-table td::before { content: attr(data-label); font-weight: 700; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; text-align: left; }
+  .stack-table td.num { text-align: right; }
+  .stack-table td[data-label=""]::before, .stack-table td.cell-rank::before { content: none; }
+  .stack-table td.cell-rank { position: absolute; top: .55rem; left: .75rem; width: auto; padding: 0; font-weight: 700; }
+  .stack-table td.cell-course { display: block; text-align: left; padding-right: 2.5rem; }
+  .stack-table td.cell-course::before { content: none; }
+  .stack-table td.cell-remove { position: absolute; top: .35rem; right: .35rem; width: auto; padding: 0; }
+  .sources.stack-table td { display: block; text-align: left; }
+  .sources.stack-table td::before { display: block; margin-bottom: .15rem; }
+  .sources.stack-table td:first-child { font-family: var(--display); font-size: 1.05rem; color: var(--ink); }
+  .sources.stack-table td:first-child::before { content: none; }
+  .stack-table .cell-course { padding-left: 0; }
+  .card-list .stack-table .cell-course { padding-left: 1.6rem; }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .nav .icon { display: none; }
 }
 
 @media (max-width: 760px) {
@@ -484,48 +517,28 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
   .lede { font-size: 1rem; }
 
   .sheet { padding: 1.1rem .9rem; }
+  .card-list .stack-table tbody { display: block; }
+  .card-list .stack-table tr { margin-bottom: .6rem; }
   .sort { width: 100%; justify-content: space-between; }
   .sort select, .sort input { flex: 1; min-width: 0; }
   .course-grid, .deal-grid { grid-template-columns: 1fr; }
-  .card-actions .btn { font-size: .78rem; }
+  .card-actions .btn { font-size: .74rem; letter-spacing: .03em; padding-left: .25rem; padding-right: .25rem; }
   .deal-foot .btn { width: 100%; }
   .rate-form-grid { grid-template-columns: 1fr; }
   .head-actions { width: 100%; }
   .head-actions .btn { flex: 1; }
 
-  /* Scorecard table turns into stacked cards */
-  .stack-table thead { display: none; }
-  .stack-table, .stack-table tbody, .stack-table tr, .stack-table td { display: block; width: 100%; }
-  .stack-table tr {
-    position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm);
-    padding: .6rem .75rem; margin-bottom: .6rem;
-  }
-  .stack-table tbody tr:nth-child(even) td, .stack-table .row-best td { background: transparent !important; }
-  .stack-table .row-best { background: #fff6dd; border-color: var(--gold); }
-  .stack-table td {
-    display: flex; justify-content: space-between; gap: 1rem;
-    border: 0; padding: .25rem 0; text-align: right;
-  }
-  .stack-table td::before { content: attr(data-label); font-weight: 700; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; text-align: left; }
-  .stack-table td.num { text-align: right; }
-  .stack-table td[data-label=""]::before, .stack-table td.cell-rank::before { content: none; }
-  .stack-table td.cell-rank { position: absolute; top: .55rem; left: .75rem; width: auto; padding: 0; font-weight: 700; }
-  .stack-table td.cell-course { display: block; text-align: left; padding-right: 2.5rem; }
-  .stack-table td.cell-course::before { content: none; }
-  .stack-table td.cell-remove { position: absolute; top: .35rem; right: .35rem; width: auto; padding: 0; }
-  .sources.stack-table td { display: block; text-align: left; }
-  .sources.stack-table td::before { display: block; margin-bottom: .15rem; }
-  .sources.stack-table td:first-child { font-family: var(--display); font-size: 1.05rem; color: var(--ink); }
-  .sources.stack-table td:first-child::before { content: none; }
-  .stack-table .cell-course { padding-left: 0; }
-  .card-list .stack-table .cell-course { padding-left: 1.6rem; }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 340px) {
   .field-row { grid-template-columns: 1fr; gap: 0; }
   .site-chips { grid-template-columns: 1fr; }
   .card-actions { grid-template-columns: 1fr 1fr; }
   .card-actions .btn:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 400px) {
+  .card-actions .btn .icon { display: none; }
 }
 
 /* Touch devices: roomier targets */
