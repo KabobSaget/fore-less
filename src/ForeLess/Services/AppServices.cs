@@ -202,7 +202,7 @@ public static class LinkBuilder
     {
         if (SafeWebsite(course.Website) is string site && Uri.TryCreate(site, UriKind.Absolute, out var uri))
         {
-            return Google($"site:{uri.Host} specials OR deals OR twilight OR promotions");
+            return Google($"site:{uri.Host} {course.Name} specials OR deals OR twilight OR promotions");
         }
         return Google($"\"{course.Name}\" {Where(course)} golf specials deals".Replace("  ", " "));
     }
