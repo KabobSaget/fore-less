@@ -42,35 +42,42 @@ public sealed class CourseService(HttpClient http)
     {
         Exception? lastError = null;
 
-        foreach (var endpoint in Endpoints)
+        // Public Overpass servers are often busy for a few seconds at a time,
+        // so try every server, wait briefly, and go round again.
+        for (var round = 0; round < 3; round++)
         {
-            try
-            {
-                using var content = new FormUrlEncodedContent(new Dictionary<string, string> { ["data"] = query });
-                using var response = await http.PostAsync(endpoint, content, ct);
-                if (!response.IsSuccessStatusCode)
-                {
-                    lastError = new HttpRequestException($"Overpass returned {(int)response.StatusCode}.");
-                    continue; // 429 / 502 / 504 are common when the server is busy; try the mirror.
-                }
+            if (round > 0) await Task.Delay(TimeSpan.FromSeconds(2 * round), ct);
 
-                var mediaType = response.Content.Headers.ContentType?.MediaType ?? "";
-                if (!mediaType.Contains("json", StringComparison.OrdinalIgnoreCase))
+            foreach (var endpoint in Endpoints)
+            {
+                try
                 {
-                    lastError = new HttpRequestException($"Overpass mirror answered with {mediaType}, not data.");
-                    continue; // Some mirrors answer with a web page when busy or moved.
-                }
+                    using var content = new FormUrlEncodedContent(new Dictionary<string, string> { ["data"] = query });
+                    using var response = await http.PostAsync(endpoint, content, ct);
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        lastError = new HttpRequestException($"Overpass returned {(int)response.StatusCode}.");
+                        continue; // 429 / 502 / 504 are common when the server is busy; try the mirror.
+                    }
 
-                var body = await response.Content.ReadFromJsonAsync<OverpassResponse>(cancellationToken: ct);
-                return Map(body?.Elements ?? []);
-            }
-            catch (OperationCanceledException) when (ct.IsCancellationRequested)
-            {
-                throw;
-            }
-            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
-            {
-                lastError = ex;
+                    var mediaType = response.Content.Headers.ContentType?.MediaType ?? "";
+                    if (!mediaType.Contains("json", StringComparison.OrdinalIgnoreCase))
+                    {
+                        lastError = new HttpRequestException($"Overpass mirror answered with {mediaType}, not data.");
+                        continue; // Some mirrors answer with a web page when busy or moved.
+                    }
+
+                    var body = await response.Content.ReadFromJsonAsync<OverpassResponse>(cancellationToken: ct);
+                    return Map(body?.Elements ?? []);
+                }
+                catch (OperationCanceledException) when (ct.IsCancellationRequested)
+                {
+                    throw;
+                }
+                catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
+                {
+                    lastError = ex;
+                }
             }
         }
 
