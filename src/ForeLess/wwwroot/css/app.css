@@ -59,6 +59,8 @@ h3 { font-size: 1.12rem; font-weight: 700; }
 p { margin: 0 0 .75rem; }
 a { color: var(--ink-2); text-underline-offset: 2px; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+/* Blazor moves focus to the page heading after navigation for screen readers; no visible ring needed there. */
+h1:focus, h1:focus-visible { outline: none; }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -338,7 +340,7 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
 .notice .icon { width: 1.4rem; height: 1.4rem; color: #8a6a12; margin-top: .1rem; }
 .notice strong { display: block; color: var(--ink); margin-bottom: .2rem; }
 
-.tip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .85rem; margin: .5rem 0 1rem; }
+.tip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .85rem; margin: .5rem 0 1rem; }
 .tip-card { background: #fff; border-radius: var(--radius-sm); border: 1px solid var(--line); padding: .85rem 1rem; }
 .tip-card h3 { display: flex; align-items: center; gap: .45rem; font-size: 1.02rem; margin-bottom: .35rem; }
 .tip-card h3 .icon { color: var(--flag); }
@@ -464,7 +466,7 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
 }
 
 /* ---------- Leave the course scene in view below the hero (tablet and up) ---------- */
-@media (min-width: 761px) {
+@media (min-width: 861px) {
   .hero { min-height: calc(clamp(440px, 40vw, 560px) - 3.5rem); margin-bottom: 1.25rem; }
 }
 
@@ -525,7 +527,7 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
   .nav-link { padding: .45rem .7rem; font-size: .92rem; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; gap: 1.25rem; }
   .hero-copy { padding-top: .5rem; }
   .search-card { max-width: 560px; }
