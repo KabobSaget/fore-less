@@ -305,9 +305,50 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
 }
 .site-chip .icon { width: .95em; height: .95em; opacity: .6; }
 
-.card-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; margin-top: auto; }
+.card-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; margin-top: auto; }
 .card-actions .btn { padding-left: .4rem; padding-right: .4rem; gap: .35rem; }
 .card-actions .btn .icon { width: 1em; height: 1em; }
+
+.badge-special { background: #fdecea; border-color: var(--flag); color: var(--flag-dark); }
+
+.rates-box {
+  display: grid; gap: .45rem;
+  border-top: 1px dashed var(--line); padding-top: .75rem; margin-bottom: .75rem;
+}
+.course-specials {
+  background: #fbf8ef; border: 1px solid var(--line); border-left: 4px solid var(--flag);
+  border-radius: var(--radius-sm); padding: .6rem .75rem; margin-top: .2rem;
+}
+.course-specials-title { margin: 0 0 .3rem; font-weight: 700; font-size: .86rem; color: var(--ink); }
+.course-specials ul, .check-list { margin: 0 0 .4rem; padding-left: 1.1rem; font-size: .9rem; }
+.course-specials li, .check-list li { margin-bottom: .2rem; }
+.course-specials .hint { margin: 0; }
+.vendor-link {
+  display: inline-block; margin-top: .65rem; align-self: flex-start;
+  font-size: .86rem; font-weight: 600; color: var(--muted);
+  min-height: 32px; line-height: 32px;
+}
+
+/* ---------- Notices and tips ---------- */
+.notice {
+  display: flex; gap: .75rem; align-items: flex-start;
+  background: #fff8e6; border: 1px solid #ecd9a3; border-left: 5px solid var(--gold);
+  border-radius: var(--radius-sm); padding: .9rem 1rem; margin-bottom: 1.25rem; box-shadow: var(--shadow);
+}
+.notice .icon { width: 1.4rem; height: 1.4rem; color: #8a6a12; margin-top: .1rem; }
+.notice strong { display: block; color: var(--ink); margin-bottom: .2rem; }
+
+.tip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .85rem; margin: .5rem 0 1rem; }
+.tip-card { background: #fff; border-radius: var(--radius-sm); border: 1px solid var(--line); padding: .85rem 1rem; }
+.tip-card h3 { display: flex; align-items: center; gap: .45rem; font-size: 1.02rem; margin-bottom: .35rem; }
+.tip-card h3 .icon { color: var(--flag); }
+.tip-card p { margin: 0; color: #33463b; font-size: .94rem; }
+
+.deal-card h2, .deal-card h3 { margin-bottom: .2rem; }
+.deal-card .meta { margin: 0 0 .5rem; }
+.deal-card-course { border-top-color: var(--grass); }
+.site-chips-wide { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.sheet + .deal-grid, .notice + .deal-grid { margin-bottom: 1.5rem; }
 
 /* ---------- How it works ---------- */
 .steps {
@@ -439,8 +480,11 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
 }
 
 /* ---------- Tablet portrait (iPad, iPad mini, Android tablets) ---------- */
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
   .nav-long { display: none; }
+}
+
+@media (max-width: 900px) {
   .nav-link { padding: .45rem .65rem; }
   .brand-text { font-size: 1.5rem; }
   .notes-grid { grid-template-columns: 1fr; }
@@ -477,6 +521,8 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
 
 @media (min-width: 641px) and (max-width: 900px) {
   .nav .icon { display: none; }
+  .brand-text { display: none; }
+  .nav-link { padding: .45rem .7rem; font-size: .92rem; }
 }
 
 @media (max-width: 760px) {
@@ -494,7 +540,7 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
 
   .nav {
     position: fixed; z-index: 40; left: 0; right: 0; bottom: 0;
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
     background: rgba(11, 49, 37, .97);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     border-top: 2px solid var(--sand);
@@ -503,7 +549,7 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
   .nav-link {
     flex-direction: column; justify-content: center; gap: .2rem;
     min-height: 54px; padding: .3rem .2rem; border-radius: 12px;
-    font-size: .68rem; letter-spacing: .04em; text-align: center; line-height: 1.1;
+    font-size: .64rem; letter-spacing: .03em; text-align: center; line-height: 1.1;
   }
   .nav-link .icon { width: 1.4em; height: 1.4em; }
   .nav-link.active { box-shadow: none; }

@@ -3,7 +3,7 @@
 @inject GeoService Geo
 @inject CourseService Courses
 @inject ScorecardService Scorecard
-@inject LiveRatesService LiveRates
+@inject GuideService Guide
 @inject SearchState State
 @inject NavigationManager Nav
 
@@ -105,8 +105,9 @@ else if (State.HasSearched)
         else
         {
             <p class="hint">
-                Tap a booking site to see that course's current rates and deals there. Saw a good price?
-                Use <strong>Log rate</strong> to add it to your scorecard so you can compare later.
+                Exact prices are on each course's own website, so <strong>Rates on course site</strong> takes you
+                straight there. Saw a good price? Use <strong>Log rate</strong> to add it to your scorecard.
+                Third-party sites like GolfNow are on the <a href="booking-sites">Booking Sites</a> tab.
             </p>
 
             <ol class="course-grid">
@@ -134,82 +135,53 @@ else if (State.HasSearched)
                                   title="@(c.IsMarkedPublic ? "Mapped as open to the public" : "The map doesn't list who can play here.")">
                                 @c.AccessLabel
                             </span>
+                            @if (specials.ContainsKey(c.Id))
+                            {
+                                <span class="badge badge-special">Course specials</span>
+                            }
                             @if (lows.TryGetValue(c.Id, out var low))
                             {
                                 <span class="badge badge-low">Your low card: @Fmt.Money(low.PricePerPlayer) · @low.Holes holes</span>
                             }
                         </div>
 
-                        <div class="compare">
-                            <span class="compare-label" id="cmp-@(c.Id.Replace('/', '-'))">Check rates on</span>
-                            <div class="site-chips" role="group" aria-labelledby="cmp-@(c.Id.Replace('/', '-'))">
-                                @foreach (var (siteLabel, siteDomain) in BookingSites)
-                                {
-                                    <a class="site-chip" href="@LinkBuilder.SiteSearch(siteDomain, c)" target="_blank" rel="noopener"
-                                       aria-label="Check @c.Name rates on @siteLabel (opens in a new tab)">
-                                        <span>@siteLabel</span><Icon Name="external" />
-                                    </a>
-                                }
-                            </div>
+                        <div class="rates-box">
+                            <a class="btn btn-small btn-block" href="@LinkBuilder.CourseRates(c)" target="_blank" rel="noopener"
+                               aria-label="@(LinkBuilder.HasWebsite(c) ? $"Rates on the {c.Name} website (opens in a new tab)" : $"Find the {c.Name} website for rates (opens in a new tab)")">
+                                <Icon Name="globe" />@(LinkBuilder.HasWebsite(c) ? "Rates on course site" : "Find course site & rates")
+                            </a>
+                            <a class="btn btn-small btn-ghost btn-block" href="@LinkBuilder.CourseSpecials(c)" target="_blank" rel="noopener"
+                               aria-label="Look for specials from @c.Name (opens in a new tab)">
+                                <Icon Name="tag" />Specials on course site
+                            </a>
+
+                            @if (specials.TryGetValue(c.Id, out var sp))
+                            {
+                                <div class="course-specials">
+                                    <p class="course-specials-title">From the @sp.Operator website</p>
+                                    <ul>
+                                        @foreach (var item in sp.Specials)
+                                        {
+                                            <li>@item</li>
+                                        }
+                                    </ul>
+                                    <p class="hint small">
+                                        Prices are on the <a href="@sp.RatesUrl" target="_blank" rel="noopener">official rates page</a>. Checked @sp.LastVerified.
+                                    </p>
+                                </div>
+                            }
                         </div>
 
                         <div class="card-actions">
-                            @if (LinkBuilder.SafeWebsite(c.Website) is string website)
-                            {
-                                <a class="btn btn-small" href="@website" target="_blank" rel="noopener"><Icon Name="globe" />Website</a>
-                            }
                             <a class="btn btn-small btn-ghost" href="@LinkBuilder.Directions(c)" target="_blank" rel="noopener"><Icon Name="pin" />Directions</a>
                             <button type="button" class="btn btn-small btn-ghost" @onclick="() => LogRate(c)"><Icon Name="pencil" />Log rate</button>
                         </div>
+                        <a class="vendor-link" href="@BookingSitesLink(c)">Compare on booking sites →</a>
                     </li>
                 }
             </ol>
         }
     </section>
-
-    @if (LiveRates.IsConfigured && State.Place is not null)
-    {
-        <section class="sheet live" aria-labelledby="live-title">
-            <div class="results-head">
-                <h2 id="live-title">Live tee sheet</h2>
-                <label class="sort">
-                    Date
-                    <input type="date" @bind="liveDate" @bind:after="LoadLiveAsync" />
-                </label>
-            </div>
-
-            @if (liveError is not null)
-            {
-                <div class="alert alert-error">@liveError</div>
-            }
-            else if (liveOffers.Count == 0)
-            {
-                <p class="hint">No live tee times for that date yet.</p>
-            }
-            else
-            {
-                <div class="table-wrap">
-                    <table class="scorecard-table stack-table">
-                        <thead>
-                            <tr><th scope="col">Course</th><th scope="col">Time</th><th scope="col">Holes</th><th scope="col" class="num">Per player</th><th scope="col">Book</th></tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var o in liveOffers)
-                            {
-                                <tr class="@(o.IsDeal ? "row-deal" : null)">
-                                    <td class="cell-course" data-label="Course">@o.CourseName</td>
-                                    <td data-label="Time">@o.TeeTime.ToString("h:mm tt", CultureInfo.InvariantCulture)</td>
-                                    <td data-label="Holes">@o.Holes</td>
-                                    <td class="num" data-label="Per player">@Fmt.Money(o.PricePerPlayer)</td>
-                                    <td data-label="Book"><a href="@o.BookingUrl" target="_blank" rel="noopener">@o.Provider</a></td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
-            }
-        </section>
-    }
 }
 else
 {
@@ -217,22 +189,14 @@ else
         <h2>How to shoot under par on green fees</h2>
         <ol class="steps">
             <li><strong>Find your courses.</strong> Search by state, or add a ZIP code to see what's closest.</li>
-            <li><strong>Compare the field.</strong> One tap opens each course on GolfNow, TeeOff, Supreme Golf and Chronogolf.</li>
+            <li><strong>Go to the source.</strong> One tap opens each course's own website for exact rates and its specials.</li>
             <li><strong>Keep score.</strong> Log the rates you find and Fore Less ranks them, lowest first.</li>
-            <li><strong>Check the Pro Shop.</strong> Deal programs, memberships and money-saving tips live on <a href="deals">Pro Shop Deals</a>.</li>
+            <li><strong>Check the Pro Shop.</strong> Course specials and money-saving tips are on <a href="specials">Pro Shop Specials</a>. Third-party sites are on <a href="booking-sites">Booking Sites</a>.</li>
         </ol>
     </section>
 }
 
 @code {
-    private static readonly (string Label, string Site)[] BookingSites =
-    [
-        ("GolfNow", "golfnow.com"),
-        ("TeeOff", "teeoff.com"),
-        ("Supreme Golf", "supremegolf.com"),
-        ("Chronogolf", "chronogolf.com")
-    ];
-
     private static readonly string[] LoadingLines =
     [
         "Raking the bunkers…",
@@ -251,9 +215,7 @@ else
     private Dictionary<string, RateEntry> lows = new();
     private CancellationTokenSource? cts;
 
-    private DateOnly liveDate = DateOnly.FromDateTime(DateTime.Today);
-    private List<TeeTimeOffer> liveOffers = [];
-    private string? liveError;
+    private Dictionary<string, CourseSpecial> specials = new();
 
     private string ResultsTitle
     {
@@ -275,6 +237,7 @@ else
         if (State.HasSearched)
         {
             await RefreshLowsAsync();
+            await RefreshSpecialsAsync();
         }
     }
 
@@ -346,12 +309,8 @@ else
             if (place is not null && State.SortBy == "name") State.SortBy = "distance";
 
             await RefreshLowsAsync();
+            await RefreshSpecialsAsync();
             ApplySort();
-
-            if (LiveRates.IsConfigured && place is not null)
-            {
-                await LoadLiveAsync();
-            }
         }
         catch (TaskCanceledException) when (!ct.IsCancellationRequested)
         {
@@ -402,21 +361,22 @@ else
         State.Results = sorted.ToList();
     }
 
-    private async Task LoadLiveAsync()
+    private async Task RefreshSpecialsAsync()
     {
-        liveError = null;
-        if (State.Place is not { } p) return;
-        try
+        var map = new Dictionary<string, CourseSpecial>();
+        foreach (var c in State.Results)
         {
-            liveOffers = (await LiveRates.GetAsync(p.Lat, p.Lon, State.RadiusMiles, liveDate))
-                .OrderBy(o => o.PricePerPlayer)
-                .ToList();
+            var sp = await Guide.FindSpecialsAsync(c, State.StateCode);
+            if (sp is not null) map[c.Id] = sp;
         }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
-        {
-            liveOffers = [];
-            liveError = "The live tee sheet isn't answering right now. The course list above still works.";
-        }
+        specials = map;
+    }
+
+    private string BookingSitesLink(Course c)
+    {
+        var url = $"booking-sites?course={Uri.EscapeDataString(c.Name)}";
+        if (!string.IsNullOrWhiteSpace(c.City)) url += $"&city={Uri.EscapeDataString(c.City)}";
+        return url;
     }
 
     private void LogRate(Course c)

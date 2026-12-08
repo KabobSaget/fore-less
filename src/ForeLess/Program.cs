@@ -7,7 +7,7 @@ var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");
 
-// One HttpClient for the app's own files (deals.json) and the public APIs it calls.
+// One HttpClient for the app's own data files and the public APIs it calls.
 builder.Services.AddScoped(_ => new HttpClient
 {
     BaseAddress = new Uri(builder.HostEnvironment.BaseAddress),
@@ -16,7 +16,7 @@ builder.Services.AddScoped(_ => new HttpClient
 
 builder.Services.AddScoped<GeoService>();
 builder.Services.AddScoped<CourseService>();
-builder.Services.AddScoped<DealService>();
+builder.Services.AddScoped<GuideService>();
 builder.Services.AddScoped<ScorecardService>();
 builder.Services.AddScoped<LiveRatesService>();
 builder.Services.AddScoped<SearchState>();

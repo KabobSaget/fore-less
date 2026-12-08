@@ -1,0 +1,110 @@
+@page "/specials"
+@page "/deals"
+@inject GuideService Guide
+
+<PageTitle>Pro Shop Specials · Fore Less</PageTitle>
+
+<section class="page-head">
+    <p class="eyebrow">Pro Shop Specials</p>
+    <h1>Deals straight from the courses</h1>
+    <p class="lede">
+        The best green fees often come from the course itself. Exact prices live on each course's own website,
+        so Fore Less points you there and lists the kinds of specials worth asking about.
+    </p>
+</section>
+
+<section class="sheet">
+    <h2>Specials to look for on a course's website</h2>
+    <div class="tip-grid">
+        @foreach (var t in Tips)
+        {
+            <article class="tip-card">
+                <h3><Icon Name="@t.Icon" /> @t.Title</h3>
+                <p>@t.Text</p>
+            </article>
+        }
+    </div>
+    <p class="hint small">
+        Tip: on any course card in the <a href="">Clubhouse</a>, <strong>Specials on course site</strong> searches that
+        course's own website for specials, deals and twilight rates.
+    </p>
+</section>
+
+<section class="sheet" aria-labelledby="checked-title">
+    <h2 id="checked-title">Course specials we've checked</h2>
+    <p class="hint">
+        Each listing comes from the course or operator's official website. Prices aren't copied here because they
+        change; follow the link for current rates.
+    </p>
+
+    @if (loadError is not null)
+    {
+        <div class="alert alert-error" role="alert">@loadError</div>
+    }
+    else if (specials is null)
+    {
+        <div class="loading" role="status"><span class="ball" aria-hidden="true"></span><span>Stocking the shelves…</span></div>
+    }
+    else if (specials.Count == 0)
+    {
+        <p>No course specials have been checked yet.</p>
+    }
+    else
+    {
+        <div class="deal-grid">
+            @foreach (var sp in specials)
+            {
+                <article class="deal-card deal-card-course" @key="sp.Id">
+                    <header>
+                        <p class="deal-kind">@UsStates.NameFor(sp.State)</p>
+                        <h3>@sp.Operator</h3>
+                        <p class="meta">@(string.Join(" · ", sp.CourseNames))</p>
+                    </header>
+                    <ul class="check-list">
+                        @foreach (var item in sp.Specials)
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+                    <footer class="deal-foot">
+                        <span class="hint small">Checked @sp.LastVerified</span>
+                        <a class="btn btn-small" href="@sp.RatesUrl" target="_blank" rel="noopener">Rates and specials<Icon Name="external" /></a>
+                    </footer>
+                </article>
+            }
+        </div>
+    }
+    <p class="hint small">
+        Run a course and want your specials listed? Email <a href="mailto:foreless@pixelpeaktools.com">foreless@pixelpeaktools.com</a>
+        with a link to the page on your website.
+    </p>
+</section>
+
+@code {
+    private sealed record Tip(string Icon, string Title, string Text);
+
+    private static readonly Tip[] Tips =
+    [
+        new("flag", "Twilight and super-twilight", "Late-afternoon tee times are often much cheaper. Courses usually post the start time, which moves with the seasons."),
+        new("card", "Resident and city cards", "City and county courses often charge residents less, sometimes after you buy a yearly resident card."),
+        new("info", "Senior, junior, student and military", "Many courses have age-based and military rates. Check the rules on the course's rates page."),
+        new("tag", "Weekday and off-peak rates", "Monday through Thursday, and early or late in the day, usually cost less than weekend mornings."),
+        new("pin", "9-hole rates", "Short on time? A 9-hole rate costs less up front, though per hole it can cost a little more than 18."),
+        new("pencil", "Email lists and loyalty programs", "Courses often send last-minute specials, punch cards and birthday rounds to their email list or members.")
+    ];
+
+    private IReadOnlyList<CourseSpecial>? specials;
+    private string? loadError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            specials = await Guide.GetCourseSpecialsAsync();
+        }
+        catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException)
+        {
+            loadError = "The pro shop is closed for a moment. Please refresh the page.";
+        }
+    }
+}
