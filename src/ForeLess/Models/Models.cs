@@ -36,20 +36,43 @@ public sealed class Course
     }
 }
 
-/// <summary>A deal program or booking site shown on the Pro Shop Deals page.</summary>
-public sealed class Deal
+/// <summary>A third-party booking site listed on the Booking Sites tab (links only, no copied deals).</summary>
+public sealed class Vendor
 {
     public string Id { get; set; } = "";
     public string Name { get; set; } = "";
-    public string Provider { get; set; } = "";
+    public string Owner { get; set; } = "";
     public string Kind { get; set; } = "";
     public string Summary { get; set; } = "";
-    public string HowToSave { get; set; } = "";
-    public string Fees { get; set; } = "";
     public string Url { get; set; } = "";
+    public string SearchDomain { get; set; } = "";
+    public string PartnerUrl { get; set; } = "";
+    public string LastVerified { get; set; } = "";
+}
+
+/// <summary>Specials a course or operator publishes on its own website, checked by hand.</summary>
+public sealed class CourseSpecial
+{
+    public string Id { get; set; } = "";
+    public string Operator { get; set; } = "";
+    public string State { get; set; } = "";
+    public List<string> CourseNames { get; set; } = [];
+    public List<string> Specials { get; set; } = [];
+    public string RatesUrl { get; set; } = "";
     public string SourceUrl { get; set; } = "";
     public string LastVerified { get; set; } = "";
-    public List<string> Tags { get; set; } = [];
+
+    public bool Matches(Course course, string? stateCode)
+    {
+        var courseState = course.State ?? stateCode;
+        if (!string.IsNullOrEmpty(State) && !string.IsNullOrEmpty(courseState) &&
+            !string.Equals(State, courseState, StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(UsStates.NameFor(State), courseState, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+        return CourseNames.Any(n => course.Name.Contains(n, StringComparison.OrdinalIgnoreCase));
+    }
 }
 
 /// <summary>A rate the golfer saw and logged on their own device.</summary>

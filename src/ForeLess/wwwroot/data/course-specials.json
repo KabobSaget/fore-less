@@ -1,0 +1,18 @@
+[
+  {
+    "id": "san-diego-city-golf",
+    "operator": "City of San Diego",
+    "state": "CA",
+    "courseNames": [ "Balboa Park", "Torrey Pines", "Mission Bay" ],
+    "specials": [
+      "Twilight rates later in the day (start times change through the year)",
+      "Lower rates for City of San Diego residents with a Resident ID Card (annual fee)",
+      "Senior (62 and over) and junior (17 and under) rates",
+      "Junior monthly and annual tickets for San Diego City residents",
+      "No booking fees on resident tee times booked online up to 7 days ahead"
+    ],
+    "ratesUrl": "https://www.sandiego.gov/park-and-recreation/golf",
+    "sourceUrl": "https://www.sandiego.gov/park-and-recreation/golf",
+    "lastVerified": "2026-12-08"
+  }
+]

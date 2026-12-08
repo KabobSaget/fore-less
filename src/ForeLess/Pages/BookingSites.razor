@@ -1,0 +1,177 @@
+@page "/booking-sites"
+@inject GuideService Guide
+@inject LiveRatesService LiveRates
+@inject SearchState State
+
+<PageTitle>Booking Sites · Fore Less</PageTitle>
+
+<section class="page-head">
+    <p class="eyebrow">Booking Sites</p>
+    <h1>Third-party tee time sites</h1>
+    <p class="lede">
+        These companies sell or compare tee times for many courses. Fore Less isn't affiliated with any of them and
+        only links to their websites.
+    </p>
+</section>
+
+<div class="notice" role="note">
+    <Icon Name="info" />
+    <div>
+        <strong>Their prices and deals stay on their sites.</strong>
+        Fore Less doesn't copy or display third-party prices, tee times or deals. That needs each company's
+        permission, usually through a partner, affiliate or API agreement. Until then, each card links to the
+        company's own site, where the current offers live.
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Course))
+{
+    <section class="sheet" aria-labelledby="course-title">
+        <h2 id="course-title">Search booking sites for @Course</h2>
+        <p class="hint">Each link opens a web search limited to that booking site.</p>
+        <div class="site-chips site-chips-wide">
+            @if (vendors is not null)
+            {
+                foreach (var v in vendors.Where(x => !string.IsNullOrEmpty(x.SearchDomain)))
+                {
+                    <a class="site-chip" href="@LinkBuilder.SiteSearch(v.SearchDomain, Course!, City)" target="_blank" rel="noopener"
+                       aria-label="Search @v.Name for @Course (opens in a new tab)">
+                        <span>@v.Name</span><Icon Name="external" />
+                    </a>
+                }
+            }
+        </div>
+    </section>
+}
+
+@if (loadError is not null)
+{
+    <div class="alert alert-error" role="alert">@loadError</div>
+}
+else if (vendors is null)
+{
+    <div class="loading" role="status"><span class="ball" aria-hidden="true"></span><span>Calling the starter…</span></div>
+}
+else
+{
+    <div class="deal-grid">
+        @foreach (var v in vendors)
+        {
+            <article class="deal-card deal-card-vendor" @key="v.Id">
+                <header>
+                    <p class="deal-kind">@v.Kind</p>
+                    <h2>@v.Name</h2>
+                    @if (!string.Equals(v.Owner, v.Name, StringComparison.OrdinalIgnoreCase))
+                    {
+                        <p class="meta">Owned by @v.Owner</p>
+                    }
+                </header>
+                <p>@v.Summary</p>
+                <dl>
+                    <dt>Deals listed on Fore Less</dt>
+                    <dd>Not yet. Needs @v.Name's permission.</dd>
+                </dl>
+                <footer class="deal-foot">
+                    @if (!string.IsNullOrEmpty(v.PartnerUrl))
+                    {
+                        <a class="hint small" href="@v.PartnerUrl" target="_blank" rel="noopener">Partner program</a>
+                    }
+                    else
+                    {
+                        <span class="hint small">Checked @v.LastVerified</span>
+                    }
+                    <a class="btn btn-small" href="@v.Url" target="_blank" rel="noopener">Visit @v.Name<Icon Name="external" /></a>
+                </footer>
+            </article>
+        }
+    </div>
+}
+
+@if (LiveRates.IsConfigured && State.Place is not null)
+{
+    <section class="sheet live" aria-labelledby="live-title">
+        <div class="results-head">
+            <h2 id="live-title">Live tee sheet near @State.Place.City</h2>
+            <label class="sort">
+                Date
+                <input type="date" @bind="liveDate" @bind:after="LoadLiveAsync" />
+            </label>
+        </div>
+        @if (liveError is not null)
+        {
+            <div class="alert alert-error">@liveError</div>
+        }
+        else if (liveOffers.Count == 0)
+        {
+            <p class="hint">No live tee times for that date yet.</p>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table class="scorecard-table stack-table">
+                    <thead>
+                        <tr><th scope="col">Course</th><th scope="col">Time</th><th scope="col">Holes</th><th scope="col" class="num">Per player</th><th scope="col">Book</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var o in liveOffers)
+                        {
+                            <tr class="@(o.IsDeal ? "row-deal" : null)">
+                                <td class="cell-course" data-label="Course">@o.CourseName</td>
+                                <td data-label="Time">@o.TeeTime.ToString("h:mm tt", CultureInfo.InvariantCulture)</td>
+                                <td data-label="Holes">@o.Holes</td>
+                                <td class="num" data-label="Per player">@Fmt.Money(o.PricePerPlayer)</td>
+                                <td data-label="Book"><a href="@o.BookingUrl" target="_blank" rel="noopener">@o.Provider</a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "course")] public string? Course { get; set; }
+    [SupplyParameterFromQuery(Name = "city")] public string? City { get; set; }
+
+    private IReadOnlyList<Vendor>? vendors;
+    private string? loadError;
+
+    private DateOnly liveDate = DateOnly.FromDateTime(DateTime.Today);
+    private List<TeeTimeOffer> liveOffers = [];
+    private string? liveError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            vendors = await Guide.GetVendorsAsync();
+        }
+        catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException)
+        {
+            loadError = "The booking-site list didn't load. Please refresh the page.";
+        }
+
+        if (LiveRates.IsConfigured && State.Place is not null)
+        {
+            await LoadLiveAsync();
+        }
+    }
+
+    private async Task LoadLiveAsync()
+    {
+        liveError = null;
+        if (State.Place is not { } p) return;
+        try
+        {
+            liveOffers = (await LiveRates.GetAsync(p.Lat, p.Lon, State.RadiusMiles, liveDate))
+                .OrderBy(o => o.PricePerPlayer)
+                .ToList();
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
+        {
+            liveOffers = [];
+            liveError = "The live tee sheet isn't answering right now.";
+        }
+    }
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "golfnow",
+    "name": "GolfNow",
+    "owner": "GolfNow (NBC Sports)",
+    "kind": "Tee time marketplace",
+    "summary": "One of the largest online tee time booking services, covering thousands of courses. Prices, Hot Deals and fees are shown on GolfNow's own site.",
+    "url": "https://www.golfnow.com",
+    "searchDomain": "golfnow.com",
+    "partnerUrl": "https://golfnow.com/business-partnership",
+    "lastVerified": "2026-12-08"
+  },
+  {
+    "id": "teeoff",
+    "name": "TeeOff",
+    "owner": "GolfNow",
+    "kind": "Tee time marketplace",
+    "summary": "A GolfNow-owned tee time site with its own discounted DEAL Times. Current offers and policies are listed on TeeOff's site.",
+    "url": "https://www.teeoff.com",
+    "searchDomain": "teeoff.com",
+    "partnerUrl": "https://golfnow.com/business-partnership",
+    "lastVerified": "2026-12-08"
+  },
+  {
+    "id": "golfpass",
+    "name": "GolfPass",
+    "owner": "GolfNow",
+    "kind": "Membership",
+    "summary": "A paid golfer membership tied to GolfNow and TeeOff bookings. Plan prices and benefits change, so check GolfPass for the current details.",
+    "url": "https://golfnow.com/memberships/golfpass",
+    "searchDomain": "",
+    "partnerUrl": "https://golfnow.com/business-partnership",
+    "lastVerified": "2026-12-08"
+  },
+  {
+    "id": "supremegolf",
+    "name": "Supreme Golf",
+    "owner": "Supreme Golf",
+    "kind": "Price comparison",
+    "summary": "A tee time search engine that shows times from several booking sellers side by side for the same course and day.",
+    "url": "https://supremegolf.com",
+    "searchDomain": "supremegolf.com",
+    "partnerUrl": "",
+    "lastVerified": "2026-12-08"
+  },
+  {
+    "id": "chronogolf",
+    "name": "Chronogolf",
+    "owner": "Lightspeed",
+    "kind": "Course booking platform",
+    "summary": "The online tee sheet many courses use for their own bookings. Booking through it goes to the course, and some courses post their specials there.",
+    "url": "https://www.chronogolf.com",
+    "searchDomain": "chronogolf.com",
+    "partnerUrl": "",
+    "lastVerified": "2026-12-08"
+  },
+  {
+    "id": "golf18",
+    "name": "Golf18 Network",
+    "owner": "Golf18 Network",
+    "kind": "Discount network",
+    "summary": "A golfer network that offers discounted rounds at participating courses. Terms and participating courses are listed on its site.",
+    "url": "https://www.golf18network.com",
+    "searchDomain": "golf18network.com",
+    "partnerUrl": "",
+    "lastVerified": "2026-12-08"
+  }
+]

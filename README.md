@@ -1,6 +1,6 @@
 # ⛳ Fore Less
 
-**Play more. Play *for* less.** Fore Less helps everyday golfers find public courses by state and ZIP code, compare each course's tee time rates across the big booking sites, and keep a scorecard of the cheapest rates they find.
+**Play more. Play *for* less.** Fore Less helps everyday golfers find public courses by state and ZIP code, go straight to each course's own website for exact rates and specials, and keep a scorecard of the cheapest rates they find.
 
 Built with **C# and HTML** (Blazor WebAssembly on .NET 10) and hosted free on **GitHub Pages** at https://foreless.pixelpeaktools.com. It works in desktop browsers and on iPad, Android tablets, iPhone and Android phones, and can be added to a home screen like an app.
 
@@ -8,39 +8,46 @@ Built with **C# and HTML** (Blazor WebAssembly on .NET 10) and hosted free on **
 
 | Page | What it does |
 | --- | --- |
-| **Clubhouse** | Search by state, ZIP code, or both. Lists public courses (closest first with a ZIP code), with one-tap links to each course on GolfNow, TeeOff, Supreme Golf and Chronogolf, plus the course website and directions. |
-| **Pro Shop Deals** | Hand-checked deal programs and specials: GolfNow Hot Deals, TeeOff DEAL Times and promo codes, Supreme Golf comparison, GolfPass membership, booking direct on Chronogolf, and pro-shop specials. Each card shows the date it was last checked. |
+| **Clubhouse** | Search by state, ZIP code, or both. Lists public courses (closest first with a ZIP code). Each course card has **Rates on course site** (the course's own website, for exact prices), **Specials on course site** (searches that website for specials, deals and twilight rates), any course specials we've checked, directions, and **Log rate**. |
+| **Pro Shop Specials** | Deals that come from the courses themselves: twilight, resident cards, senior, junior and military rates, weekday and 9-hole rates, and email or loyalty offers, plus a list of course specials checked on official course websites. |
+| **Booking Sites** | Third-party tee time sites (GolfNow, TeeOff, GolfPass, Supreme Golf, Chronogolf, Golf18 Network), kept separate from course rates. Links only: their prices, tee times and deals are not shown without their permission. |
 | **My Scorecard** | Log the rates you find. Fore Less ranks them by price per hole (so 9- and 18-hole rates compare fairly), stars your low card, and exports to CSV. Saved only in your browser. |
 | **Caddie Notes** | Data sources, accuracy notes and privacy. |
 | **Add to home screen** | On iPhone or iPad: Safari → Share → Add to Home Screen. On Android: Chrome menu → Install app (or Add to Home screen). |
-| **Live tee sheet** *(optional)* | Shows live tee times once you connect an approved rates back end (see below). |
 
 ## Data sources
 
 | Data | Source | Link |
 | --- | --- | --- |
 | Golf courses | OpenStreetMap (`leisure=golf_course`), queried live with the Overpass API. Four public servers are tried in turn: overpass-api.de, overpass.private.coffee, overpass.openstreetmap.fr and maps.mail.ru. © OpenStreetMap contributors, ODbL. | https://wiki.openstreetmap.org/wiki/Tag:leisure%3Dgolf_course · https://wiki.openstreetmap.org/wiki/Overpass_API |
+| Course websites | The `website` tag on each OpenStreetMap course. When it's missing, the button searches the web for the course's site. | https://wiki.openstreetmap.org/wiki/Key:website |
 | ZIP code → city, state, coordinates | Zippopotam.us (free, no key), with OpenStreetMap Nominatim as a backup used only when Zippopotam.us fails (one request per search, results cached, per its usage policy) | https://docs.zippopotam.us/docs/getting-started/ · https://operations.osmfoundation.org/policies/nominatim/ |
-| GolfNow Hot Deals | GolfNow | https://www.golfnow.com/hotdeals |
-| TeeOff DEAL Times, promo codes, FAQ | TeeOff | https://www.teeoff.com/deal-times/search · https://www.teeoff.com/tee-times/promo-codes-and-offers · https://blog.teeoff.com/faqs/ |
-| Supreme Golf (compares GolfNow, TeeOff, Golf18 Network and others) | Supreme Golf App Store listing | https://apps.apple.com/app/id909762897 |
-| GolfPass membership benefits | GolfNow | https://golfnow.com/memberships/golfpass |
-| Chronogolf by Lightspeed | App Store listing | https://apps.apple.com/us/app/id1268751136 |
-| GolfNow Affiliate API (live rates, partner approval required) | GolfNow partnerships | https://golfnow.com/business-partnership |
-| TeeOff partner and API program | TeeOff | https://www.teeoff.com/business-partnership |
+| Course specials (example: City of San Diego courses) | The operator's official website | https://www.sandiego.gov/park-and-recreation/golf |
+| Booking sites | Each company's own website | https://www.golfnow.com · https://www.teeoff.com · https://golfnow.com/memberships/golfpass · https://supremegolf.com · https://www.chronogolf.com · https://www.golf18network.com |
+| GolfNow partnerships (listings, API integrations) | GolfNow | https://golfnow.com/business-partnership |
 
-### Why there's no scraping
+### Why rates come from the course, and booking sites are separate
 
-Tee time sellers don't offer a free, open price feed. The GolfNow and TeeOff terms of service license their content for personal, non-commercial use, and GolfNow's Affiliate API needs an approved partnership. So Fore Less links golfers straight to each seller's live page for the course instead of copying prices. Once you're approved as a partner, the **Live tee sheet** can show real prices legally.
+Only the course knows its current price for certain, so every card sends golfers to the course's own website for exact rates and specials. Fore Less doesn't copy prices.
+
+Third-party booking sites are businesses with their own prices and deals. Showing those inside Fore Less needs each company's permission (a partner, affiliate or API agreement), so they live on their own **Booking Sites** tab with links to their sites. GolfNow, which also runs TeeOff and GolfPass, takes partnership requests at the link above.
 
 ## Deploy to GitHub Pages
 
-1. Create the repository **KabobSaget/fore-less** and push this folder to the `main` branch.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. Push to `main` (or run the workflow by hand from the **Actions** tab). The site goes live at `https://kabobsaget.github.io/fore-less/`.
-4. **Custom subdomain** (for example `foreless.pixelpeaktools.com`): add it under **Settings → Pages → Custom domain**, add a `CNAME` DNS record pointing to `kabobsaget.github.io`, then add a repository variable named `BASE_PATH` with the value `/` (**Settings → Secrets and variables → Actions → Variables**).
+1. Push to the `main` branch through a pull request (see **Branch protection** below).
+2. In **Settings → Pages**, the **Source** is **GitHub Actions**.
+3. The workflow builds, validates the JSON data, publishes, sets the base path, versions the CSS and JS links, copies `index.html` to `404.html` so deep links work, and adds `.nojekyll` so GitHub serves the `_framework` folder.
+4. The site uses the custom subdomain `foreless.pixelpeaktools.com` (a `CNAME` DNS record pointing to `kabobsaget.github.io`) with **Enforce HTTPS** on, and the repository variable `BASE_PATH` set to `/`.
 
-The workflow builds, validates the JSON data, publishes, sets the base path, copies `index.html` to `404.html` so deep links work, and adds `.nojekyll` so GitHub serves the `_framework` folder.
+## Branch protection
+
+The **Protect main** ruleset on the default branch:
+
+- blocks force pushes,
+- blocks deleting the branch,
+- requires the **build** check to pass before changes reach `main`.
+
+So make changes on a branch, open a pull request, wait for **build** to pass, then merge.
 
 ## Run it locally
 
@@ -53,15 +60,18 @@ dotnet run
 
 Open the address it prints (usually `http://localhost:5000` or similar).
 
-## Update the deals
+## Update the data
 
-Edit `src/ForeLess/wwwroot/data/deals.json`. Each deal has a `name`, `provider`, `kind`, `summary`, `howToSave`, `fees`, `url`, `sourceUrl`, `lastVerified` (YYYY-MM-DD) and `tags`. The build checks that the file is valid JSON.
+- **Course specials:** `src/ForeLess/wwwroot/data/course-specials.json`. Each entry has `operator`, `state` (two letters), `courseNames` (words matched against course names), `specials` (short descriptions, no prices), `ratesUrl`, `sourceUrl` and `lastVerified` (YYYY-MM-DD). Only add specials published on the course's or operator's own website.
+- **Booking sites:** `src/ForeLess/wwwroot/data/vendors.json`. Each entry has `name`, `owner`, `kind`, `summary`, `url`, `searchDomain`, `partnerUrl` and `lastVerified`. Don't add a vendor's prices or deals unless you have its permission.
 
-## Turn on the Live tee sheet (optional)
+The build checks that both files are valid JSON.
+
+## Turn on a live tee sheet (optional, needs a partner agreement)
 
 API keys must never go in this static site, because anyone can read its files. Instead:
 
-1. Apply for the GolfNow Affiliate API or a TeeOff partnership (links above).
+1. Get approval from a booking company's partner program (for example GolfNow's, linked above).
 2. Run a small back end (a Cloudflare Worker works well) that keeps your keys secret, calls the partner API, and answers:
 
    `GET {endpoint}?lat=32.71570&lon=-117.16110&radiusMiles=25&date=2026-12-12`
@@ -84,20 +94,20 @@ API keys must never go in this static site, because anyone can read its files. I
    ```
 
 3. Allow your Pages site's origin in the back end's CORS settings.
-4. Put the back end's URL in `src/ForeLess/wwwroot/appsettings.json` under `LiveRates:Endpoint`.
+4. Put the back end's URL in `src/ForeLess/wwwroot/appsettings.json` under `LiveRates:Endpoint`. The live tee sheet then appears on the **Booking Sites** tab after a ZIP code search.
 
 ## Project layout
 
 ```
 src/ForeLess/
-  Models/Models.cs           Course, Deal, RateEntry, TeeTimeOffer, US states, formatting
-  Services/GeoService.cs     ZIP lookup (Zippopotam.us) and distance math
+  Models/Models.cs           Course, Vendor, CourseSpecial, RateEntry, TeeTimeOffer, US states, formatting
+  Services/GeoService.cs     ZIP lookup (Zippopotam.us, Nominatim backup) and distance math
   Services/CourseService.cs  Course search (OpenStreetMap / Overpass)
-  Services/AppServices.cs    Deals, scorecard storage, live rates, links
-  Pages/                     Clubhouse (Home), Deals, Scorecard, Caddie Notes, Not Found
+  Services/AppServices.cs    Data files, scorecard storage, live rates, links
+  Pages/                     Clubhouse (Home), Specials, Booking Sites, Scorecard, Caddie Notes, Not Found
   Layout/                    Header, course scene, logo and icons
-  wwwroot/                   index.html, CSS, JS helper, app icons, manifest, deals.json, appsettings.json
-.github/workflows/deploy.yml Build and deploy to GitHub Pages
+  wwwroot/                   index.html, CSS, JS helper, app icons, manifest, data files, appsettings.json
+.github/workflows/deploy.yml Build check on pull requests; build and deploy on main
 .github/dependabot.yml       Weekly NuGet, .NET SDK and GitHub Actions updates (stays on .NET 10)
 global.json                  .NET SDK version (10.0.x)
 ```
@@ -108,7 +118,7 @@ Please read the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues pr
 
 ## Disclaimer
 
-Fore Less is an independent project and isn't affiliated with GolfNow, TeeOff, GolfPass, Supreme Golf or Lightspeed. Prices and deals change often; always confirm the final price, fees and cancellation rules before you book.
+Fore Less is an independent project and isn't affiliated with any golf course or with GolfNow, TeeOff, GolfPass, Supreme Golf, Chronogolf (Lightspeed) or Golf18 Network. Prices and specials change often; always confirm the final price, fees and cancellation rules with the course before you book.
 
 ## License
 

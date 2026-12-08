@@ -8,15 +8,39 @@ using Microsoft.JSInterop;
 
 namespace ForeLess.Services;
 
-/// <summary>Loads the curated deal list from wwwroot/data/deals.json.</summary>
-public sealed class DealService(HttpClient http)
+/// <summary>
+/// Loads the hand-checked data files: third-party booking sites (wwwroot/data/vendors.json)
+/// and specials published on course websites (wwwroot/data/course-specials.json).
+/// </summary>
+public sealed class GuideService(HttpClient http)
 {
-    private List<Deal>? _deals;
+    private List<Vendor>? _vendors;
+    private List<CourseSpecial>? _specials;
 
-    public async Task<IReadOnlyList<Deal>> GetAllAsync()
+    public async Task<IReadOnlyList<Vendor>> GetVendorsAsync()
     {
-        _deals ??= await http.GetFromJsonAsync<List<Deal>>("data/deals.json") ?? [];
-        return _deals;
+        _vendors ??= await http.GetFromJsonAsync<List<Vendor>>("data/vendors.json") ?? [];
+        return _vendors;
+    }
+
+    public async Task<IReadOnlyList<CourseSpecial>> GetCourseSpecialsAsync()
+    {
+        _specials ??= await http.GetFromJsonAsync<List<CourseSpecial>>("data/course-specials.json") ?? [];
+        return _specials;
+    }
+
+    /// <summary>Course-site specials for a course, or null if none have been checked.</summary>
+    public async Task<CourseSpecial?> FindSpecialsAsync(Course course, string? stateCode)
+    {
+        try
+        {
+            var all = await GetCourseSpecialsAsync();
+            return all.FirstOrDefault(s => s.Matches(course, stateCode));
+        }
+        catch (Exception ex) when (ex is HttpRequestException or JsonException)
+        {
+            return null; // Specials are a bonus; never block the course list.
+        }
     }
 }
 
@@ -159,15 +183,33 @@ public sealed class SearchState
     public string? Notice { get; set; }
 }
 
-/// <summary>Builds outbound links. Searches are scoped to each booking site so golfers land on real listings.</summary>
+/// <summary>Builds outbound links.</summary>
 public static class LinkBuilder
 {
-    public static string SiteSearch(string site, Course course)
+    private static string Google(string query) => "https://www.google.com/search?q=" + Uri.EscapeDataString(query);
+
+    private static string Where(Course course) =>
+        string.Join(" ", new[] { course.City, course.State }.Where(p => !string.IsNullOrWhiteSpace(p)));
+
+    /// <summary>The course's own website, or a search for it when the map doesn't list one.</summary>
+    public static string CourseRates(Course course) =>
+        SafeWebsite(course.Website) ?? Google($"\"{course.Name}\" {Where(course)} golf course official website rates".Replace("  ", " "));
+
+    public static bool HasWebsite(Course course) => SafeWebsite(course.Website) is not null;
+
+    /// <summary>Searches the course's own website for specials, deals and twilight rates.</summary>
+    public static string CourseSpecials(Course course)
     {
-        var place = string.IsNullOrWhiteSpace(course.City) ? "" : $" {course.City}";
-        var q = $"\"{course.Name}\"{place} tee times site:{site}";
-        return "https://www.google.com/search?q=" + Uri.EscapeDataString(q);
+        if (SafeWebsite(course.Website) is string site && Uri.TryCreate(site, UriKind.Absolute, out var uri))
+        {
+            return Google($"site:{uri.Host} specials OR deals OR twilight OR promotions");
+        }
+        return Google($"\"{course.Name}\" {Where(course)} golf specials deals".Replace("  ", " "));
     }
+
+    /// <summary>Search one booking site for a course by name.</summary>
+    public static string SiteSearch(string site, string courseName, string? city) =>
+        Google($"\"{courseName}\"{(string.IsNullOrWhiteSpace(city) ? "" : " " + city)} tee times site:{site}");
 
     public static string Directions(Course course) =>
         string.Create(CultureInfo.InvariantCulture,
@@ -179,6 +221,7 @@ public static class LinkBuilder
     public static string? SafeWebsite(string? url)
     {
         if (string.IsNullOrWhiteSpace(url)) return null;
+        url = url.Trim();
         if (!url.StartsWith("http", StringComparison.OrdinalIgnoreCase)) url = "https://" + url;
         return Uri.TryCreate(url, UriKind.Absolute, out var uri) &&
                (uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp)
