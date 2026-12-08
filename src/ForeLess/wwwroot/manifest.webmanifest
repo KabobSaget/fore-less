@@ -1,7 +1,7 @@
 {
   "name": "Fore Less: Cheaper Tee Times",
   "short_name": "Fore Less",
-  "description": "Find public golf courses by state and ZIP code, compare tee time rates and track the best deals.",
+  "description": "Find public golf courses by state and ZIP code, get rates and specials from each course's website, and track the best prices.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
