@@ -143,20 +143,20 @@ else if (State.HasSearched)
                         <div class="compare">
                             <span class="compare-label" id="cmp-@(c.Id.Replace('/', '-'))">Check rates on</span>
                             <div class="site-chips" role="group" aria-labelledby="cmp-@(c.Id.Replace('/', '-'))">
-                                @foreach (var (label, site) in BookingSites)
+                                @foreach (var (siteLabel, siteDomain) in BookingSites)
                                 {
-                                    <a class="site-chip" href="@LinkBuilder.SiteSearch(site, c)" target="_blank" rel="noopener"
-                                       aria-label="Check @c.Name rates on @label (opens in a new tab)">
-                                        <span>@label</span><Icon Name="external" />
+                                    <a class="site-chip" href="@LinkBuilder.SiteSearch(siteDomain, c)" target="_blank" rel="noopener"
+                                       aria-label="Check @c.Name rates on @siteLabel (opens in a new tab)">
+                                        <span>@siteLabel</span><Icon Name="external" />
                                     </a>
                                 }
                             </div>
                         </div>
 
                         <div class="card-actions">
-                            @if (LinkBuilder.SafeWebsite(c.Website) is string site)
+                            @if (LinkBuilder.SafeWebsite(c.Website) is string website)
                             {
-                                <a class="btn btn-small" href="@site" target="_blank" rel="noopener"><Icon Name="globe" />Website</a>
+                                <a class="btn btn-small" href="@website" target="_blank" rel="noopener"><Icon Name="globe" />Website</a>
                             }
                             <a class="btn btn-small btn-ghost" href="@LinkBuilder.Directions(c)" target="_blank" rel="noopener"><Icon Name="pin" />Directions</a>
                             <button type="button" class="btn btn-small btn-ghost" @onclick="() => LogRate(c)"><Icon Name="pencil" />Log rate</button>
