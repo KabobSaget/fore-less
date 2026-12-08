@@ -11,12 +11,18 @@ namespace ForeLess.Services;
 /// </summary>
 public sealed class CourseService(HttpClient http)
 {
-    // The main Overpass server first, then a public mirror if it is busy.
+    // Public Overpass servers, tried in order: quick-failing servers first, the slower
+    // but steady VK Maps server last. List: https://wiki.openstreetmap.org/wiki/Overpass_API
     private static readonly string[] Endpoints =
     [
-        "https://overpass-api.de/api/interpreter",
-        "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+        "https://overpass-api.de/api/interpreter",                 // FOSSGIS (main instance)
+        "https://overpass.private.coffee/api/interpreter",         // Private.coffee (formerly kumi.systems)
+        "https://overpass.openstreetmap.fr/api/interpreter",       // OpenStreetMap France
+        "https://maps.mail.ru/osm/tools/overpass/api/interpreter"  // VK Maps
     ];
+
+    // Give each server a fair chance without letting one slow server stall the search.
+    private static readonly TimeSpan PerServerTimeout = TimeSpan.FromSeconds(30);
 
     private static readonly HashSet<string> ClosedAccess =
         new(StringComparer.OrdinalIgnoreCase) { "private", "members", "no", "military" };
@@ -43,45 +49,47 @@ public sealed class CourseService(HttpClient http)
         Exception? lastError = null;
 
         // Public Overpass servers are often busy for a few seconds at a time,
-        // so try every server, wait briefly, and go round again.
-        for (var round = 0; round < 3; round++)
+        // so try every server, wait briefly, and go round once more.
+        for (var round = 0; round < 2; round++)
         {
-            if (round > 0) await Task.Delay(TimeSpan.FromSeconds(2 * round), ct);
+            if (round > 0) await Task.Delay(TimeSpan.FromSeconds(3), ct);
 
             foreach (var endpoint in Endpoints)
             {
+                using var perServer = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                perServer.CancelAfter(PerServerTimeout);
                 try
                 {
                     using var content = new FormUrlEncodedContent(new Dictionary<string, string> { ["data"] = query });
-                    using var response = await http.PostAsync(endpoint, content, ct);
+                    using var response = await http.PostAsync(endpoint, content, perServer.Token);
                     if (!response.IsSuccessStatusCode)
                     {
                         lastError = new HttpRequestException($"Overpass returned {(int)response.StatusCode}.");
-                        continue; // 429 / 502 / 504 are common when the server is busy; try the mirror.
+                        continue; // 429 / 502 / 504 mean the server is busy; try the next one.
                     }
 
                     var mediaType = response.Content.Headers.ContentType?.MediaType ?? "";
                     if (!mediaType.Contains("json", StringComparison.OrdinalIgnoreCase))
                     {
-                        lastError = new HttpRequestException($"Overpass mirror answered with {mediaType}, not data.");
-                        continue; // Some mirrors answer with a web page when busy or moved.
+                        lastError = new HttpRequestException($"Overpass server answered with {mediaType}, not data.");
+                        continue; // A server with a database problem answers with an HTML error page.
                     }
 
-                    var body = await response.Content.ReadFromJsonAsync<OverpassResponse>(cancellationToken: ct);
+                    var body = await response.Content.ReadFromJsonAsync<OverpassResponse>(cancellationToken: perServer.Token);
                     return Map(body?.Elements ?? []);
                 }
                 catch (OperationCanceledException) when (ct.IsCancellationRequested)
                 {
                     throw;
                 }
-                catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
+                catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or System.Text.Json.JsonException)
                 {
-                    lastError = ex;
+                    lastError = ex; // Includes this server's own timeout.
                 }
             }
         }
 
-        throw new CourseLookupException("The course map server is in a rain delay. Please try again in a minute.", lastError);
+        throw new CourseLookupException("The course map servers are in a rain delay. Please try again in a minute.", lastError);
     }
 
     private static List<Course> Map(IEnumerable<OverpassElement> elements)

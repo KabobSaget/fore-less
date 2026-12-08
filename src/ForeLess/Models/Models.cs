@@ -23,7 +23,7 @@ public sealed class Course
     /// <summary>True when OSM marks the course as open to the public.</summary>
     public bool IsMarkedPublic => Access is "yes" or "public" or "permissive" or "customers";
 
-    public string AccessLabel => IsMarkedPublic ? "Public" : "Access not listed";
+    public string AccessLabel => IsMarkedPublic ? "Public" : "Call to confirm public play";
 
     public string Locality
     {

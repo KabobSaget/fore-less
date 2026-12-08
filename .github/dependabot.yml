@@ -1,6 +1,8 @@
 version: 2
 updates:
-  # .NET packages used by the Blazor app
+  # .NET packages used by the Blazor app.
+  # Stay on .NET 10 (LTS): skip major jumps such as 11.x so the two
+  # Microsoft.AspNetCore packages always move together on the same version.
   - package-ecosystem: "nuget"
     directory: "/src/ForeLess"
     schedule:
@@ -13,6 +15,21 @@ updates:
       aspnetcore:
         patterns:
           - "Microsoft.AspNetCore.*"
+    ignore:
+      - dependency-name: "Microsoft.AspNetCore.*"
+        update-types: ["version-update:semver-major"]
+
+  # .NET SDK version in global.json (security and bug-fix releases)
+  - package-ecosystem: "dotnet-sdk"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "wednesday"
+    labels:
+      - "dependencies"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   # GitHub Actions used by the deploy workflow
   - package-ecosystem: "github-actions"

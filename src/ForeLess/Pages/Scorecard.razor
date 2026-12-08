@@ -17,6 +17,7 @@
     <form class="panel rate-form" @onsubmit="AddAsync" @onsubmit:preventDefault>
         <h2>Log a rate</h2>
 
+        <div class="rate-form-grid">
         <div class="field">
             <label for="course">Course</label>
             <input id="course" type="text" maxlength="120" @bind="form.CourseName" placeholder="e.g. Torrey Pines South" />
@@ -66,22 +67,23 @@
             <label for="notes">Notes <span class="hint">(optional)</span></label>
             <input id="notes" type="text" maxlength="200" @bind="form.Notes" placeholder="e.g. Twilight rate after 3 p.m." />
         </div>
+        </div>
 
         @if (formError is not null)
         {
             <div class="alert alert-error" role="alert">@formError</div>
         }
 
-        <button type="submit" class="btn btn-primary btn-block">Add to scorecard</button>
+        <button type="submit" class="btn btn-primary btn-block"><Icon Name="pencil" /> Add to scorecard</button>
     </form>
 
-    <section class="panel">
+    <section class="panel card-list">
         <div class="results-head">
             <h2>@CardTitle</h2>
             @if (entries.Count > 0)
             {
                 <div class="head-actions">
-                    <button type="button" class="btn btn-small btn-ghost" @onclick="ExportAsync">Export CSV</button>
+                    <button type="button" class="btn btn-small btn-ghost" @onclick="ExportAsync"><Icon Name="download" />Export CSV</button>
                     @if (confirmClear)
                     {
                         <button type="button" class="btn btn-small btn-danger" @onclick="ClearAsync">Yes, clear it all</button>
@@ -105,7 +107,7 @@
         else
         {
             <div class="table-wrap">
-                <table class="scorecard-table">
+                <table class="scorecard-table stack-table">
                     <thead>
                         <tr>
                             <th scope="col">#</th>
@@ -125,21 +127,21 @@
                         {
                             rank++;
                             <tr class="@(rank == 1 ? "row-best" : null)" @key="e.Id">
-                                <td class="num">@(rank == 1 ? "★" : rank.ToString(CultureInfo.InvariantCulture))</td>
-                                <td>
+                                <td class="num cell-rank" data-label="Rank">@(rank == 1 ? "★" : rank.ToString(CultureInfo.InvariantCulture))</td>
+                                <td class="cell-course" data-label="Course">
                                     <span class="cell-strong">@e.CourseName</span>
                                     @if (!string.IsNullOrWhiteSpace(e.Notes))
                                     {
                                         <span class="cell-note">@e.Notes</span>
                                     }
                                 </td>
-                                <td class="nowrap">@e.PlayDate.ToString("MMM d", CultureInfo.InvariantCulture)@(e.TeeTime is TimeOnly t ? " · " + t.ToString("h:mm tt", CultureInfo.InvariantCulture) : "")</td>
-                                <td class="num">@e.Holes</td>
-                                <td class="num">@Fmt.Money(e.PricePerPlayer)</td>
-                                <td class="num">@Fmt.Money(e.PricePerHole)</td>
-                                <td>@(e.CartIncluded ? "Yes" : "No")</td>
-                                <td>@e.Source</td>
-                                <td>
+                                <td class="nowrap" data-label="When">@e.PlayDate.ToString("MMM d", CultureInfo.InvariantCulture)@(e.TeeTime is TimeOnly t ? " · " + t.ToString("h:mm tt", CultureInfo.InvariantCulture) : "")</td>
+                                <td class="num" data-label="Holes">@e.Holes</td>
+                                <td class="num" data-label="Per player">@Fmt.Money(e.PricePerPlayer)</td>
+                                <td class="num" data-label="Per hole">@Fmt.Money(e.PricePerHole)</td>
+                                <td data-label="Cart">@(e.CartIncluded ? "Yes" : "No")</td>
+                                <td data-label="Source">@e.Source</td>
+                                <td class="cell-remove" data-label="">
                                     <button type="button" class="icon-btn" aria-label="Remove @e.CourseName" @onclick="() => RemoveAsync(e.Id)">×</button>
                                 </td>
                             </tr>

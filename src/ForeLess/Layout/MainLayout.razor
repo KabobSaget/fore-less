@@ -4,32 +4,32 @@
 
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="">
-            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-                <rect x="9" y="3" width="2.5" height="24" fill="currentColor" />
-                <path d="M11.5 3 L26 8 L11.5 13 Z" fill="var(--flag)" />
-                <ellipse cx="10" cy="28" rx="8" ry="2.2" fill="var(--grass)" />
-            </svg>
+        <a class="brand" href="" aria-label="Fore Less home">
+            <BrandMark />
             <span class="brand-text">Fore <span class="brand-accent">Less</span></span>
         </a>
         <nav class="nav" aria-label="Main">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">Clubhouse</NavLink>
-            <NavLink class="nav-link" href="deals">Pro Shop Deals</NavLink>
-            <NavLink class="nav-link" href="scorecard">My Scorecard</NavLink>
-            <NavLink class="nav-link" href="caddie-notes">Caddie Notes</NavLink>
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All"><Icon Name="flag" /><span>Clubhouse</span></NavLink>
+            <NavLink class="nav-link" href="deals"><Icon Name="tag" /><span>Pro Shop<span class="nav-long"> Deals</span></span></NavLink>
+            <NavLink class="nav-link" href="scorecard"><Icon Name="card" /><span><span class="nav-long">My </span>Scorecard</span></NavLink>
+            <NavLink class="nav-link" href="caddie-notes"><Icon Name="info" /><span>Caddie Notes</span></NavLink>
         </nav>
     </div>
 </header>
 
-<main id="main" class="page">
-    @Body
-</main>
+<div class="course">
+    <CourseScene />
+    <main id="main" class="page">
+        @Body
+    </main>
+</div>
 
 <footer class="footer">
     <div class="footer-inner">
         <p>
             Course data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL).
-            ZIP lookup by <a href="https://www.zippopotam.us/" target="_blank" rel="noopener">Zippopotam.us</a>.
+            ZIP lookup by <a href="https://www.zippopotam.us/" target="_blank" rel="noopener">Zippopotam.us</a>, with
+            <a href="https://nominatim.org/" target="_blank" rel="noopener">Nominatim</a> as backup.
         </p>
         <p>
             Fore Less is an independent project and is not affiliated with GolfNow, TeeOff, GolfPass, Supreme Golf or Lightspeed.

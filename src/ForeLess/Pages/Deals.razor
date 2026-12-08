@@ -55,7 +55,7 @@ else if (deals is not null)
                     <span class="hint small">Checked @d.LastVerified</span>
                     @if (!string.IsNullOrEmpty(d.Url))
                     {
-                        <a class="btn btn-small" href="@d.Url" target="_blank" rel="noopener">Visit @d.Provider</a>
+                        <a class="btn btn-small" href="@d.Url" target="_blank" rel="noopener">Visit @d.Provider<Icon Name="external" /></a>
                     }
                 </footer>
             </article>

@@ -20,7 +20,7 @@
     </div>
 
     <form class="search-card" @onsubmit="SearchAsync" @onsubmit:preventDefault>
-        <h2 class="search-title">Find your tee box</h2>
+        <h2 class="search-title"><Icon Name="flag" /> Find your tee box</h2>
 
         <div class="field">
             <label for="state">State</label>
@@ -53,7 +53,8 @@
         <p class="hint small">No ZIP code? We'll list public courses across the whole state.</p>
 
         <button type="submit" class="btn btn-primary btn-block" disabled="@busy">
-            @(busy ? "Lining up the putt…" : "Tee it up")
+            <Icon Name="tee" />
+            <span>@(busy ? "Lining up the putt…" : "Tee it up")</span>
         </button>
     </form>
 </section>
@@ -78,7 +79,7 @@
 }
 else if (State.HasSearched)
 {
-    <section class="results" aria-labelledby="results-title">
+    <section class="sheet results" aria-labelledby="results-title">
         <div class="results-head">
             <h2 id="results-title">@ResultsTitle</h2>
             <label class="sort">
@@ -105,7 +106,7 @@ else if (State.HasSearched)
         {
             <p class="hint">
                 Tap a booking site to see that course's current rates and deals there. Saw a good price?
-                Use <strong>Log a rate</strong> to add it to your scorecard so you can compare later.
+                Use <strong>Log rate</strong> to add it to your scorecard so you can compare later.
             </p>
 
             <ol class="course-grid">
@@ -130,7 +131,7 @@ else if (State.HasSearched)
 
                         <div class="badges">
                             <span class="badge @(c.IsMarkedPublic ? "badge-public" : "badge-unknown")"
-                                  title="@(c.IsMarkedPublic ? "Mapped as open to the public" : "Map data doesn't say. Call ahead to confirm public play.")">
+                                  title="@(c.IsMarkedPublic ? "Mapped as open to the public" : "The map doesn't list who can play here.")">
                                 @c.AccessLabel
                             </span>
                             @if (lows.TryGetValue(c.Id, out var low))
@@ -140,20 +141,25 @@ else if (State.HasSearched)
                         </div>
 
                         <div class="compare">
-                            <span class="compare-label">Check rates on</span>
-                            <a href="@LinkBuilder.SiteSearch("golfnow.com", c)" target="_blank" rel="noopener">GolfNow</a>
-                            <a href="@LinkBuilder.SiteSearch("teeoff.com", c)" target="_blank" rel="noopener">TeeOff</a>
-                            <a href="@LinkBuilder.SiteSearch("supremegolf.com", c)" target="_blank" rel="noopener">Supreme Golf</a>
-                            <a href="@LinkBuilder.SiteSearch("chronogolf.com", c)" target="_blank" rel="noopener">Chronogolf</a>
+                            <span class="compare-label" id="cmp-@(c.Id.Replace('/', '-'))">Check rates on</span>
+                            <div class="site-chips" role="group" aria-labelledby="cmp-@(c.Id.Replace('/', '-'))">
+                                @foreach (var (label, site) in BookingSites)
+                                {
+                                    <a class="site-chip" href="@LinkBuilder.SiteSearch(site, c)" target="_blank" rel="noopener"
+                                       aria-label="Check @c.Name rates on @label (opens in a new tab)">
+                                        <span>@label</span><Icon Name="external" />
+                                    </a>
+                                }
+                            </div>
                         </div>
 
                         <div class="card-actions">
                             @if (LinkBuilder.SafeWebsite(c.Website) is string site)
                             {
-                                <a class="btn btn-small" href="@site" target="_blank" rel="noopener">Course site</a>
+                                <a class="btn btn-small" href="@site" target="_blank" rel="noopener"><Icon Name="globe" />Website</a>
                             }
-                            <a class="btn btn-small btn-ghost" href="@LinkBuilder.Directions(c)" target="_blank" rel="noopener">Directions</a>
-                            <button type="button" class="btn btn-small btn-ghost" @onclick="() => LogRate(c)">Log a rate</button>
+                            <a class="btn btn-small btn-ghost" href="@LinkBuilder.Directions(c)" target="_blank" rel="noopener"><Icon Name="pin" />Directions</a>
+                            <button type="button" class="btn btn-small btn-ghost" @onclick="() => LogRate(c)"><Icon Name="pencil" />Log rate</button>
                         </div>
                     </li>
                 }
@@ -163,7 +169,7 @@ else if (State.HasSearched)
 
     @if (LiveRates.IsConfigured && State.Place is not null)
     {
-        <section class="panel live" aria-labelledby="live-title">
+        <section class="sheet live" aria-labelledby="live-title">
             <div class="results-head">
                 <h2 id="live-title">Live tee sheet</h2>
                 <label class="sort">
@@ -183,7 +189,7 @@ else if (State.HasSearched)
             else
             {
                 <div class="table-wrap">
-                    <table class="scorecard-table">
+                    <table class="scorecard-table stack-table">
                         <thead>
                             <tr><th scope="col">Course</th><th scope="col">Time</th><th scope="col">Holes</th><th scope="col" class="num">Per player</th><th scope="col">Book</th></tr>
                         </thead>
@@ -191,11 +197,11 @@ else if (State.HasSearched)
                             @foreach (var o in liveOffers)
                             {
                                 <tr class="@(o.IsDeal ? "row-deal" : null)">
-                                    <td>@o.CourseName</td>
-                                    <td>@o.TeeTime.ToString("h:mm tt", CultureInfo.InvariantCulture)</td>
-                                    <td>@o.Holes</td>
-                                    <td class="num">@Fmt.Money(o.PricePerPlayer)</td>
-                                    <td><a href="@o.BookingUrl" target="_blank" rel="noopener">@o.Provider</a></td>
+                                    <td class="cell-course" data-label="Course">@o.CourseName</td>
+                                    <td data-label="Time">@o.TeeTime.ToString("h:mm tt", CultureInfo.InvariantCulture)</td>
+                                    <td data-label="Holes">@o.Holes</td>
+                                    <td class="num" data-label="Per player">@Fmt.Money(o.PricePerPlayer)</td>
+                                    <td data-label="Book"><a href="@o.BookingUrl" target="_blank" rel="noopener">@o.Provider</a></td>
                                 </tr>
                             }
                         </tbody>
@@ -207,7 +213,7 @@ else if (State.HasSearched)
 }
 else
 {
-    <section class="how">
+    <section class="sheet how">
         <h2>How to shoot under par on green fees</h2>
         <ol class="steps">
             <li><strong>Find your courses.</strong> Search by state, or add a ZIP code to see what's closest.</li>
@@ -219,6 +225,14 @@ else
 }
 
 @code {
+    private static readonly (string Label, string Site)[] BookingSites =
+    [
+        ("GolfNow", "golfnow.com"),
+        ("TeeOff", "teeoff.com"),
+        ("Supreme Golf", "supremegolf.com"),
+        ("Chronogolf", "chronogolf.com")
+    ];
+
     private static readonly string[] LoadingLines =
     [
         "Raking the bunkers…",

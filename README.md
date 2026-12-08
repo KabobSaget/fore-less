@@ -2,7 +2,7 @@
 
 **Play more. Pay *fore* less.** Fore Less helps everyday golfers find public courses by state and ZIP code, compare each course's tee time rates across the big booking sites, and keep a scorecard of the cheapest rates they find.
 
-Built with **C# and HTML** (Blazor WebAssembly on .NET 10) and hosted free on **GitHub Pages**.
+Built with **C# and HTML** (Blazor WebAssembly on .NET 10) and hosted free on **GitHub Pages** at https://foreless.pixelpeaktools.com. It works in desktop browsers and on iPad, Android tablets, iPhone and Android phones, and can be added to a home screen like an app.
 
 ## What's on the course
 
@@ -12,14 +12,15 @@ Built with **C# and HTML** (Blazor WebAssembly on .NET 10) and hosted free on **
 | **Pro Shop Deals** | Hand-checked deal programs and specials: GolfNow Hot Deals, TeeOff DEAL Times and promo codes, Supreme Golf comparison, GolfPass membership, booking direct on Chronogolf, and pro-shop specials. Each card shows the date it was last checked. |
 | **My Scorecard** | Log the rates you find. Fore Less ranks them by price per hole (so 9- and 18-hole rates compare fairly), stars your low card, and exports to CSV. Saved only in your browser. |
 | **Caddie Notes** | Data sources, accuracy notes and privacy. |
+| **Add to home screen** | On iPhone or iPad: Safari → Share → Add to Home Screen. On Android: Chrome menu → Install app (or Add to Home screen). |
 | **Live tee sheet** *(optional)* | Shows live tee times once you connect an approved rates back end (see below). |
 
 ## Data sources
 
 | Data | Source | Link |
 | --- | --- | --- |
-| Golf courses | OpenStreetMap (`leisure=golf_course`), queried live with the Overpass API. © OpenStreetMap contributors, ODbL. | https://wiki.openstreetmap.org/wiki/Tag:leisure%3Dgolf_course · https://wiki.openstreetmap.org/wiki/Overpass_API |
-| ZIP code → city, state, coordinates | Zippopotam.us (free, no key) | https://docs.zippopotam.us/docs/getting-started/ |
+| Golf courses | OpenStreetMap (`leisure=golf_course`), queried live with the Overpass API. Four public servers are tried in turn: overpass-api.de, overpass.private.coffee, overpass.openstreetmap.fr and maps.mail.ru. © OpenStreetMap contributors, ODbL. | https://wiki.openstreetmap.org/wiki/Tag:leisure%3Dgolf_course · https://wiki.openstreetmap.org/wiki/Overpass_API |
+| ZIP code → city, state, coordinates | Zippopotam.us (free, no key), with OpenStreetMap Nominatim as a backup used only when Zippopotam.us fails (one request per search, results cached, per its usage policy) | https://docs.zippopotam.us/docs/getting-started/ · https://operations.osmfoundation.org/policies/nominatim/ |
 | GolfNow Hot Deals | GolfNow | https://www.golfnow.com/hotdeals |
 | TeeOff DEAL Times, promo codes, FAQ | TeeOff | https://www.teeoff.com/deal-times/search · https://www.teeoff.com/tee-times/promo-codes-and-offers · https://blog.teeoff.com/faqs/ |
 | Supreme Golf (compares GolfNow, TeeOff, Golf18 Network and others) | Supreme Golf App Store listing | https://apps.apple.com/app/id909762897 |
@@ -94,10 +95,11 @@ src/ForeLess/
   Services/CourseService.cs  Course search (OpenStreetMap / Overpass)
   Services/AppServices.cs    Deals, scorecard storage, live rates, links
   Pages/                     Clubhouse (Home), Deals, Scorecard, Caddie Notes, Not Found
-  Layout/MainLayout.razor    Header, nav and footer
-  wwwroot/                   index.html, CSS, JS helper, deals.json, appsettings.json
+  Layout/                    Header, course scene, logo and icons
+  wwwroot/                   index.html, CSS, JS helper, app icons, manifest, deals.json, appsettings.json
 .github/workflows/deploy.yml Build and deploy to GitHub Pages
-.github/dependabot.yml       Weekly NuGet and GitHub Actions updates
+.github/dependabot.yml       Weekly NuGet, .NET SDK and GitHub Actions updates (stays on .NET 10)
+global.json                  .NET SDK version (10.0.x)
 ```
 
 ## Community
