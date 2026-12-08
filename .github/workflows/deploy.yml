@@ -48,6 +48,11 @@ jobs:
           # Point the app at the right base path.
           sed -i "s|<base href=\"/\" />|<base href=\"${BASE_PATH}\" />|" "$site/index.html"
           grep -q "<base href=\"${BASE_PATH}\" />" "$site/index.html" || { echo "Base href was not set"; exit 1; }
+          # Give the stylesheet, script and manifest a per-deploy version so browsers
+          # pick up new styles right away instead of using a cached copy.
+          ver="${GITHUB_SHA::8}"
+          sed -i "s|href=\"css/app.css\"|href=\"css/app.css?v=${ver}\"|; s|src=\"js/foreless.js\"|src=\"js/foreless.js?v=${ver}\"|; s|href=\"manifest.webmanifest\"|href=\"manifest.webmanifest?v=${ver}\"|" "$site/index.html"
+          grep -q "css/app.css?v=${ver}" "$site/index.html" || { echo "CSS version stamp missing"; exit 1; }
           # Deep links like /deals load the app instead of a GitHub 404 page.
           cp "$site/index.html" "$site/404.html"
           # Keep Jekyll from hiding the _framework folder.
