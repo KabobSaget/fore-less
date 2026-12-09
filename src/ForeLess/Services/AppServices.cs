@@ -239,8 +239,11 @@ public static class LinkBuilder
         Pick(known?.MembershipUrl) ?? OnSite(course, "membership annual pass", "golf membership");
 
     /// <summary>Specials, deals and twilight offers on the course's own site.</summary>
-    public static string CourseSpecials(Course course) =>
-        SiteHost(course) is string host
+    public static string CourseSpecials(Course course, CourseRates? known = null) =>
+        known is not null && Uri.TryCreate(known.RatesUrl, UriKind.Absolute, out var rates)
+            // Operators that run several courses share one website, so name the course too.
+            ? Google($"site:{rates.Host} \"{known.Name.Split(" (")[0]}\" specials OR deals OR twilight")
+            : SiteHost(course) is string host
             ? Google($"site:{host} specials OR deals OR twilight OR promotions")
             : Google($"\"{course.Name}\" {Where(course)} golf specials deals".Replace("  ", " "));
 

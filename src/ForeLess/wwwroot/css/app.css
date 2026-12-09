@@ -359,10 +359,12 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
 .rate-extras ul { margin: .2rem 0 .3rem; padding-left: 1.1rem; }
 .rate-extras li { margin-bottom: .15rem; }
 .rate-card .hint { margin: .3rem 0 0; }
-.link-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr)); gap: .4rem; }
-.link-row .btn { white-space: normal; text-align: center; line-height: 1.15; }
-.link-row .btn { padding-left: .3rem; padding-right: .3rem; gap: .3rem; }
-.link-row .btn .icon { width: 1em; height: 1em; }
+.link-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+.link-row .btn {
+  flex-direction: column; gap: .15rem; white-space: normal; text-align: center; line-height: 1.1;
+  padding: .4rem .2rem; font-size: .72rem; letter-spacing: .03em; min-height: var(--tap); border-radius: var(--radius);
+}
+.link-row .btn .icon { width: 1.05em; height: 1.05em; }
 .vendor-link {
   display: inline-block; margin-top: .65rem; align-self: flex-start;
   font-size: .86rem; font-weight: 600; color: var(--muted);
