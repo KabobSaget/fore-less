@@ -717,5 +717,1013 @@
         ]
       }
     ]
+  },
+  {
+    "id": "atl-chastain",
+    "name": "Chastain Park Golf Course",
+    "state": "GA",
+    "match": [
+      "Chastain Park Golf",
+      "Chastain Golf"
+    ],
+    "exclude": [],
+    "operator": "City of Atlanta",
+    "ratesUrl": "https://www.cityofatlantagolf.com/rates/",
+    "teeTimesUrl": "https://chastain-park.book.teeitup.com/",
+    "membershipUrl": "https://www.cityofatlantagolf.com/fore-pass/",
+    "membershipLabel": "Fore Pass",
+    "sourceUrl": "https://www.cityofatlantagolf.com/rates/",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "Green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Resident Mon–Thu",
+          "Resident Fri–Sun & holidays",
+          "Non-resident Mon–Thu",
+          "Non-resident Fri–Sun & holidays"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              23.5,
+              26.5,
+              28,
+              32
+            ]
+          },
+          {
+            "label": "18 holes, senior (55+)",
+            "prices": [
+              9.4,
+              15,
+              11,
+              16
+            ]
+          },
+          {
+            "label": "18 holes, junior (17 and under)",
+            "prices": [
+              13.5,
+              15.5,
+              14.5,
+              16.75
+            ]
+          },
+          {
+            "label": "Twilight (walk or ride)",
+            "prices": [
+              23.5,
+              28,
+              29.5,
+              31.5
+            ]
+          },
+          {
+            "label": "Super twilight (walk or ride)",
+            "prices": [
+              19.25,
+              19.25,
+              19.25,
+              19.25
+            ]
+          }
+        ],
+        "fees": [
+          "Power cart: $13.50 per person",
+          "Rental clubs: $40 (18 holes), $20 (9 holes)",
+          "No-show fee of the rack rate per player for tee times missed or cancelled within 24 hours"
+        ],
+        "notes": [
+          "Prices are green fees only; add the cart fee to ride.",
+          "Youth on Course members play for $5 at all four city courses."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atl-browns-mill",
+    "name": "Browns Mill Golf Course",
+    "state": "GA",
+    "match": [
+      "Browns Mill Golf",
+      "Brown's Mill Golf",
+      "Brown’s Mill Golf"
+    ],
+    "exclude": [],
+    "operator": "City of Atlanta",
+    "ratesUrl": "https://www.cityofatlantagolf.com/rates/",
+    "teeTimesUrl": "https://browns-mill-golf-course.book.teeitup.com/",
+    "membershipUrl": "https://www.cityofatlantagolf.com/fore-pass/",
+    "membershipLabel": "Fore Pass",
+    "sourceUrl": "https://www.cityofatlantagolf.com/rates/",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "Green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Resident Mon–Thu",
+          "Resident Fri–Sun & holidays",
+          "Non-resident Mon–Thu",
+          "Non-resident Fri–Sun & holidays"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              23.5,
+              26.5,
+              28,
+              32
+            ]
+          },
+          {
+            "label": "18 holes, senior (55+)",
+            "prices": [
+              9.4,
+              15,
+              11,
+              16
+            ]
+          },
+          {
+            "label": "18 holes, junior (17 and under)",
+            "prices": [
+              13.5,
+              15.5,
+              14.5,
+              16.75
+            ]
+          },
+          {
+            "label": "Twilight (walk or ride)",
+            "prices": [
+              23.5,
+              28,
+              29.5,
+              31.5
+            ]
+          },
+          {
+            "label": "Super twilight (walk or ride)",
+            "prices": [
+              19.25,
+              19.25,
+              19.25,
+              19.25
+            ]
+          }
+        ],
+        "fees": [
+          "Power cart: $13.50 per person",
+          "Rental clubs: $40 (18 holes), $20 (9 holes)",
+          "No-show fee of the rack rate per player for tee times missed or cancelled within 24 hours"
+        ],
+        "notes": [
+          "Prices are green fees only; add the cart fee to ride.",
+          "Youth on Course members play for $5 at all four city courses."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atl-tup-holmes",
+    "name": "Alfred \"Tup\" Holmes Golf Course",
+    "state": "GA",
+    "match": [
+      "Tup Holmes"
+    ],
+    "exclude": [],
+    "operator": "City of Atlanta",
+    "ratesUrl": "https://www.cityofatlantagolf.com/rates/",
+    "teeTimesUrl": "https://alfred-tup-holmes.book.teeitup.com/",
+    "membershipUrl": "https://www.cityofatlantagolf.com/fore-pass/",
+    "membershipLabel": "Fore Pass",
+    "sourceUrl": "https://www.cityofatlantagolf.com/rates/",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "Green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Mon–Thu",
+          "Fri–Sun & holidays"
+        ],
+        "rows": [
+          {
+            "label": "18 holes, walking",
+            "prices": [
+              20.5,
+              27.5
+            ]
+          },
+          {
+            "label": "18 holes, with cart",
+            "prices": [
+              28,
+              35
+            ]
+          },
+          {
+            "label": "Twilight (walk or ride)",
+            "prices": [
+              19.25,
+              19.25
+            ]
+          },
+          {
+            "label": "9 holes (walk or ride)",
+            "prices": [
+              18,
+              25
+            ]
+          }
+        ],
+        "fees": [
+          "Rental clubs: $40 (18 holes), $20 (9 holes)",
+          "No-show fee of the rack rate per player for tee times missed or cancelled within 24 hours"
+        ],
+        "notes": [
+          "Youth on Course members play for $5 at all four city courses."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atl-candler-park",
+    "name": "Candler Park Golf Course (9 holes)",
+    "state": "GA",
+    "match": [
+      "Candler Park Golf"
+    ],
+    "exclude": [],
+    "operator": "City of Atlanta",
+    "ratesUrl": "https://www.cityofatlantagolf.com/rates/",
+    "teeTimesUrl": "https://candler-park-golf-course.book.teeitup.com/",
+    "membershipUrl": "https://www.cityofatlantagolf.com/fore-pass/",
+    "membershipLabel": "Fore Pass",
+    "sourceUrl": "https://www.cityofatlantagolf.com/rates/",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "9-hole green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Resident Mon–Thu",
+          "Resident Fri–Sun & holidays",
+          "Non-resident Mon–Thu",
+          "Non-resident Fri–Sun & holidays"
+        ],
+        "rows": [
+          {
+            "label": "9 holes",
+            "prices": [
+              9,
+              11,
+              11,
+              13
+            ]
+          },
+          {
+            "label": "9 holes, senior (55+)",
+            "prices": [
+              6.75,
+              7.25,
+              7.25,
+              8.25
+            ]
+          },
+          {
+            "label": "9 holes, junior (17 and under)",
+            "prices": [
+              7.25,
+              7.75,
+              8.25,
+              8.25
+            ]
+          }
+        ],
+        "fees": [
+          "Pull cart: $4",
+          "Rental clubs: $20"
+        ],
+        "notes": [
+          "Walking only. Fore Pass holders walk free after 4:00 p.m.",
+          "Youth on Course members play for $5 at all four city courses."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jekyll-island",
+    "name": "Jekyll Island Golf Club",
+    "state": "GA",
+    "match": [
+      "Jekyll Island Golf",
+      "Great Dunes",
+      "Pine Lakes at Jekyll",
+      "Indian Mound"
+    ],
+    "exclude": [],
+    "operator": "Jekyll Island Authority",
+    "ratesUrl": "https://www.jekyllisland.com/activities/golf/rates-instruction/rates-passes/",
+    "teeTimesUrl": "https://jekyll-island-golf-courses.book.teeitup.com/?course=1752,1754,1751",
+    "membershipUrl": "https://www.jekyllisland.com/activities/golf/rates-instruction/rates-passes/",
+    "membershipLabel": "Greens passes",
+    "sourceUrl": "https://www.jekyllisland.com/activities/golf/rates-instruction/rates-passes/",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "Rack rates",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Indian Mound",
+          "Pine Lakes",
+          "Great Dunes"
+        ],
+        "rows": [
+          {
+            "label": "18 holes with cart",
+            "prices": [
+              75,
+              95,
+              135
+            ]
+          },
+          {
+            "label": "18 holes walking",
+            "prices": [
+              50,
+              70,
+              110
+            ]
+          },
+          {
+            "label": "9 holes with cart",
+            "prices": [
+              45,
+              55,
+              null
+            ]
+          },
+          {
+            "label": "9 holes walking",
+            "prices": [
+              30,
+              50,
+              null
+            ]
+          },
+          {
+            "label": "Twilight with cart",
+            "prices": [
+              55,
+              70,
+              null
+            ]
+          },
+          {
+            "label": "Junior (17 and under), 18 holes with cart",
+            "prices": [
+              30,
+              50,
+              60
+            ]
+          },
+          {
+            "label": "Junior, 9 holes with cart",
+            "prices": [
+              20,
+              30,
+              null
+            ]
+          },
+          {
+            "label": "Junior, 18 holes walking",
+            "prices": [
+              20,
+              40,
+              50
+            ]
+          },
+          {
+            "label": "Junior, 9 holes walking",
+            "prices": [
+              15,
+              20,
+              null
+            ]
+          }
+        ],
+        "fees": [
+          "Cart fee (when not included): $25 for 18 holes, $15 for 9 holes",
+          "Ride-along rider fee: $35",
+          "Rental clubs: $75 (18 holes), $45 (9 holes)",
+          "Cancel or change tee times at least 48 hours ahead, by phone (912-635-2368) or in person, or the card is charged",
+          "Prices are subject to change and Georgia sales tax"
+        ],
+        "notes": [
+          "Twilight starts after 3:00 p.m. July 1 to September 30 and after 2:00 p.m. October 1 to June 30.",
+          "Indian Mound is open October to May.",
+          "Active-duty military discount with valid ID; no senior discount."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "augusta-the-patch",
+    "name": "The Patch (Augusta Municipal Golf Course)",
+    "state": "GA",
+    "match": [
+      "Augusta Municipal Golf",
+      "The Patch"
+    ],
+    "exclude": [
+      "Loop"
+    ],
+    "operator": "Augusta Municipal Golf Course",
+    "ratesUrl": "https://www.golfthepatch.com/golf-rates-and-policies/",
+    "teeTimesUrl": "https://www.golfthepatch.com/book-a-tee-time/",
+    "membershipUrl": null,
+    "membershipLabel": "Memberships",
+    "sourceUrl": "https://www.golfthepatch.com/golf-rates-and-policies/",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "2026 green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Mon–Thu",
+          "Fri–Sun & holidays"
+        ],
+        "rows": [
+          {
+            "label": "Local resident ID, 18 holes",
+            "prices": [
+              25,
+              35
+            ]
+          },
+          {
+            "label": "Local resident ID, 9 holes",
+            "prices": [
+              18,
+              23
+            ]
+          },
+          {
+            "label": "Local senior (60+) or junior (under 18), 18 holes",
+            "prices": [
+              20,
+              30
+            ]
+          },
+          {
+            "label": "Local senior or junior, 9 holes",
+            "prices": [
+              15,
+              20
+            ]
+          },
+          {
+            "label": "Non-local, 18 holes",
+            "prices": [
+              85,
+              95
+            ]
+          }
+        ],
+        "fees": [
+          "Cart: $10 per player (18 holes), $7 (9 holes)",
+          "The Loop (9-hole short course): $15 local, $10 local senior or junior, $30 non-local by day; double on select nights"
+        ],
+        "notes": [
+          "Local rates need a government ID with a permanent address in Richmond, Columbia, McDuffie, Jefferson or Burke County (GA) or Edgefield or Aiken County (SC). Active-duty military also qualify.",
+          "Discounted rates may be limited to certain days or times."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "savannah-bacon-park",
+    "name": "Bacon Park Golf Course",
+    "state": "GA",
+    "match": [
+      "Bacon Park"
+    ],
+    "exclude": [],
+    "operator": "Bacon Park Golf Course",
+    "ratesUrl": "https://www.baconparkgolf.com/rates-fees/",
+    "teeTimesUrl": "https://bacon-park-golf-course.book.teeitup.com/",
+    "membershipUrl": null,
+    "membershipLabel": "Memberships",
+    "sourceUrl": "https://www.baconparkgolf.com/rates-fees/",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "Golf rates",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "With cart",
+          "Walking"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              58,
+              28
+            ]
+          },
+          {
+            "label": "9 holes",
+            "prices": [
+              35,
+              19
+            ]
+          },
+          {
+            "label": "18 holes, senior (62+) or military",
+            "prices": [
+              49,
+              22
+            ]
+          },
+          {
+            "label": "9 holes, senior (62+) or military",
+            "prices": [
+              32,
+              19
+            ]
+          },
+          {
+            "label": "18 holes, junior",
+            "prices": [
+              18,
+              null
+            ]
+          },
+          {
+            "label": "9 holes, junior",
+            "prices": [
+              16,
+              null
+            ]
+          }
+        ],
+        "fees": [
+          "Driving range: $12.50 large bag, $7 small bag (buy two, get a third free)"
+        ],
+        "notes": [
+          "The page lists one junior rate per round without saying whether a cart is included."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ga-arrowhead-pointe",
+    "name": "Arrowhead Pointe (Richard B. Russell State Park)",
+    "state": "GA",
+    "match": [
+      "Arrowhead Pointe"
+    ],
+    "exclude": [],
+    "operator": "Georgia State Parks",
+    "ratesUrl": "https://gastateparks.org/ArrowheadPointe",
+    "teeTimesUrl": "https://arrowhead-pointe-at-richard-b-russell.play.teeitup.com",
+    "membershipUrl": "https://gastateparks.org/Golfing",
+    "membershipLabel": "Greens Pass",
+    "sourceUrl": "https://gastateparks.org/ArrowheadPointe",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "Daily green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Weekday",
+          "Weekend"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              53,
+              64
+            ]
+          },
+          {
+            "label": "18 holes, twilight (after 2:00 p.m.)",
+            "prices": [
+              39,
+              50
+            ]
+          },
+          {
+            "label": "18 holes, junior (17 and under)",
+            "prices": [
+              30,
+              30
+            ]
+          },
+          {
+            "label": "9 holes",
+            "prices": [
+              39,
+              45
+            ]
+          },
+          {
+            "label": "9 holes, junior",
+            "prices": [
+              25,
+              25
+            ]
+          },
+          {
+            "label": "Replay 18",
+            "prices": [
+              28,
+              28
+            ]
+          },
+          {
+            "label": "Replay 9",
+            "prices": [
+              20,
+              20
+            ]
+          }
+        ],
+        "fees": [
+          "All rates include cart, tax and the day park pass",
+          "Senior rate: 20% off the green fee"
+        ],
+        "notes": [
+          "No walking or 9-hole rounds Friday to Sunday and holidays until after 1:00 p.m."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ga-highland-walk",
+    "name": "Highland Walk (Victoria Bryant State Park)",
+    "state": "GA",
+    "match": [
+      "Highland Walk"
+    ],
+    "exclude": [],
+    "operator": "Georgia State Parks",
+    "ratesUrl": "https://gastateparks.org/HighlandWalk",
+    "teeTimesUrl": "https://highland-walk-at-victoria-bryant.play.teeitup.com",
+    "membershipUrl": "https://gastateparks.org/Golfing",
+    "membershipLabel": "Greens Pass",
+    "sourceUrl": "https://gastateparks.org/HighlandWalk",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "Daily green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Weekday",
+          "Weekend"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              51,
+              60
+            ]
+          },
+          {
+            "label": "18 holes, senior (62+)",
+            "prices": [
+              46.15,
+              53.35
+            ]
+          },
+          {
+            "label": "18 holes, junior (17 and under)",
+            "prices": [
+              39,
+              39
+            ]
+          },
+          {
+            "label": "9 holes",
+            "prices": [
+              36,
+              39
+            ]
+          },
+          {
+            "label": "9 holes, senior (62+)",
+            "prices": [
+              32.65,
+              35.05
+            ]
+          },
+          {
+            "label": "9 holes, junior",
+            "prices": [
+              33,
+              33
+            ]
+          }
+        ],
+        "fees": [
+          "Driving range: $6 per basket",
+          "Non-playing rider needing an extra cart: $25"
+        ],
+        "notes": [
+          "Fridays and holidays are charged at weekend rates.",
+          "No 18-hole rounds sold after 1:00 p.m.; no 9-hole rounds after 3:00 p.m.",
+          "Walking allowed any time on weekdays and after 1:00 p.m. on weekends."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ga-brazells-creek",
+    "name": "Brazell's Creek (Jack Hill State Park)",
+    "state": "GA",
+    "match": [
+      "Brazell"
+    ],
+    "exclude": [],
+    "operator": "Georgia State Parks",
+    "ratesUrl": "https://gastateparks.org/BrazellsCreek",
+    "teeTimesUrl": "https://brazells-creek-golf-course.play.teeitup.com",
+    "membershipUrl": "https://gastateparks.org/Golfing",
+    "membershipLabel": "Greens Pass",
+    "sourceUrl": "https://gastateparks.org/BrazellsCreek",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "Daily green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Weekday",
+          "Weekend"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              47,
+              52
+            ]
+          },
+          {
+            "label": "18 holes, junior (17 and under)",
+            "prices": [
+              37,
+              37
+            ]
+          },
+          {
+            "label": "9 holes",
+            "prices": [
+              32,
+              34
+            ]
+          },
+          {
+            "label": "9 holes, junior",
+            "prices": [
+              29.44,
+              29.44
+            ]
+          }
+        ],
+        "fees": [
+          "Rates include tax",
+          "FootGolf: $10 per player, plus $25 cart and $3 ball rental"
+        ],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "ga-meadow-links",
+    "name": "Meadow Links (George T. Bagby State Park)",
+    "state": "GA",
+    "match": [
+      "Meadow Links",
+      "Bagby"
+    ],
+    "exclude": [],
+    "operator": "Georgia State Parks",
+    "ratesUrl": "https://gastateparks.org/MeadowLinks",
+    "teeTimesUrl": "https://meadow-links-golf-course.play.teeitup.com",
+    "membershipUrl": "https://gastateparks.org/Golfing",
+    "membershipLabel": "Greens Pass",
+    "sourceUrl": "https://gastateparks.org/MeadowLinks",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "Daily green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Weekday",
+          "Weekend"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              51,
+              51
+            ]
+          },
+          {
+            "label": "18 holes, junior (17 and under)",
+            "prices": [
+              10.5,
+              10.5
+            ]
+          },
+          {
+            "label": "9 holes",
+            "prices": [
+              32,
+              32
+            ]
+          }
+        ],
+        "fees": [
+          "Rates include tax"
+        ],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "ga-the-creek",
+    "name": "The Creek (Hard Labor Creek State Park)",
+    "state": "GA",
+    "match": [
+      "Hard Labor",
+      "The Creek at Hard"
+    ],
+    "exclude": [],
+    "operator": "Georgia State Parks",
+    "ratesUrl": "https://gastateparks.org/TheCreek",
+    "teeTimesUrl": "https://the-creek-at-hard-labor.play.teeitup.com",
+    "membershipUrl": "https://gastateparks.org/Golfing",
+    "membershipLabel": "Greens Pass",
+    "sourceUrl": "https://gastateparks.org/TheCreek",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "Daily green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Mon–Thu",
+          "Fri–Sun & holidays"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              51,
+              62
+            ]
+          },
+          {
+            "label": "18 holes, senior (62+)",
+            "prices": [
+              49,
+              59
+            ]
+          },
+          {
+            "label": "9 holes",
+            "prices": [
+              37,
+              42
+            ]
+          },
+          {
+            "label": "Twilight (after 2:00 p.m.)",
+            "prices": [
+              49,
+              59
+            ]
+          },
+          {
+            "label": "Junior (18 and under)",
+            "prices": [
+              30,
+              30
+            ]
+          },
+          {
+            "label": "Walking 18",
+            "prices": [
+              34,
+              39
+            ]
+          },
+          {
+            "label": "Walking 18, senior",
+            "prices": [
+              27.2,
+              31.2
+            ]
+          },
+          {
+            "label": "Walking 9",
+            "prices": [
+              25,
+              31
+            ]
+          },
+          {
+            "label": "Walking 9, senior",
+            "prices": [
+              22,
+              24.8
+            ]
+          },
+          {
+            "label": "Walking, junior",
+            "prices": [
+              12,
+              12
+            ]
+          }
+        ],
+        "fees": [
+          "Prices are plus tax",
+          "Annual Greens Pass members walk for $0"
+        ],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "ga-the-lakes",
+    "name": "The Lakes (Laura S. Walker State Park)",
+    "state": "GA",
+    "match": [
+      "Laura S. Walker",
+      "Laura Walker",
+      "The Lakes at Laura"
+    ],
+    "exclude": [],
+    "operator": "Georgia State Parks",
+    "ratesUrl": "https://gastateparks.org/TheLakes",
+    "teeTimesUrl": "https://the-lakes-at-laura-s-walker.play.teeitup.com",
+    "membershipUrl": "https://gastateparks.org/Golfing",
+    "membershipLabel": "Greens Pass",
+    "sourceUrl": "https://gastateparks.org/TheLakes",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "Daily green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Weekday",
+          "Weekend"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              52,
+              62.83
+            ]
+          },
+          {
+            "label": "9 holes",
+            "prices": [
+              38.28,
+              44.17
+            ]
+          }
+        ],
+        "fees": [
+          "Rates include cart and tax"
+        ],
+        "notes": []
+      }
+    ]
   }
 ]

@@ -229,6 +229,10 @@ public sealed class RateSheet
         DateOnly.TryParseExact(Effective, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture,
             System.Globalization.DateTimeStyles.None, out var d) ? d : DateOnly.MinValue;
 
+    /// <summary>False when the course's page doesn't give an effective date.</summary>
+    [JsonIgnore]
+    public bool HasEffectiveDate => EffectiveDate != DateOnly.MinValue;
+
     [JsonIgnore]
     public string EffectiveLabel =>
         EffectiveDate == DateOnly.MinValue ? Effective

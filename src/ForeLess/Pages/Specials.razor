@@ -100,7 +100,7 @@
                         <tr @key="r.Id">
                             <td class="cell-course" data-label="Course"><strong>@r.Name</strong><span class="hint small"> · @UsStates.NameFor(r.State)</span></td>
                             <td data-label="Rates in effect">
-                                @(sheet is null ? "—" : $"{sheet.Title}, from {sheet.EffectiveLabel}")
+                                @(sheet is null ? "—" : sheet.HasEffectiveDate ? $"{sheet.Title}, from {sheet.EffectiveLabel}" : $"{sheet.Title} (no effective date listed)")
                                 @if (next is not null && !ReferenceEquals(next, sheet))
                                 {
                                     <span class="hint small"> (@next.Title start @next.EffectiveLabel)</span>

@@ -3,7 +3,11 @@
     "id": "san-diego-city-golf",
     "operator": "City of San Diego",
     "state": "CA",
-    "courseNames": [ "Balboa Park", "Torrey Pines", "Mission Bay" ],
+    "courseNames": [
+      "Balboa Park",
+      "Torrey Pines",
+      "Mission Bay"
+    ],
     "specials": [
       "Twilight rates later in the day (start times change through the year)",
       "Lower rates for City of San Diego residents with a Resident ID Card (annual fee)",
@@ -13,6 +17,109 @@
     ],
     "ratesUrl": "https://www.sandiego.gov/park-and-recreation/golf",
     "sourceUrl": "https://www.sandiego.gov/park-and-recreation/golf",
+    "lastVerified": "2026-12-08"
+  },
+  {
+    "id": "city-of-atlanta-golf",
+    "operator": "City of Atlanta",
+    "state": "GA",
+    "courseNames": [
+      "Chastain Park Golf",
+      "Browns Mill Golf",
+      "Brown's Mill Golf",
+      "Tup Holmes",
+      "Candler Park Golf"
+    ],
+    "specials": [
+      "Fore Pass: $30 a month (four-month minimum) for discounted rates at all four city courses",
+      "Fore Pass perks: free walking after 6:00 p.m. at the 18-hole courses and a $10 early-bird 9 holes before 8:00 a.m. Monday to Friday",
+      "Youth on Course members play for $5 at all four courses, any day or time",
+      "Super twilight and twilight rates",
+      "Lower rates for City of Atlanta residents, seniors (55 and over) and juniors (17 and under)"
+    ],
+    "ratesUrl": "https://www.cityofatlantagolf.com/rates/",
+    "sourceUrl": "https://www.cityofatlantagolf.com/fore-pass/",
+    "lastVerified": "2026-12-08"
+  },
+  {
+    "id": "georgia-state-parks-golf",
+    "operator": "Georgia State Parks",
+    "state": "GA",
+    "courseNames": [
+      "Arrowhead Pointe",
+      "Highland Walk",
+      "Brazell",
+      "Meadow Links",
+      "Bagby",
+      "Hard Labor",
+      "Laura S. Walker",
+      "Laura Walker",
+      "Wallace Adams",
+      "Georgia Veterans"
+    ],
+    "specials": [
+      "Yearly Greens Pass: junior $200, senior $625, individual $750, family $1,200 (plus tax; cart fees still apply)",
+      "Golf and lodging packages at state parks with lodges",
+      "Junior rates at every course, and senior rates at several",
+      "Twilight and replay rates at some courses"
+    ],
+    "ratesUrl": "https://gastateparks.org/Golfing",
+    "sourceUrl": "https://gastateparks.org/Golfing",
+    "lastVerified": "2026-12-08"
+  },
+  {
+    "id": "jekyll-island-golf",
+    "operator": "Jekyll Island Authority",
+    "state": "GA",
+    "courseNames": [
+      "Jekyll Island Golf",
+      "Great Dunes",
+      "Pine Lakes at Jekyll",
+      "Indian Mound"
+    ],
+    "specials": [
+      "Twilight rates after 2:00 p.m. (after 3:00 p.m. July to September)",
+      "Junior (17 and under) rates at all three courses",
+      "Active-duty military discount with valid ID",
+      "Monthly, seasonal and annual greens passes"
+    ],
+    "ratesUrl": "https://www.jekyllisland.com/activities/golf/rates-instruction/rates-passes/",
+    "sourceUrl": "https://www.jekyllisland.com/activities/golf/",
+    "lastVerified": "2026-12-08"
+  },
+  {
+    "id": "augusta-the-patch",
+    "operator": "Augusta Municipal Golf Course (The Patch)",
+    "state": "GA",
+    "courseNames": [
+      "Augusta Municipal Golf",
+      "The Patch"
+    ],
+    "specials": [
+      "Local resident rates for seven nearby counties in Georgia and South Carolina",
+      "Active-duty military get the local resident rate",
+      "Local senior (60 and over) and junior (under 18) rates",
+      "The Loop 9-hole short course from $10, with night golf on select nights"
+    ],
+    "ratesUrl": "https://www.golfthepatch.com/golf-rates-and-policies/",
+    "sourceUrl": "https://www.golfthepatch.com/golf-rates-and-policies/",
+    "lastVerified": "2026-12-08"
+  },
+  {
+    "id": "savannah-bacon-park",
+    "operator": "Bacon Park Golf Course",
+    "state": "GA",
+    "courseNames": [
+      "Bacon Park"
+    ],
+    "specials": [
+      "Walking rates well below cart rates",
+      "Senior (62 and over) and military rates",
+      "Junior rates",
+      "Driving range: buy two bags, get a third free"
+    ],
+    "ratesUrl": "https://www.baconparkgolf.com/rates-fees/",
+    "sourceUrl": "https://www.baconparkgolf.com/rates-fees/",
     "lastVerified": "2026-12-08"
   }
 ]
