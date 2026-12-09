@@ -138,9 +138,10 @@ else if (State.HasSearched)
                         @{ rates.TryGetValue(c.Id, out var known); var sheet = known is null ? null : SheetFor(known); }
 
                         <div class="badges">
-                            <span class="badge @(c.IsMarkedPublic ? "badge-public" : "badge-unknown")"
-                                  title="@(c.IsMarkedPublic ? "Mapped as open to the public" : "The map doesn't list who can play here.")">
-                                @c.AccessLabel
+                            @{ var isPublic = c.IsMarkedPublic || known is not null; }
+                            <span class="badge @(isPublic ? "badge-public" : "badge-unknown")"
+                                  title="@(known is not null ? $"Public rates published by the {known.Operator}" : c.IsMarkedPublic ? "Mapped as open to the public" : "The map doesn't list who can play here.")">
+                                @(isPublic ? "Public" : c.AccessLabel)
                             </span>
                             @if (sheet?.LowestPrice is decimal fromPrice)
                             {
@@ -230,7 +231,7 @@ else if (State.HasSearched)
                             <div class="link-row">
                                 <a class="btn btn-small btn-ghost" href="@LinkBuilder.TeeTimes(c, known)" target="_blank" rel="noopener"
                                    aria-label="Book tee times at @c.Name (opens in a new tab)"><Icon Name="tee" />Tee times</a>
-                                <a class="btn btn-small btn-ghost" href="@LinkBuilder.CourseSpecials(c)" target="_blank" rel="noopener"
+                                <a class="btn btn-small btn-ghost" href="@LinkBuilder.CourseSpecials(c, known)" target="_blank" rel="noopener"
                                    aria-label="Look for specials from @c.Name (opens in a new tab)"><Icon Name="tag" />Specials</a>
                                 <a class="btn btn-small btn-ghost" href="@LinkBuilder.Membership(c, known)" target="_blank" rel="noopener"
                                    aria-label="@(known?.MembershipLabel ?? "Memberships") at @c.Name (opens in a new tab)"><Icon Name="card" />@(known?.MembershipLabel ?? "Memberships")</a>
