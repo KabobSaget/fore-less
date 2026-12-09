@@ -287,7 +287,10 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
   font: 700 .85rem/1 var(--display); letter-spacing: .04em;
   background: var(--ink); color: var(--chalk); padding: .4rem .6rem; border-radius: 999px;
 }
-.meta { color: var(--muted); font-size: .92rem; margin: .35rem 0 .6rem; }
+.meta { color: var(--muted); font-size: .92rem; margin: .35rem 0 .6rem; display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .3rem; }
+.meta .icon { width: .95em; height: .95em; flex: none; color: var(--fairway); }
+.meta + .meta-street { margin-top: -.45rem; }
+.meta-street { padding-left: 1.25rem; font-size: .86rem; }
 
 .badges { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .8rem; }
 .badge { display: inline-block; font-size: .76rem; font-weight: 700; letter-spacing: .03em; padding: .22rem .55rem; border-radius: 999px; border: 1px solid; }
@@ -325,6 +328,41 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
 .course-specials ul, .check-list { margin: 0 0 .4rem; padding-left: 1.1rem; font-size: .9rem; }
 .course-specials li, .check-list li { margin-bottom: .2rem; }
 .course-specials .hint { margin: 0; }
+
+/* Green fees copied from an official rate sheet */
+.badge-rate { background: #e8f3ec; border-color: var(--fairway); color: var(--ink); }
+.rate-card {
+  border: 1px solid #cfe2d4; border-left: 4px solid var(--fairway); border-radius: var(--radius-sm);
+  background: #f7fbf8; padding: .6rem .7rem .55rem; margin-bottom: .75rem;
+}
+.rate-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .6rem; margin-bottom: .4rem; }
+.rate-card-head h4 { margin: 0; font: 700 .95rem/1.2 var(--display); letter-spacing: .03em; text-transform: uppercase; color: var(--ink); }
+.link-button {
+  background: none; border: 0; padding: .35rem 0; min-height: 32px; cursor: pointer;
+  font: 600 .82rem/1.2 var(--body); color: var(--fairway); text-decoration: underline; text-underline-offset: 2px;
+}
+.link-button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+.rate-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -.2rem; }
+.rate-table-wrap:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.rate-table { width: 100%; border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.rate-table th, .rate-table td { padding: .32rem .3rem; border-bottom: 1px solid #dde9e0; vertical-align: top; }
+.rate-table thead th {
+  font-size: .68rem; font-weight: 700; letter-spacing: .02em; color: var(--muted);
+  text-align: right; line-height: 1.15; border-bottom: 2px solid #cfe2d4;
+}
+.rate-table thead th:first-child, .rate-table tbody th { text-align: left; }
+.rate-table tbody th { font-weight: 600; color: var(--text); min-width: 7.5rem; }
+.rate-table td { text-align: right; white-space: nowrap; font-weight: 700; color: var(--ink); }
+.rate-table tbody tr:last-child th, .rate-table tbody tr:last-child td { border-bottom: 0; }
+.rate-extras { margin: .45rem 0 .2rem; font-size: .84rem; }
+.rate-extras summary { cursor: pointer; font-weight: 600; color: var(--fairway); min-height: 32px; display: flex; align-items: center; }
+.rate-extras ul { margin: .2rem 0 .3rem; padding-left: 1.1rem; }
+.rate-extras li { margin-bottom: .15rem; }
+.rate-card .hint { margin: .3rem 0 0; }
+.link-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr)); gap: .4rem; }
+.link-row .btn { white-space: normal; text-align: center; line-height: 1.15; }
+.link-row .btn { padding-left: .3rem; padding-right: .3rem; gap: .3rem; }
+.link-row .btn .icon { width: 1em; height: 1em; }
 .vendor-link {
   display: inline-block; margin-top: .65rem; align-self: flex-start;
   font-size: .86rem; font-weight: 600; color: var(--muted);

@@ -16,6 +16,27 @@ public sealed class GuideService(HttpClient http)
 {
     private List<Vendor>? _vendors;
     private List<CourseSpecial>? _specials;
+    private List<CourseRates>? _rates;
+
+    public async Task<IReadOnlyList<CourseRates>> GetCourseRatesAsync()
+    {
+        _rates ??= await http.GetFromJsonAsync<List<CourseRates>>("data/course-rates.json") ?? [];
+        return _rates;
+    }
+
+    /// <summary>Checked green fees and page links for a course, or null if we haven't checked it.</summary>
+    public async Task<CourseRates?> FindRatesAsync(Course course, string? stateCode)
+    {
+        try
+        {
+            var all = await GetCourseRatesAsync();
+            return all.FirstOrDefault(r => r.Matches(course, stateCode));
+        }
+        catch (Exception ex) when (ex is HttpRequestException or JsonException)
+        {
+            return null; // Rates are a bonus; never block the course list.
+        }
+    }
 
     public async Task<IReadOnlyList<Vendor>> GetVendorsAsync()
     {
@@ -189,23 +210,46 @@ public static class LinkBuilder
     private static string Google(string query) => "https://www.google.com/search?q=" + Uri.EscapeDataString(query);
 
     private static string Where(Course course) =>
-        string.Join(" ", new[] { course.City, course.State }.Where(p => !string.IsNullOrWhiteSpace(p)));
+        string.Join(" ", new[] { course.City ?? course.NearPlace, course.State ?? course.StateHint }
+            .Where(p => !string.IsNullOrWhiteSpace(p)));
 
-    /// <summary>The course's own website, or a search for it when the map doesn't list one.</summary>
-    public static string CourseRates(Course course) =>
-        SafeWebsite(course.Website) ?? Google($"\"{course.Name}\" {Where(course)} golf course official website rates".Replace("  ", " "));
+    // DuckDuckGo's "\" prefix jumps straight to the top result, so "\site:example.com green fees"
+    // opens the course's own rates page instead of a list of search results.
+    // https://duckduckgo.com/duckduckgo-help-pages/results/syntax
+    private static string FirstResult(string query) => "https://duckduckgo.com/?q=" + Uri.EscapeDataString("\\" + query);
 
-    public static bool HasWebsite(Course course) => SafeWebsite(course.Website) is not null;
+    /// <summary>The course website's host without "www.", or null when the map lists no website.</summary>
+    public static string? SiteHost(Course course) =>
+        SafeWebsite(course.Website) is string site && Uri.TryCreate(site, UriKind.Absolute, out var uri)
+            ? (uri.Host.StartsWith("www.", StringComparison.OrdinalIgnoreCase) ? uri.Host[4..] : uri.Host)
+            : null;
 
-    /// <summary>Searches the course's own website for specials, deals and twilight rates.</summary>
-    public static string CourseSpecials(Course course)
-    {
-        if (SafeWebsite(course.Website) is string site && Uri.TryCreate(site, UriKind.Absolute, out var uri))
-        {
-            return Google($"site:{uri.Host} {course.Name} specials OR deals OR twilight OR promotions");
-        }
-        return Google($"\"{course.Name}\" {Where(course)} golf specials deals".Replace("  ", " "));
-    }
+    public static bool HasWebsite(Course course) => SiteHost(course) is not null;
+
+    /// <summary>The rates or green fees page: a checked link, else the best match on the course's own site.</summary>
+    public static string CourseRates(Course course, CourseRates? known = null) =>
+        Pick(known?.RatesUrl) ?? OnSite(course, "green fees rates", "golf rates green fees");
+
+    /// <summary>The tee time booking page.</summary>
+    public static string TeeTimes(Course course, CourseRates? known = null) =>
+        Pick(known?.TeeTimesUrl) ?? OnSite(course, "book tee times", "golf tee times");
+
+    /// <summary>The membership, annual pass or resident card page.</summary>
+    public static string Membership(Course course, CourseRates? known = null) =>
+        Pick(known?.MembershipUrl) ?? OnSite(course, "membership annual pass", "golf membership");
+
+    /// <summary>Specials, deals and twilight offers on the course's own site.</summary>
+    public static string CourseSpecials(Course course) =>
+        SiteHost(course) is string host
+            ? Google($"site:{host} specials OR deals OR twilight OR promotions")
+            : Google($"\"{course.Name}\" {Where(course)} golf specials deals".Replace("  ", " "));
+
+    private static string OnSite(Course course, string onSiteWords, string offSiteWords) =>
+        SiteHost(course) is string host
+            ? FirstResult($"site:{host} {onSiteWords}")
+            : Google($"\"{course.Name}\" {Where(course)} {offSiteWords}".Replace("  ", " "));
+
+    private static string? Pick(string? url) => string.IsNullOrWhiteSpace(url) ? null : SafeWebsite(url);
 
     /// <summary>Search one booking site for a course by name.</summary>
     public static string SiteSearch(string site, string courseName, string? city) =>

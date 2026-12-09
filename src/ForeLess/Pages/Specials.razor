@@ -8,8 +8,8 @@
     <p class="eyebrow">Pro Shop Specials</p>
     <h1>Deals straight from the courses</h1>
     <p class="lede">
-        The best green fees often come from the course itself. Exact prices live on each course's own website,
-        so Fore Less points you there and lists the kinds of specials worth asking about.
+        The best green fees often come from the course itself. Fore Less lists green fees we've checked on official
+        rate sheets, points you to each course's own rates page, and lists the kinds of specials worth asking about.
     </p>
 </section>
 
@@ -33,8 +33,7 @@
 <section class="sheet" aria-labelledby="checked-title">
     <h2 id="checked-title">Course specials we've checked</h2>
     <p class="hint">
-        Each listing comes from the course or operator's official website. Prices aren't copied here because they
-        change; follow the link for current rates.
+        Each listing comes from the course or operator's official website. Follow the link for current rates and terms.
     </p>
 
     @if (loadError is not null)
@@ -80,7 +79,55 @@
     </p>
 </section>
 
+<section class="sheet" aria-labelledby="fees-title">
+    <h2 id="fees-title">Green fees we've checked</h2>
+    <p class="hint">
+        Copied by hand from each course's official rate sheet. Search for the course on the Clubhouse tab to see
+        the full table. Prices change, so always confirm when you book.
+    </p>
+    @if (rates is { Count: > 0 })
+    {
+        <div class="table-wrap">
+            <table class="scorecard-table stack-table">
+                <thead>
+                    <tr><th scope="col">Course</th><th scope="col">Rates in effect</th><th scope="col" class="num">Lowest listed fee</th><th scope="col">Rate sheet</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in rates)
+                    {
+                        var sheet = r.CurrentSheet(Today);
+                        var next = r.UpcomingSheet(Today);
+                        <tr @key="r.Id">
+                            <td class="cell-course" data-label="Course"><strong>@r.Name</strong><span class="hint small"> · @UsStates.NameFor(r.State)</span></td>
+                            <td data-label="Rates in effect">
+                                @(sheet is null ? "—" : $"{sheet.Title}, from {sheet.EffectiveLabel}")
+                                @if (next is not null && !ReferenceEquals(next, sheet))
+                                {
+                                    <span class="hint small"> (@next.Title start @next.EffectiveLabel)</span>
+                                }
+                            </td>
+                            <td class="num" data-label="Lowest listed fee">@(sheet?.LowestPrice is decimal low ? Fmt.Price(low) : "—")</td>
+                            <td data-label="Rate sheet"><a href="@(sheet?.PdfUrl ?? r.SourceUrl)" target="_blank" rel="noopener">@r.Operator<Icon Name="external" /></a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else if (rates is null && loadError is null)
+    {
+        <div class="loading" role="status"><span class="ball" aria-hidden="true"></span><span>Pricing the pro shop…</span></div>
+    }
+    else
+    {
+        <p>No green fees have been checked yet.</p>
+    }
+</section>
+
 @code {
+    private static DateOnly Today => DateOnly.FromDateTime(DateTime.Now);
+    private IReadOnlyList<CourseRates>? rates;
+
     private sealed record Tip(string Icon, string Title, string Text);
 
     private static readonly Tip[] Tips =
@@ -101,6 +148,7 @@
         try
         {
             specials = await Guide.GetCourseSpecialsAsync();
+            rates = await Guide.GetCourseRatesAsync();
         }
         catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException)
         {
