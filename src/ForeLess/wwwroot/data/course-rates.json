@@ -1,0 +1,721 @@
+[
+  {
+    "id": "balboa-park-18",
+    "name": "Balboa Park Golf Course (18 holes)",
+    "state": "CA",
+    "match": [
+      "Balboa Park Golf Course",
+      "Balboa Park Municipal"
+    ],
+    "exclude": [
+      "Executive",
+      "9 Hole",
+      "9-Hole"
+    ],
+    "operator": "City of San Diego",
+    "ratesUrl": "https://www.sandiego.gov/park-and-recreation/golf/bpgolf",
+    "teeTimesUrl": "https://foreupsoftware.com/index.php/booking/19348/1470#/teetimes",
+    "membershipUrl": "https://www.sandiego.gov/park-and-recreation/golf",
+    "membershipLabel": "Resident ID card",
+    "sourceUrl": "https://www.sandiego.gov/park-and-recreation/golf/bpgolf",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "2026 green fees",
+        "effective": "2026-01-01",
+        "pdfUrl": "https://www.sandiego.gov/sites/default/files/2026-06/balboa-park-golf-course-rates-cy26.pdf",
+        "columns": [
+          "Resident Mon–Fri",
+          "Resident Sat–Sun & holidays",
+          "Non-resident Mon–Fri",
+          "Non-resident Sat–Sun & holidays"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              39.5,
+              49,
+              56.5,
+              71
+            ]
+          },
+          {
+            "label": "18 holes, senior (62+)",
+            "prices": [
+              29,
+              49,
+              56.5,
+              71
+            ]
+          },
+          {
+            "label": "18 holes, junior (17 and under)",
+            "prices": [
+              35,
+              49,
+              39,
+              71
+            ]
+          },
+          {
+            "label": "18 holes, twilight",
+            "prices": [
+              25,
+              30,
+              34,
+              43
+            ]
+          }
+        ],
+        "fees": [
+          "Power cart: $20 per rider (18 holes), $16 (twilight)",
+          "Club rental: $65",
+          "Advance booking fee (8–90 days out): $10 per player",
+          "Resident Golf ID Card: $25 a year"
+        ],
+        "notes": [
+          "Resident rates need a City of San Diego Resident Golf ID Card ($25 a year).",
+          "Twilight start times change with sunset through the year."
+        ]
+      },
+      {
+        "title": "2027 green fees",
+        "effective": "2027-01-01",
+        "pdfUrl": "https://www.sandiego.gov/sites/default/files/2026-12/balboa_park_golf_course_rates_2027.pdf",
+        "columns": [
+          "Resident Mon–Fri",
+          "Resident Sat–Sun & holidays",
+          "Non-resident Mon–Fri",
+          "Non-resident Sat–Sun & holidays"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              41,
+              50,
+              59,
+              75
+            ]
+          },
+          {
+            "label": "18 holes, senior (62+)",
+            "prices": [
+              29,
+              50,
+              59,
+              75
+            ]
+          },
+          {
+            "label": "18 holes, junior (17 and under)",
+            "prices": [
+              36,
+              50,
+              41,
+              75
+            ]
+          },
+          {
+            "label": "18 holes, twilight",
+            "prices": [
+              26,
+              31,
+              35,
+              45
+            ]
+          }
+        ],
+        "fees": [
+          "Power cart: $20 per rider (18 holes), $16 (twilight); pull cart $10",
+          "Club rental: $65",
+          "Advance booking fee (8–90 days out): $10 per player",
+          "Resident Golf ID Card: $25 a year"
+        ],
+        "notes": [
+          "Resident rates need a City of San Diego Resident Golf ID Card ($25 a year).",
+          "Twilight start times change with sunset through the year."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "balboa-park-9",
+    "name": "Balboa Park Golf Course (9 holes)",
+    "state": "CA",
+    "match": [
+      "Balboa Park Executive",
+      "Balboa Park 9",
+      "Balboa Park Nine"
+    ],
+    "exclude": [],
+    "operator": "City of San Diego",
+    "ratesUrl": "https://www.sandiego.gov/park-and-recreation/golf/bpgolf",
+    "teeTimesUrl": "https://foreupsoftware.com/index.php/booking/19348/1470#/teetimes",
+    "membershipUrl": "https://www.sandiego.gov/park-and-recreation/golf",
+    "membershipLabel": "Resident ID card",
+    "sourceUrl": "https://www.sandiego.gov/park-and-recreation/golf/bpgolf",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "2026 green fees",
+        "effective": "2026-01-01",
+        "pdfUrl": "https://www.sandiego.gov/sites/default/files/2026-06/balboa-park-golf-course-rates-cy26.pdf",
+        "columns": [
+          "Resident Mon–Fri",
+          "Resident Sat–Sun & holidays",
+          "Non-resident Mon–Fri",
+          "Non-resident Sat–Sun & holidays"
+        ],
+        "rows": [
+          {
+            "label": "9 holes",
+            "prices": [
+              18,
+              24,
+              25.5,
+              32
+            ]
+          },
+          {
+            "label": "9 holes, senior (62+)",
+            "prices": [
+              14,
+              24,
+              25.5,
+              32
+            ]
+          },
+          {
+            "label": "9 holes, junior (17 and under)",
+            "prices": [
+              17,
+              24,
+              19.5,
+              32
+            ]
+          }
+        ],
+        "fees": [
+          "Power cart: $13 per rider",
+          "Club rental: $30",
+          "Advance booking fee (8–90 days out): $10 per player",
+          "Resident Golf ID Card: $25 a year"
+        ],
+        "notes": [
+          "Resident rates need a City of San Diego Resident Golf ID Card ($25 a year)."
+        ]
+      },
+      {
+        "title": "2027 green fees",
+        "effective": "2027-01-01",
+        "pdfUrl": "https://www.sandiego.gov/sites/default/files/2026-12/balboa_park_golf_course_rates_2027.pdf",
+        "columns": [
+          "Resident Mon–Fri",
+          "Resident Sat–Sun & holidays",
+          "Non-resident Mon–Fri",
+          "Non-resident Sat–Sun & holidays"
+        ],
+        "rows": [
+          {
+            "label": "9 holes",
+            "prices": [
+              18,
+              24,
+              25.5,
+              32
+            ]
+          },
+          {
+            "label": "9 holes, senior (62+)",
+            "prices": [
+              14,
+              24,
+              25.5,
+              32
+            ]
+          },
+          {
+            "label": "9 holes, junior (17 and under)",
+            "prices": [
+              17,
+              24,
+              19.5,
+              32
+            ]
+          }
+        ],
+        "fees": [
+          "Power cart: $13 per rider; pull cart $6",
+          "Club rental: $30",
+          "Advance booking fee (8–90 days out): $10 per player",
+          "Resident Golf ID Card: $25 a year"
+        ],
+        "notes": [
+          "Resident rates need a City of San Diego Resident Golf ID Card ($25 a year)."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "torrey-pines-south",
+    "name": "Torrey Pines South Course",
+    "state": "CA",
+    "match": [
+      "Torrey Pines South"
+    ],
+    "exclude": [],
+    "operator": "City of San Diego",
+    "ratesUrl": "https://www.sandiego.gov/torrey-pines/course-fees",
+    "teeTimesUrl": "https://www.sandiego.gov/golf",
+    "membershipUrl": "https://www.sandiego.gov/park-and-recreation/golf",
+    "membershipLabel": "Resident ID card",
+    "sourceUrl": "https://www.sandiego.gov/torrey-pines/course-fees",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "2026 green fees",
+        "effective": "2026-01-01",
+        "pdfUrl": null,
+        "columns": [
+          "Resident Mon–Thu",
+          "Resident Fri–Sun & holidays",
+          "Non-resident Mon–Thu",
+          "Non-resident Fri–Sun & holidays"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              73,
+              90,
+              258,
+              322
+            ]
+          },
+          {
+            "label": "18 holes, senior (62+)",
+            "prices": [
+              51,
+              90,
+              258,
+              322
+            ]
+          },
+          {
+            "label": "18 holes, junior",
+            "prices": [
+              73,
+              90,
+              180,
+              322
+            ]
+          },
+          {
+            "label": "18 holes, twilight",
+            "prices": [
+              44,
+              54,
+              156,
+              194
+            ]
+          }
+        ],
+        "fees": [
+          "Power cart: $48 (18 holes), $34 (twilight)",
+          "Advance booking fee: $32 per player for residents (8–90 days out), $50 for non-residents (0–90 days out); non-refundable",
+          "Resident Golf ID Card: $25 a year"
+        ],
+        "notes": [
+          "Resident rates need a City of San Diego Resident Golf ID Card ($25 a year).",
+          "Twilight start times change with sunset through the year."
+        ]
+      },
+      {
+        "title": "2027 green fees",
+        "effective": "2027-01-01",
+        "pdfUrl": "https://www.sandiego.gov/sites/default/files/2026-12/torrey_pines_golf_course_rates_2027.pdf",
+        "columns": [
+          "Resident Mon–Thu",
+          "Resident Fri–Sun & holidays",
+          "Non-resident Mon–Thu",
+          "Non-resident Fri–Sun & holidays"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              75,
+              93,
+              271,
+              338
+            ]
+          },
+          {
+            "label": "18 holes, senior (62+)",
+            "prices": [
+              53,
+              93,
+              271,
+              338
+            ]
+          },
+          {
+            "label": "18 holes, junior (17 and under)",
+            "prices": [
+              75,
+              93,
+              189,
+              338
+            ]
+          },
+          {
+            "label": "18 holes, twilight",
+            "prices": [
+              45,
+              56,
+              163,
+              203
+            ]
+          }
+        ],
+        "fees": [
+          "Power cart: $48 (18 holes), $34 (twilight); pull cart $15",
+          "Club rental: $75 (18 holes), $45 (twilight)",
+          "Advance booking fee: $32 per player for residents (8–90 days out), $50 for non-residents (0–90 days out); non-refundable",
+          "Resident Golf ID Card: $25 a year"
+        ],
+        "notes": [
+          "Resident rates need a City of San Diego Resident Golf ID Card ($25 a year).",
+          "Twilight start times change with sunset through the year."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "torrey-pines-north",
+    "name": "Torrey Pines North Course",
+    "state": "CA",
+    "match": [
+      "Torrey Pines North"
+    ],
+    "exclude": [],
+    "operator": "City of San Diego",
+    "ratesUrl": "https://www.sandiego.gov/torrey-pines/course-fees",
+    "teeTimesUrl": "https://www.sandiego.gov/golf",
+    "membershipUrl": "https://www.sandiego.gov/park-and-recreation/golf",
+    "membershipLabel": "Resident ID card",
+    "sourceUrl": "https://www.sandiego.gov/torrey-pines/course-fees",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "2026 green fees",
+        "effective": "2026-01-01",
+        "pdfUrl": null,
+        "columns": [
+          "Resident Mon–Thu",
+          "Resident Fri–Sun & holidays",
+          "Non-resident Mon–Thu",
+          "Non-resident Fri–Sun & holidays"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              51,
+              68,
+              163,
+              204
+            ]
+          },
+          {
+            "label": "18 holes, senior (62+)",
+            "prices": [
+              37,
+              68,
+              163,
+              204
+            ]
+          },
+          {
+            "label": "18 holes, junior",
+            "prices": [
+              51,
+              null,
+              114,
+              null
+            ]
+          },
+          {
+            "label": "18 holes, twilight",
+            "prices": [
+              33,
+              39,
+              97,
+              123
+            ]
+          },
+          {
+            "label": "Back 9 (Sat–Sun & holidays)",
+            "prices": [
+              null,
+              39,
+              null,
+              123
+            ]
+          }
+        ],
+        "fees": [
+          "Power cart: $48 (18 holes), $34 (twilight or 9 holes)",
+          "Advance booking fee: $32 per player for residents (8–90 days out), $50 for non-residents (0–90 days out); non-refundable",
+          "Resident Golf ID Card: $25 a year"
+        ],
+        "notes": [
+          "Resident rates need a City of San Diego Resident Golf ID Card ($25 a year).",
+          "Twilight start times change with sunset through the year."
+        ]
+      },
+      {
+        "title": "2027 green fees",
+        "effective": "2027-01-01",
+        "pdfUrl": "https://www.sandiego.gov/sites/default/files/2026-12/torrey_pines_golf_course_rates_2027.pdf",
+        "columns": [
+          "Resident Mon–Thu",
+          "Resident Fri–Sun & holidays",
+          "Non-resident Mon–Thu",
+          "Non-resident Fri–Sun & holidays"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              53,
+              70,
+              171,
+              214
+            ]
+          },
+          {
+            "label": "18 holes, senior (62+)",
+            "prices": [
+              38,
+              70,
+              171,
+              214
+            ]
+          },
+          {
+            "label": "18 holes, junior (17 and under, Mon–Thu)",
+            "prices": [
+              53,
+              70,
+              129,
+              214
+            ]
+          },
+          {
+            "label": "18 holes, twilight",
+            "prices": [
+              34,
+              41,
+              102,
+              129
+            ]
+          },
+          {
+            "label": "Back 9 (Sat–Sun & holidays)",
+            "prices": [
+              null,
+              41,
+              null,
+              129
+            ]
+          }
+        ],
+        "fees": [
+          "Power cart: $48 (18 holes), $34 (twilight or back 9); pull cart $15",
+          "Club rental: $75 (18 holes), $45 (twilight or back 9)",
+          "Advance booking fee: $32 per player for residents (8–90 days out), $50 for non-residents (0–90 days out); non-refundable",
+          "Resident Golf ID Card: $25 a year"
+        ],
+        "notes": [
+          "Resident rates need a City of San Diego Resident Golf ID Card ($25 a year).",
+          "Twilight start times change with sunset through the year."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mission-bay",
+    "name": "Mission Bay Golf Course",
+    "state": "CA",
+    "match": [
+      "Mission Bay Golf"
+    ],
+    "exclude": [],
+    "operator": "City of San Diego",
+    "ratesUrl": "https://www.sandiego.gov/park-and-recreation/golf/mbgolf",
+    "teeTimesUrl": "https://foreupsoftware.com/index.php/booking/19346/1469#/teetimes",
+    "membershipUrl": "https://www.sandiego.gov/park-and-recreation/golf",
+    "membershipLabel": "Resident ID card",
+    "sourceUrl": "https://www.sandiego.gov/park-and-recreation/golf/mbgolf",
+    "lastVerified": "2026-12-08",
+    "sheets": [
+      {
+        "title": "2026 green fees",
+        "effective": "2026-01-01",
+        "pdfUrl": "https://www.sandiego.gov/sites/default/files/2026-07/mission-bay-golf-course-rates-cy26-7.1.pdf",
+        "columns": [
+          "Resident (City Golf ID card)",
+          "Non-resident"
+        ],
+        "rows": [
+          {
+            "label": "18 holes, Mon–Fri",
+            "prices": [
+              30,
+              40
+            ]
+          },
+          {
+            "label": "18 holes, senior (62+), Mon–Fri",
+            "prices": [
+              23,
+              40
+            ]
+          },
+          {
+            "label": "18 holes, junior (17 and under), Mon–Fri",
+            "prices": [
+              null,
+              28
+            ]
+          },
+          {
+            "label": "9 holes, Mon–Fri",
+            "prices": [
+              17.5,
+              24
+            ]
+          },
+          {
+            "label": "9 holes, senior (62+), Mon–Fri",
+            "prices": [
+              13,
+              24
+            ]
+          },
+          {
+            "label": "9 holes, junior (17 and under), Mon–Fri",
+            "prices": [
+              null,
+              16
+            ]
+          },
+          {
+            "label": "18 holes, Sat–Sun & holidays",
+            "prices": [
+              37,
+              51
+            ]
+          },
+          {
+            "label": "9 holes, Sat–Sun & holidays",
+            "prices": [
+              24,
+              31
+            ]
+          }
+        ],
+        "fees": [
+          "Power cart: $15 per rider; pull cart $8",
+          "Club rental: $25",
+          "Advance booking fee (8–90 days out): $10 per player",
+          "Resident Golf ID Card: $25 a year"
+        ],
+        "notes": [
+          "Resident juniors play with a Junior Monthly ($10.50) or Junior Annual ($75) ticket.",
+          "Open 6:00 a.m. to 9:45 p.m., with night golf."
+        ]
+      },
+      {
+        "title": "2027 green fees",
+        "effective": "2027-01-01",
+        "pdfUrl": "https://www.sandiego.gov/sites/default/files/2026-12/mission_bay_golf_course_rates_2027.pdf",
+        "columns": [
+          "Resident (City Golf ID card)",
+          "Non-resident"
+        ],
+        "rows": [
+          {
+            "label": "18 holes, Mon–Fri",
+            "prices": [
+              31,
+              42
+            ]
+          },
+          {
+            "label": "18 holes, senior (62+), Mon–Fri",
+            "prices": [
+              23,
+              42
+            ]
+          },
+          {
+            "label": "18 holes, junior (17 and under), Mon–Fri",
+            "prices": [
+              null,
+              30
+            ]
+          },
+          {
+            "label": "9 holes, Mon–Fri",
+            "prices": [
+              18,
+              25
+            ]
+          },
+          {
+            "label": "9 holes, senior (62+), Mon–Fri",
+            "prices": [
+              13,
+              25
+            ]
+          },
+          {
+            "label": "9 holes, junior (17 and under), Mon–Fri",
+            "prices": [
+              null,
+              17
+            ]
+          },
+          {
+            "label": "18 holes, Sat–Sun & holidays",
+            "prices": [
+              38,
+              53
+            ]
+          },
+          {
+            "label": "9 holes, Sat–Sun & holidays",
+            "prices": [
+              24,
+              32
+            ]
+          }
+        ],
+        "fees": [
+          "Power cart: $15 per rider; pull cart $8",
+          "Club rental: $25",
+          "Advance booking fee (8–90 days out): $10 per player",
+          "Resident Golf ID Card: $25 a year"
+        ],
+        "notes": [
+          "Resident juniors play with a Junior Monthly ($10.50) or Junior Annual ($75) ticket.",
+          "Open 6:00 a.m. to 9:45 p.m., with night golf."
+        ]
+      }
+    ]
+  }
+]

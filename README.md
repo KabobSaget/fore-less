@@ -8,7 +8,7 @@ Built with **C# and HTML** (Blazor WebAssembly on .NET 10) and hosted free on **
 
 | Page | What it does |
 | --- | --- |
-| **Clubhouse** | Search by state, ZIP code, or both. Lists public courses (closest first with a ZIP code). Each course card has **Rates on course site** (the course's own website, for exact prices), **Specials on course site** (searches that website for specials, deals and twilight rates), any course specials we've checked, directions, and **Log rate**. |
+| **Clubhouse** | Search by state, ZIP code, or both. Lists public courses (closest first with a ZIP code). Each course card shows its town (or the nearest mapped town when the map has no address), green fees we've checked on an official rate sheet, **Rates & green fees**, **Tee times**, **Specials** and a membership button (each opens the matching page on the course's own website), any course specials we've checked, directions, and **Log rate**. |
 | **Pro Shop Specials** | Deals that come from the courses themselves: twilight, resident cards, senior, junior and military rates, weekday and 9-hole rates, and email or loyalty offers, plus a list of course specials checked on official course websites. |
 | **Booking Sites** | Third-party tee time sites (GolfNow, TeeOff, GolfPass, Supreme Golf, Chronogolf, Golf18 Network), kept separate from course rates. Links only: their prices, tee times and deals are not shown without their permission. |
 | **My Scorecard** | Log the rates you find. Fore Less ranks them by price per hole (so 9- and 18-hole rates compare fairly), stars your low card, and exports to CSV. Saved only in your browser. |
@@ -22,13 +22,15 @@ Built with **C# and HTML** (Blazor WebAssembly on .NET 10) and hosted free on **
 | Golf courses | OpenStreetMap (`leisure=golf_course`), queried live with the Overpass API. Four public servers are tried in turn: overpass-api.de, overpass.private.coffee, overpass.openstreetmap.fr and maps.mail.ru. © OpenStreetMap contributors, ODbL. | https://wiki.openstreetmap.org/wiki/Tag:leisure%3Dgolf_course · https://wiki.openstreetmap.org/wiki/Overpass_API |
 | Course websites | The `website` tag on each OpenStreetMap course. When it's missing, the button searches the web for the course's site. | https://wiki.openstreetmap.org/wiki/Key:website |
 | ZIP code → city, state, coordinates | Zippopotam.us (free, no key), with OpenStreetMap Nominatim as a backup used only when Zippopotam.us fails (one request per search, results cached, per its usage policy) | https://docs.zippopotam.us/docs/getting-started/ · https://operations.osmfoundation.org/policies/nominatim/ |
+| Green fees (City of San Diego: Balboa Park, Torrey Pines North and South, Mission Bay; 2026 and 2027 sheets) | The operator's official rate sheets, copied by hand | https://www.sandiego.gov/park-and-recreation/golf · https://www.sandiego.gov/torrey-pines/course-fees |
 | Course specials (example: City of San Diego courses) | The operator's official website | https://www.sandiego.gov/park-and-recreation/golf |
+| Rates, tee time and membership pages for other courses | DuckDuckGo's "\\" first-result search, limited to the course's own website (`\site:example.com green fees rates`) | https://duckduckgo.com/duckduckgo-help-pages/results/syntax |
 | Booking sites | Each company's own website | https://www.golfnow.com · https://www.teeoff.com · https://golfnow.com/memberships/golfpass · https://supremegolf.com · https://www.chronogolf.com · https://www.golf18network.com |
 | GolfNow partnerships (listings, API integrations) | GolfNow | https://golfnow.com/business-partnership |
 
 ### Why rates come from the course, and booking sites are separate
 
-Only the course knows its current price for certain, so every card sends golfers to the course's own website for exact rates and specials. Fore Less doesn't copy prices.
+Only the course knows its current price for certain. Fore Less shows green fees only when they were copied from the course's official rate sheet (with the effective date, the sheet link and the date checked), and sends golfers straight to each course's own rates, tee time and membership pages for everything else.
 
 Third-party booking sites are businesses with their own prices and deals. Showing those inside Fore Less needs each company's permission (a partner, affiliate or API agreement), so they live on their own **Booking Sites** tab with links to their sites. GolfNow, which also runs TeeOff and GolfPass, takes partnership requests at the link above.
 
@@ -63,9 +65,10 @@ Open the address it prints (usually `http://localhost:5000` or similar).
 ## Update the data
 
 - **Course specials:** `src/ForeLess/wwwroot/data/course-specials.json`. Each entry has `operator`, `state` (two letters), `courseNames` (words matched against course names), `specials` (short descriptions, no prices), `ratesUrl`, `sourceUrl` and `lastVerified` (YYYY-MM-DD). Only add specials published on the course's or operator's own website.
+- **Green fees:** `src/ForeLess/wwwroot/data/course-rates.json`. Each entry has `name`, `state`, `match` (text that must appear in the mapped course name), `exclude` (text that rules a course out), `operator`, `ratesUrl`, `teeTimesUrl`, `membershipUrl`, `membershipLabel`, `sourceUrl`, `lastVerified` and `sheets`. Each sheet has `title`, `effective` (YYYY-MM-DD), `pdfUrl`, `columns`, `rows` (`label` and one price per column, `null` where the sheet has none), `fees` and `notes`. The app shows the sheet in effect today and offers the next one once it's published. Copy prices only from the course's or operator's own rate sheet.
 - **Booking sites:** `src/ForeLess/wwwroot/data/vendors.json`. Each entry has `name`, `owner`, `kind`, `summary`, `url`, `searchDomain`, `partnerUrl` and `lastVerified`. Don't add a vendor's prices or deals unless you have its permission.
 
-The build checks that both files are valid JSON.
+The build checks that these files are valid JSON.
 
 ## Turn on a live tee sheet (optional, needs a partner agreement)
 

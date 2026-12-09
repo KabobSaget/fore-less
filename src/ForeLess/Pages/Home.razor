@@ -14,8 +14,8 @@
         <p class="eyebrow">Tee times for the frugal golfer</p>
         <h1>Play more. Play <em>for</em> less.</h1>
         <p class="lede">
-            Pick a state and ZIP code to find public courses near you, go straight to each course's own website for
-            exact rates and specials, and keep a scorecard of the best prices you find.
+            Pick a state and ZIP code to find public courses near you, see green fees from official rate sheets,
+            jump straight to each course's rates and tee time pages, and keep a scorecard of the best prices you find.
         </p>
     </div>
 
@@ -105,8 +105,9 @@ else if (State.HasSearched)
         else
         {
             <p class="hint">
-                Exact prices are on each course's own website, so <strong>Rates on course site</strong> takes you
-                straight there. Saw a good price? Use <strong>Log rate</strong> to add it to your scorecard.
+                Where we've checked a course's official rate sheet, its green fees are shown on the card.
+                <strong>Rates &amp; green fees</strong>, <strong>Tee times</strong> and the membership button open the
+                matching page on the course's own website. Saw a good price? Use <strong>Log rate</strong> to add it to your scorecard.
                 Third-party sites like GolfNow are on the <a href="booking-sites">Booking Sites</a> tab.
             </p>
 
@@ -123,18 +124,28 @@ else if (State.HasSearched)
                         </div>
 
                         <p class="meta">
-                            @c.Locality
+                            <Icon Name="pin" />@c.Locality
                             @if (c.Holes is not null)
                             {
                                 <span> · @c.Holes</span>
                             }
                         </p>
+                        @if (c.StreetLine is string street)
+                        {
+                            <p class="meta meta-street">@street</p>
+                        }
+
+                        @{ rates.TryGetValue(c.Id, out var known); var sheet = known is null ? null : SheetFor(known); }
 
                         <div class="badges">
                             <span class="badge @(c.IsMarkedPublic ? "badge-public" : "badge-unknown")"
                                   title="@(c.IsMarkedPublic ? "Mapped as open to the public" : "The map doesn't list who can play here.")">
                                 @c.AccessLabel
                             </span>
+                            @if (sheet?.LowestPrice is decimal fromPrice)
+                            {
+                                <span class="badge badge-rate">Green fees from @Fmt.Price(fromPrice)</span>
+                            }
                             @if (specials.ContainsKey(c.Id))
                             {
                                 <span class="badge badge-special">Course specials</span>
@@ -145,29 +156,97 @@ else if (State.HasSearched)
                             }
                         </div>
 
+                        @if (known is not null && sheet is not null)
+                        {
+                            var upcoming = known.UpcomingSheet(Today);
+                            var current = known.CurrentSheet(Today);
+                            <div class="rate-card">
+                                <div class="rate-card-head">
+                                    <h4>@sheet.Title</h4>
+                                    @if (upcoming is not null && current is not null && !ReferenceEquals(upcoming, current))
+                                    {
+                                        var showingNext = ReferenceEquals(sheet, upcoming);
+                                        <button type="button" class="link-button" aria-pressed="@(showingNext ? "true" : "false")"
+                                                @onclick="() => ToggleUpcoming(c.Id)">
+                                            @(showingNext ? $"Back to {current.Title}" : $"See {upcoming.Title} (from {upcoming.EffectiveLabel})")
+                                        </button>
+                                    }
+                                </div>
+                                <div class="rate-table-wrap" tabindex="0" role="region" aria-label="@sheet.Title for @c.Name">
+                                    <table class="rate-table">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Rate</th>
+                                                @foreach (var col in sheet.Columns)
+                                                {
+                                                    <th scope="col" title="@col">@ShortColumn(col)</th>
+                                                }
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var row in sheet.Rows)
+                                            {
+                                                <tr>
+                                                    <th scope="row">@row.Label</th>
+                                                    @foreach (var price in row.Prices)
+                                                    {
+                                                        <td>@(price is decimal p ? Fmt.Price(p) : "—")</td>
+                                                    }
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                                @if (sheet.Fees.Count > 0 || sheet.Notes.Count > 0)
+                                {
+                                    <details class="rate-extras">
+                                        <summary>Carts, fees and fine print</summary>
+                                        <ul>
+                                            @foreach (var fee in sheet.Fees)
+                                            {
+                                                <li>@fee</li>
+                                            }
+                                            @foreach (var note in sheet.Notes)
+                                            {
+                                                <li>@note</li>
+                                            }
+                                            <li>A dash (—) means the sheet doesn't offer that rate.</li>
+                                        </ul>
+                                    </details>
+                                }
+                                <p class="hint small">
+                                    From the @known.Operator
+                                    <a href="@(sheet.PdfUrl ?? known.SourceUrl)" target="_blank" rel="noopener">official rate sheet</a>,
+                                    effective @sheet.EffectiveLabel. Checked @known.LastVerified. Always confirm when you book.
+                                </p>
+                            </div>
+                        }
+
                         <div class="rates-box">
-                            <a class="btn btn-small btn-block" href="@LinkBuilder.CourseRates(c)" target="_blank" rel="noopener"
-                               aria-label="@(LinkBuilder.HasWebsite(c) ? $"Rates on the {c.Name} website (opens in a new tab)" : $"Find the {c.Name} website for rates (opens in a new tab)")">
-                                <Icon Name="globe" />@(LinkBuilder.HasWebsite(c) ? "Rates on course site" : "Find course site & rates")
+                            <a class="btn btn-small btn-block" href="@LinkBuilder.CourseRates(c, known)" target="_blank" rel="noopener"
+                               aria-label="@(known is not null || LinkBuilder.HasWebsite(c) ? $"Rates and green fees on the {c.Name} website (opens in a new tab)" : $"Find rates for {c.Name} (opens in a new tab)")">
+                                <Icon Name="globe" />@(known is not null || LinkBuilder.HasWebsite(c) ? "Rates & green fees" : "Find rates & green fees")
                             </a>
-                            <a class="btn btn-small btn-ghost btn-block" href="@LinkBuilder.CourseSpecials(c)" target="_blank" rel="noopener"
-                               aria-label="Look for specials from @c.Name (opens in a new tab)">
-                                <Icon Name="tag" />Specials on course site
-                            </a>
+                            <div class="link-row">
+                                <a class="btn btn-small btn-ghost" href="@LinkBuilder.TeeTimes(c, known)" target="_blank" rel="noopener"
+                                   aria-label="Book tee times at @c.Name (opens in a new tab)"><Icon Name="tee" />Tee times</a>
+                                <a class="btn btn-small btn-ghost" href="@LinkBuilder.CourseSpecials(c)" target="_blank" rel="noopener"
+                                   aria-label="Look for specials from @c.Name (opens in a new tab)"><Icon Name="tag" />Specials</a>
+                                <a class="btn btn-small btn-ghost" href="@LinkBuilder.Membership(c, known)" target="_blank" rel="noopener"
+                                   aria-label="@(known?.MembershipLabel ?? "Memberships") at @c.Name (opens in a new tab)"><Icon Name="card" />@(known?.MembershipLabel ?? "Memberships")</a>
+                            </div>
 
                             @if (specials.TryGetValue(c.Id, out var sp))
                             {
                                 <div class="course-specials">
-                                    <p class="course-specials-title">From the @sp.Operator website</p>
+                                    <p class="course-specials-title">Specials from the @sp.Operator website</p>
                                     <ul>
                                         @foreach (var item in sp.Specials)
                                         {
                                             <li>@item</li>
                                         }
                                     </ul>
-                                    <p class="hint small">
-                                        Prices are on the <a href="@sp.RatesUrl" target="_blank" rel="noopener">official rates page</a>. Checked @sp.LastVerified.
-                                    </p>
+                                    <p class="hint small">Checked @sp.LastVerified.</p>
                                 </div>
                             }
                         </div>
@@ -189,7 +268,7 @@ else
         <h2>How to shoot under par on green fees</h2>
         <ol class="steps">
             <li><strong>Find your courses.</strong> Search by state, or add a ZIP code to see what's closest.</li>
-            <li><strong>Go to the source.</strong> One tap opens each course's own website for exact rates and its specials.</li>
+            <li><strong>See the prices.</strong> Checked green fees show right on the card, and one tap opens the course's own rates, tee time or membership page.</li>
             <li><strong>Keep score.</strong> Log the rates you find and Fore Less ranks them, lowest first.</li>
             <li><strong>Check the Pro Shop.</strong> Course specials and money-saving tips are on <a href="specials">Pro Shop Specials</a>. Third-party sites are on <a href="booking-sites">Booking Sites</a>.</li>
         </ol>
@@ -216,6 +295,25 @@ else
     private CancellationTokenSource? cts;
 
     private Dictionary<string, CourseSpecial> specials = new();
+    private Dictionary<string, CourseRates> rates = new();
+    private readonly HashSet<string> showUpcoming = new();
+
+    private static DateOnly Today => DateOnly.FromDateTime(DateTime.Now);
+
+    private RateSheet? SheetFor(CourseRates known) =>
+        showUpcoming.Contains(known.Id) ? known.UpcomingSheet(Today) ?? known.CurrentSheet(Today) : known.CurrentSheet(Today);
+
+    private void ToggleUpcoming(string courseId)
+    {
+        if (!rates.TryGetValue(courseId, out var known)) return;
+        if (!showUpcoming.Remove(known.Id)) showUpcoming.Add(known.Id);
+    }
+
+    private static string ShortColumn(string column) => column
+        .Replace("Non-resident", "Non-res.")
+        .Replace("Resident", "Res.")
+        .Replace(" & holidays", "+")
+        .Replace(" (City Golf ID card)", "");
 
     private string ResultsTitle
     {
@@ -238,6 +336,7 @@ else
         {
             await RefreshLowsAsync();
             await RefreshSpecialsAsync();
+            await RefreshRatesAsync();
         }
     }
 
@@ -299,6 +398,8 @@ else
                 found = (await Courses.FindInStateAsync(stateCode, ct)).ToList();
             }
 
+            foreach (var c in found) c.StateHint = stateCode;
+
             State.StateCode = stateCode;
             State.Zip = zipText;
             State.RadiusMiles = radius;
@@ -310,6 +411,7 @@ else
 
             await RefreshLowsAsync();
             await RefreshSpecialsAsync();
+            await RefreshRatesAsync();
             ApplySort();
         }
         catch (TaskCanceledException) when (!ct.IsCancellationRequested)
@@ -372,10 +474,22 @@ else
         specials = map;
     }
 
+    private async Task RefreshRatesAsync()
+    {
+        var map = new Dictionary<string, CourseRates>();
+        foreach (var c in State.Results)
+        {
+            var r = await Guide.FindRatesAsync(c, State.StateCode);
+            if (r is not null) map[c.Id] = r;
+        }
+        rates = map;
+    }
+
     private string BookingSitesLink(Course c)
     {
         var url = $"booking-sites?course={Uri.EscapeDataString(c.Name)}";
-        if (!string.IsNullOrWhiteSpace(c.City)) url += $"&city={Uri.EscapeDataString(c.City)}";
+        var town = string.IsNullOrWhiteSpace(c.City) ? c.NearPlace : c.City;
+        if (!string.IsNullOrWhiteSpace(town)) url += $"&city={Uri.EscapeDataString(town)}";
         return url;
     }
 

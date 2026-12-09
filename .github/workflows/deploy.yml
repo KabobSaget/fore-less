@@ -37,7 +37,7 @@ jobs:
         run: dotnet build src/ForeLess/ForeLess.csproj -c Release --no-restore --nologo
 
       - name: Validate data files
-        run: python3 -c "import json; json.load(open('src/ForeLess/wwwroot/data/vendors.json')); json.load(open('src/ForeLess/wwwroot/data/course-specials.json')); json.load(open('src/ForeLess/wwwroot/appsettings.json')); json.load(open('src/ForeLess/wwwroot/manifest.webmanifest')); json.load(open('global.json')); print('JSON OK')"
+        run: python3 -c "import json; json.load(open('src/ForeLess/wwwroot/data/vendors.json')); json.load(open('src/ForeLess/wwwroot/data/course-specials.json')); json.load(open('src/ForeLess/wwwroot/data/course-rates.json')); json.load(open('src/ForeLess/wwwroot/appsettings.json')); json.load(open('src/ForeLess/wwwroot/manifest.webmanifest')); json.load(open('global.json')); print('JSON OK')"
 
       - name: Publish
         run: dotnet publish src/ForeLess/ForeLess.csproj -c Release -o release --no-restore --nologo

@@ -27,11 +27,22 @@ public sealed class CourseService(HttpClient http)
     private static readonly HashSet<string> ClosedAccess =
         new(StringComparer.OrdinalIgnoreCase) { "private", "members", "no", "military" };
 
+    // Many mapped courses have no address tags. For those, also fetch the named towns and
+    // neighborhoods within 5 miles so each course can be shown as "Near <town>".
+    private const string NearbyPlaces =
+        "nwr.g[!\"addr:city\"]->.n;" +
+        "node(around.n:8000)[\"place\"~\"^(city|town|village|suburb|hamlet)$\"][\"name\"];out body qt;";
+
+    private static readonly Dictionary<string, double> PlaceWeight = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["city"] = 0.8, ["town"] = 0.9, ["village"] = 1.0, ["suburb"] = 1.0, ["hamlet"] = 1.5
+    };
+
     public Task<IReadOnlyList<Course>> FindNearAsync(double lat, double lon, int radiusMiles, CancellationToken ct = default)
     {
         var meters = (int)Math.Round(radiusMiles * 1609.344);
         var query = string.Create(CultureInfo.InvariantCulture,
-            $"[out:json][timeout:25];nwr[\"leisure\"=\"golf_course\"](around:{meters},{lat},{lon});out tags center;");
+            $"[out:json][timeout:25];nwr[\"leisure\"=\"golf_course\"](around:{meters},{lat},{lon})->.g;.g out tags center;{NearbyPlaces}");
         return RunAsync(query, ct);
     }
 
@@ -40,7 +51,7 @@ public sealed class CourseService(HttpClient http)
         var code = stateCode.Trim().ToUpperInvariant();
         var query =
             $"[out:json][timeout:60];area[\"ISO3166-2\"=\"US-{code}\"][\"admin_level\"=\"4\"]->.s;" +
-            "nwr[\"leisure\"=\"golf_course\"](area.s);out tags center 500;";
+            "nwr[\"leisure\"=\"golf_course\"](area.s)->.g;.g out tags center 500;" + NearbyPlaces;
         return RunAsync(query, ct);
     }
 
@@ -76,7 +87,17 @@ public sealed class CourseService(HttpClient http)
                     }
 
                     var body = await response.Content.ReadFromJsonAsync<OverpassResponse>(cancellationToken: perServer.Token);
-                    return Map(body?.Elements ?? []);
+
+                    // Some servers answer 200 with an "error" (for example a block on the caller) or a
+                    // "runtime error" remark and no results. Treat those as failures, not as zero courses.
+                    if (body is null || body.Elements is null || !string.IsNullOrWhiteSpace(body.Error) ||
+                        (body.Remark?.Contains("error", StringComparison.OrdinalIgnoreCase) ?? false))
+                    {
+                        lastError = new HttpRequestException($"Overpass server error: {body?.Error ?? body?.Remark ?? "no data"}");
+                        continue;
+                    }
+
+                    return Map(body.Elements);
                 }
                 catch (OperationCanceledException) when (ct.IsCancellationRequested)
                 {
@@ -95,12 +116,23 @@ public sealed class CourseService(HttpClient http)
     private static List<Course> Map(IEnumerable<OverpassElement> elements)
     {
         var courses = new List<Course>();
+        var places = new List<(string Name, double Lat, double Lon, double Weight)>();
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         foreach (var e in elements)
         {
             var tags = e.Tags ?? new Dictionary<string, string>();
             if (!tags.TryGetValue("name", out var name) || string.IsNullOrWhiteSpace(name)) continue;
+
+            if (tags.TryGetValue("place", out var placeKind) && !tags.ContainsKey("leisure"))
+            {
+                if (e.Lat is double plat && e.Lon is double plon)
+                {
+                    places.Add((name.Trim(), plat, plon, PlaceWeight.GetValueOrDefault(placeKind, 1.2)));
+                }
+                continue;
+            }
+            if (!tags.TryGetValue("leisure", out var leisure) || leisure != "golf_course") continue;
 
             tags.TryGetValue("access", out var access);
             if (access is not null && ClosedAccess.Contains(access)) continue;
@@ -132,6 +164,20 @@ public sealed class CourseService(HttpClient http)
                 Postcode = FirstTag(tags, "addr:postcode"),
                 Operator = FirstTag(tags, "operator")
             });
+        }
+
+        // Courses without a mapped city get the nearest town or neighborhood (within 5 miles).
+        if (places.Count > 0)
+        {
+            foreach (var c in courses.Where(c => string.IsNullOrWhiteSpace(c.City)))
+            {
+                var best = places
+                    .Select(p => (p.Name, Miles: GeoService.DistanceMiles(c.Lat, c.Lon, p.Lat, p.Lon), Score: GeoService.DistanceMiles(c.Lat, c.Lon, p.Lat, p.Lon) * p.Weight))
+                    .Where(p => p.Miles <= 5)
+                    .OrderBy(p => p.Score)
+                    .FirstOrDefault();
+                if (best.Name is not null) c.NearPlace = best.Name;
+            }
         }
 
         return courses;
@@ -166,6 +212,8 @@ public sealed class CourseService(HttpClient http)
     private sealed class OverpassResponse
     {
         [JsonPropertyName("elements")] public List<OverpassElement>? Elements { get; set; }
+        [JsonPropertyName("remark")] public string? Remark { get; set; }
+        [JsonPropertyName("error")] public string? Error { get; set; }
     }
 
     private sealed class OverpassElement

@@ -26,7 +26,7 @@
                         <a href="https://wiki.openstreetmap.org/wiki/Tag:leisure%3Dgolf_course" target="_blank" rel="noopener">OpenStreetMap</a> via the
                         <a href="https://wiki.openstreetmap.org/wiki/Overpass_API" target="_blank" rel="noopener">Overpass API</a>
                     </td>
-                    <td data-label="How it's used">Live search for courses near your ZIP code or across your state. Four public Overpass servers are tried in turn if one is busy. Private, members-only and driving-range-only listings are left out.</td>
+                    <td data-label="How it's used">Live search for courses near your ZIP code or across your state. Four public Overpass servers are tried in turn if one is busy. Private, members-only and driving-range-only listings are left out. When a course has no address on the map, the card names the nearest mapped town or neighborhood within 5 miles ("Near …").</td>
                 </tr>
                 <tr>
                     <td data-label="What">ZIP codes</td>
@@ -37,9 +37,14 @@
                     <td data-label="How it's used">Turns a ZIP code into a city, state and map point. Nominatim is only asked when Zippopotam.us can't answer, following its <a href="https://operations.osmfoundation.org/policies/nominatim/" target="_blank" rel="noopener">usage policy</a>.</td>
                 </tr>
                 <tr>
-                    <td data-label="What">Rates</td>
+                    <td data-label="What">Green fees</td>
+                    <td data-label="Source">Official course rate sheets (for example, the <a href="https://www.sandiego.gov/park-and-recreation/golf" target="_blank" rel="noopener">City of San Diego</a>)</td>
+                    <td data-label="How it's used">Copied by hand into a table on the course card, with the sheet's effective date, a link to the sheet and the date we checked it. Next year's rates are shown too once the course publishes them.</td>
+                </tr>
+                <tr>
+                    <td data-label="What">Rates, tee time and membership pages</td>
                     <td data-label="Source">Each course's own website</td>
-                    <td data-label="How it's used">Every course card links to the course's website for exact prices. If the map doesn't list a website, the button searches for it.</td>
+                    <td data-label="How it's used">Checked courses link straight to their pages. For other courses, the buttons ask <a href="https://duckduckgo.com/duckduckgo-help-pages/results/syntax" target="_blank" rel="noopener">DuckDuckGo</a> for the best match on the course's own website and open it directly. If the map doesn't list a website, the button searches the web instead.</td>
                 </tr>
                 <tr>
                     <td data-label="What">Course specials</td>
@@ -72,8 +77,8 @@
         <h2>Why rates come from the course</h2>
         <p>
             Green fees change by season, day and time, and only the course knows its current price for certain.
-            So Fore Less sends you to each course's own website for exact rates and specials instead of showing
-            numbers that could be out of date.
+            So Fore Less only shows green fees copied from a course's official rate sheet, with the date we checked
+            them, and links every other course straight to its own rates and tee time pages instead of guessing.
         </p>
         <p>
             Third-party booking sites have their own prices and deals. Showing those inside Fore Less needs each
