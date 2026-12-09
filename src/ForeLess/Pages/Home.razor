@@ -217,8 +217,9 @@ else if (State.HasSearched)
                                 }
                                 <p class="hint small">
                                     From the @known.Operator
-                                    <a href="@(sheet.PdfUrl ?? known.SourceUrl)" target="_blank" rel="noopener">official rate sheet</a>,
-                                    effective @sheet.EffectiveLabel. Checked @known.LastVerified. Always confirm when you book.
+                                    <a href="@(sheet.PdfUrl ?? known.SourceUrl)" target="_blank" rel="noopener">@(sheet.PdfUrl is null ? "official rates page" : "official rate sheet")</a>,
+                                    @(sheet.HasEffectiveDate ? $"effective {sheet.EffectiveLabel}" : "no effective date listed").
+                                    Checked @known.LastVerified. Always confirm when you book.
                                 </p>
                             </div>
                         }
