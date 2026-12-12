@@ -719,6 +719,1270 @@
     ]
   },
   {
+    "id": "la-rancho-park",
+    "name": "Rancho Park Golf Course",
+    "state": "CA",
+    "match": [
+      "Rancho Park Golf Course",
+      "Rancho Park Municipal"
+    ],
+    "exclude": [
+      "Par 3",
+      "Par-3",
+      "3 Par",
+      "3-Par"
+    ],
+    "operator": "City of Los Angeles",
+    "ratesUrl": "https://golf.lacity.gov/rates/",
+    "teeTimesUrl": "https://golf.lacity.gov/request_tt/",
+    "membershipUrl": "https://golf.lacity.gov/golf_player_card_information/",
+    "membershipLabel": "Player Card",
+    "sourceUrl": "https://golf.lacity.gov/rates/",
+    "lastVerified": "2026-12-12",
+    "sheets": [
+      {
+        "title": "Green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Weekdays",
+          "Weekends & holidays",
+          "Weekends & holidays before 9 AM"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              42,
+              53,
+              58
+            ]
+          },
+          {
+            "label": "9 holes",
+            "prices": [
+              23,
+              29,
+              null
+            ]
+          },
+          {
+            "label": "Twilight",
+            "prices": [
+              28,
+              35,
+              null
+            ]
+          },
+          {
+            "label": "Super twilight",
+            "prices": [
+              19,
+              24,
+              null
+            ]
+          },
+          {
+            "label": "Junior",
+            "prices": [
+              5,
+              15,
+              null
+            ]
+          },
+          {
+            "label": "Junior twilight or 9 holes",
+            "prices": [
+              5,
+              10,
+              null
+            ]
+          },
+          {
+            "label": "18 holes, senior (60+)",
+            "prices": [
+              26,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "9 holes, senior (60+)",
+            "prices": [
+              14,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior twilight",
+            "prices": [
+              18,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line (weekdays after 12 PM)",
+            "prices": [
+              21,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line, 9 holes or twilight",
+            "prices": [
+              14,
+              null,
+              null
+            ]
+          }
+        ],
+        "fees": [
+          "Electric cart: $18 per seat (18 holes), $13 (9 holes or twilight), $11 (super twilight); carts are shared, riding alone costs a second seat",
+          "Push cart: $8",
+          "L.A. City Golf Player Card: $25 a year, bought in person at any city course"
+        ],
+        "notes": [
+          "Weekend 18-hole rounds cost more before 9 AM (premium weekend rate).",
+          "Senior rates are for golfers 60 and over, and each golfer needs an L.A. City Golf Player Card.",
+          "Player Card holders book up to 9 days ahead and get twilight rates 1 hour early.",
+          "The city's page doesn't give an effective date or twilight start times."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "la-wilson",
+    "name": "Wilson Golf Course (Griffith Park)",
+    "state": "CA",
+    "match": [
+      "Wilson Golf Course",
+      "Griffith Park Wilson"
+    ],
+    "exclude": [],
+    "operator": "City of Los Angeles",
+    "ratesUrl": "https://golf.lacity.gov/rates/",
+    "teeTimesUrl": "https://golf.lacity.gov/request_tt/",
+    "membershipUrl": "https://golf.lacity.gov/golf_player_card_information/",
+    "membershipLabel": "Player Card",
+    "sourceUrl": "https://golf.lacity.gov/rates/",
+    "lastVerified": "2026-12-12",
+    "sheets": [
+      {
+        "title": "Green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Weekdays",
+          "Weekends & holidays",
+          "Weekends & holidays before 9 AM"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              41,
+              52,
+              57
+            ]
+          },
+          {
+            "label": "Twilight",
+            "prices": [
+              27,
+              35,
+              null
+            ]
+          },
+          {
+            "label": "Super twilight",
+            "prices": [
+              19,
+              23,
+              null
+            ]
+          },
+          {
+            "label": "Junior",
+            "prices": [
+              5,
+              15,
+              null
+            ]
+          },
+          {
+            "label": "Junior twilight",
+            "prices": [
+              5,
+              10,
+              null
+            ]
+          },
+          {
+            "label": "18 holes, senior (60+)",
+            "prices": [
+              26,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior twilight",
+            "prices": [
+              18,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line (weekdays after 12 PM)",
+            "prices": [
+              20.5,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line twilight",
+            "prices": [
+              13.5,
+              null,
+              null
+            ]
+          }
+        ],
+        "fees": [
+          "Electric cart: $18 per seat (18 holes), $13 (9 holes or twilight), $11 (super twilight); carts are shared, riding alone costs a second seat",
+          "Push cart: $8",
+          "L.A. City Golf Player Card: $25 a year, bought in person at any city course"
+        ],
+        "notes": [
+          "Weekend 18-hole rounds cost more before 9 AM (premium weekend rate).",
+          "Senior rates are for golfers 60 and over, and each golfer needs an L.A. City Golf Player Card.",
+          "Player Card holders book up to 9 days ahead and get twilight rates 1 hour early.",
+          "The city's page doesn't give an effective date or twilight start times."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "la-harding",
+    "name": "Harding Golf Course (Griffith Park)",
+    "state": "CA",
+    "match": [
+      "Harding Golf Course",
+      "Griffith Park Harding"
+    ],
+    "exclude": [
+      "Harding Park",
+      "TPC"
+    ],
+    "operator": "City of Los Angeles",
+    "ratesUrl": "https://golf.lacity.gov/rates/",
+    "teeTimesUrl": "https://golf.lacity.gov/request_tt/",
+    "membershipUrl": "https://golf.lacity.gov/golf_player_card_information/",
+    "membershipLabel": "Player Card",
+    "sourceUrl": "https://golf.lacity.gov/rates/",
+    "lastVerified": "2026-12-12",
+    "sheets": [
+      {
+        "title": "Green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Weekdays",
+          "Weekends & holidays",
+          "Weekends & holidays before 9 AM"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              38,
+              49,
+              54
+            ]
+          },
+          {
+            "label": "Twilight",
+            "prices": [
+              25,
+              33,
+              null
+            ]
+          },
+          {
+            "label": "Super twilight",
+            "prices": [
+              17,
+              22,
+              null
+            ]
+          },
+          {
+            "label": "Junior",
+            "prices": [
+              5,
+              15,
+              null
+            ]
+          },
+          {
+            "label": "Junior twilight",
+            "prices": [
+              5,
+              10,
+              null
+            ]
+          },
+          {
+            "label": "18 holes, senior (60+)",
+            "prices": [
+              25,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior twilight",
+            "prices": [
+              17,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line (weekdays after 12 PM)",
+            "prices": [
+              19,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line, 9 holes or twilight",
+            "prices": [
+              12.5,
+              null,
+              null
+            ]
+          }
+        ],
+        "fees": [
+          "Electric cart: $18 per seat (18 holes), $13 (9 holes or twilight), $11 (super twilight); carts are shared, riding alone costs a second seat",
+          "Push cart: $8",
+          "L.A. City Golf Player Card: $25 a year, bought in person at any city course"
+        ],
+        "notes": [
+          "Weekend 18-hole rounds cost more before 9 AM (premium weekend rate).",
+          "Senior rates are for golfers 60 and over, and each golfer needs an L.A. City Golf Player Card.",
+          "Player Card holders book up to 9 days ahead and get twilight rates 1 hour early.",
+          "The city's page doesn't give an effective date or twilight start times."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "la-encino",
+    "name": "Encino Golf Course (Sepulveda)",
+    "state": "CA",
+    "match": [
+      "Encino Municipal Golf",
+      "Encino Golf Course"
+    ],
+    "exclude": [],
+    "operator": "City of Los Angeles",
+    "ratesUrl": "https://golf.lacity.gov/rates/",
+    "teeTimesUrl": "https://golf.lacity.gov/request_tt/",
+    "membershipUrl": "https://golf.lacity.gov/golf_player_card_information/",
+    "membershipLabel": "Player Card",
+    "sourceUrl": "https://golf.lacity.gov/rates/",
+    "lastVerified": "2026-12-12",
+    "sheets": [
+      {
+        "title": "Green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Weekdays",
+          "Weekends & holidays",
+          "Weekends & holidays before 9 AM"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              38,
+              49,
+              54
+            ]
+          },
+          {
+            "label": "9 holes",
+            "prices": [
+              21,
+              26,
+              null
+            ]
+          },
+          {
+            "label": "Twilight",
+            "prices": [
+              25,
+              33,
+              null
+            ]
+          },
+          {
+            "label": "Super twilight",
+            "prices": [
+              17,
+              22,
+              null
+            ]
+          },
+          {
+            "label": "Junior",
+            "prices": [
+              5,
+              15,
+              null
+            ]
+          },
+          {
+            "label": "Junior twilight or 9 holes",
+            "prices": [
+              5,
+              10,
+              null
+            ]
+          },
+          {
+            "label": "18 holes, senior (60+)",
+            "prices": [
+              25,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "9 holes, senior (60+)",
+            "prices": [
+              13,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior twilight",
+            "prices": [
+              17,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line (weekdays after 12 PM)",
+            "prices": [
+              19,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line, 9 holes or twilight",
+            "prices": [
+              12.5,
+              null,
+              null
+            ]
+          }
+        ],
+        "fees": [
+          "Electric cart: $18 per seat (18 holes), $13 (9 holes or twilight), $11 (super twilight); carts are shared, riding alone costs a second seat",
+          "Push cart: $8",
+          "L.A. City Golf Player Card: $25 a year, bought in person at any city course"
+        ],
+        "notes": [
+          "Weekend 18-hole rounds cost more before 9 AM (premium weekend rate).",
+          "Senior rates are for golfers 60 and over, and each golfer needs an L.A. City Golf Player Card.",
+          "Player Card holders book up to 9 days ahead and get twilight rates 1 hour early.",
+          "The city's page doesn't give an effective date or twilight start times."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "la-balboa",
+    "name": "Balboa Golf Course (Sepulveda)",
+    "state": "CA",
+    "match": [
+      "Balboa Municipal Golf",
+      "Balboa Golf Course"
+    ],
+    "exclude": [
+      "Balboa Park"
+    ],
+    "operator": "City of Los Angeles",
+    "ratesUrl": "https://golf.lacity.gov/rates/",
+    "teeTimesUrl": "https://golf.lacity.gov/request_tt/",
+    "membershipUrl": "https://golf.lacity.gov/golf_player_card_information/",
+    "membershipLabel": "Player Card",
+    "sourceUrl": "https://golf.lacity.gov/rates/",
+    "lastVerified": "2026-12-12",
+    "sheets": [
+      {
+        "title": "Green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Weekdays",
+          "Weekends & holidays",
+          "Weekends & holidays before 9 AM"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              38,
+              49,
+              54
+            ]
+          },
+          {
+            "label": "9 holes",
+            "prices": [
+              21,
+              26,
+              null
+            ]
+          },
+          {
+            "label": "Twilight",
+            "prices": [
+              25,
+              33,
+              null
+            ]
+          },
+          {
+            "label": "Super twilight",
+            "prices": [
+              17,
+              22,
+              null
+            ]
+          },
+          {
+            "label": "Junior",
+            "prices": [
+              5,
+              15,
+              null
+            ]
+          },
+          {
+            "label": "Junior twilight or 9 holes",
+            "prices": [
+              5,
+              10,
+              null
+            ]
+          },
+          {
+            "label": "18 holes, senior (60+)",
+            "prices": [
+              25,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "9 holes, senior (60+)",
+            "prices": [
+              13,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior twilight",
+            "prices": [
+              17,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line (weekdays after 12 PM)",
+            "prices": [
+              19,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line, 9 holes or twilight",
+            "prices": [
+              12.5,
+              null,
+              null
+            ]
+          }
+        ],
+        "fees": [
+          "Electric cart: $18 per seat (18 holes), $13 (9 holes or twilight), $11 (super twilight); carts are shared, riding alone costs a second seat",
+          "Push cart: $8",
+          "L.A. City Golf Player Card: $25 a year, bought in person at any city course"
+        ],
+        "notes": [
+          "Weekend 18-hole rounds cost more before 9 AM (premium weekend rate).",
+          "Senior rates are for golfers 60 and over, and each golfer needs an L.A. City Golf Player Card.",
+          "Player Card holders book up to 9 days ahead and get twilight rates 1 hour early.",
+          "The city's page doesn't give an effective date or twilight start times."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "la-hansen-dam",
+    "name": "Hansen Dam Golf Course",
+    "state": "CA",
+    "match": [
+      "Hansen Dam"
+    ],
+    "exclude": [],
+    "operator": "City of Los Angeles",
+    "ratesUrl": "https://golf.lacity.gov/rates/",
+    "teeTimesUrl": "https://golf.lacity.gov/request_tt/",
+    "membershipUrl": "https://golf.lacity.gov/golf_player_card_information/",
+    "membershipLabel": "Player Card",
+    "sourceUrl": "https://golf.lacity.gov/rates/",
+    "lastVerified": "2026-12-12",
+    "sheets": [
+      {
+        "title": "Green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Weekdays",
+          "Weekends & holidays",
+          "Weekends & holidays before 9 AM"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              36,
+              47,
+              52
+            ]
+          },
+          {
+            "label": "9 holes",
+            "prices": [
+              20,
+              25,
+              null
+            ]
+          },
+          {
+            "label": "Twilight",
+            "prices": [
+              24,
+              31,
+              null
+            ]
+          },
+          {
+            "label": "Super twilight",
+            "prices": [
+              16,
+              21,
+              null
+            ]
+          },
+          {
+            "label": "Junior",
+            "prices": [
+              5,
+              15,
+              null
+            ]
+          },
+          {
+            "label": "Junior twilight or 9 holes",
+            "prices": [
+              5,
+              10,
+              null
+            ]
+          },
+          {
+            "label": "18 holes, senior (60+)",
+            "prices": [
+              24,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "9 holes, senior (60+)",
+            "prices": [
+              13,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior twilight",
+            "prices": [
+              16,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line (weekdays after 12 PM)",
+            "prices": [
+              18,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line, 9 holes or twilight",
+            "prices": [
+              12,
+              null,
+              null
+            ]
+          }
+        ],
+        "fees": [
+          "Electric cart: $18 per seat (18 holes), $13 (9 holes or twilight), $11 (super twilight); carts are shared, riding alone costs a second seat",
+          "Push cart: $8",
+          "L.A. City Golf Player Card: $25 a year, bought in person at any city course"
+        ],
+        "notes": [
+          "Weekend 18-hole rounds cost more before 9 AM (premium weekend rate).",
+          "Senior rates are for golfers 60 and over, and each golfer needs an L.A. City Golf Player Card.",
+          "Player Card holders book up to 9 days ahead and get twilight rates 1 hour early.",
+          "The city's page doesn't give an effective date or twilight start times."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "la-woodley-lakes",
+    "name": "Woodley Lakes Golf Course",
+    "state": "CA",
+    "match": [
+      "Woodley Lakes"
+    ],
+    "exclude": [],
+    "operator": "City of Los Angeles",
+    "ratesUrl": "https://golf.lacity.gov/rates/",
+    "teeTimesUrl": "https://golf.lacity.gov/request_tt/",
+    "membershipUrl": "https://golf.lacity.gov/golf_player_card_information/",
+    "membershipLabel": "Player Card",
+    "sourceUrl": "https://golf.lacity.gov/rates/",
+    "lastVerified": "2026-12-12",
+    "sheets": [
+      {
+        "title": "Green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Weekdays",
+          "Weekends & holidays",
+          "Weekends & holidays before 9 AM"
+        ],
+        "rows": [
+          {
+            "label": "18 holes",
+            "prices": [
+              36,
+              47,
+              52
+            ]
+          },
+          {
+            "label": "9 holes",
+            "prices": [
+              20,
+              25,
+              null
+            ]
+          },
+          {
+            "label": "Twilight",
+            "prices": [
+              24,
+              31,
+              null
+            ]
+          },
+          {
+            "label": "Super twilight",
+            "prices": [
+              16,
+              21,
+              null
+            ]
+          },
+          {
+            "label": "Junior",
+            "prices": [
+              5,
+              15,
+              null
+            ]
+          },
+          {
+            "label": "Junior twilight or 9 holes",
+            "prices": [
+              5,
+              10,
+              null
+            ]
+          },
+          {
+            "label": "18 holes, senior (60+)",
+            "prices": [
+              24,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "9 holes, senior (60+)",
+            "prices": [
+              13,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior twilight",
+            "prices": [
+              16,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line (weekdays after 12 PM)",
+            "prices": [
+              18,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line, 9 holes or twilight",
+            "prices": [
+              12,
+              null,
+              null
+            ]
+          }
+        ],
+        "fees": [
+          "Electric cart: $18 per seat (18 holes), $13 (9 holes or twilight), $11 (super twilight); carts are shared, riding alone costs a second seat",
+          "Push cart: $8",
+          "L.A. City Golf Player Card: $25 a year, bought in person at any city course"
+        ],
+        "notes": [
+          "Weekend 18-hole rounds cost more before 9 AM (premium weekend rate).",
+          "Senior rates are for golfers 60 and over, and each golfer needs an L.A. City Golf Player Card.",
+          "Player Card holders book up to 9 days ahead and get twilight rates 1 hour early.",
+          "The city's page doesn't give an effective date or twilight start times."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "la-harbor-park",
+    "name": "Harbor Park Golf Course (9 holes)",
+    "state": "CA",
+    "match": [
+      "Harbor Park Municipal Golf",
+      "Harbor Park Golf"
+    ],
+    "exclude": [],
+    "operator": "City of Los Angeles",
+    "ratesUrl": "https://golf.lacity.gov/rates/",
+    "teeTimesUrl": "https://golf.lacity.gov/request_tt/",
+    "membershipUrl": "https://golf.lacity.gov/golf_player_card_information/",
+    "membershipLabel": "Player Card",
+    "sourceUrl": "https://golf.lacity.gov/rates/",
+    "lastVerified": "2026-12-12",
+    "sheets": [
+      {
+        "title": "Green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Weekdays",
+          "Weekends & holidays",
+          "Weekends & holidays before 9 AM"
+        ],
+        "rows": [
+          {
+            "label": "9 holes",
+            "prices": [
+              20,
+              25,
+              28
+            ]
+          },
+          {
+            "label": "Twilight",
+            "prices": [
+              13,
+              17,
+              null
+            ]
+          },
+          {
+            "label": "Junior",
+            "prices": [
+              5,
+              10,
+              null
+            ]
+          },
+          {
+            "label": "9 holes, senior (60+)",
+            "prices": [
+              13,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line (weekdays after 12 PM)",
+            "prices": [
+              10,
+              null,
+              null
+            ]
+          }
+        ],
+        "fees": [
+          "Electric cart: $12 per seat (9 holes); carts are shared, riding alone costs a second seat",
+          "Push cart: $6",
+          "L.A. City Golf Player Card: $25 a year, bought in person at any city course"
+        ],
+        "notes": [
+          "Weekend rounds cost more before 9 AM (premium weekend rate).",
+          "Senior rates are for golfers 60 and over, and each golfer needs an L.A. City Golf Player Card.",
+          "Player Card holders book up to 9 days ahead.",
+          "The city's page doesn't give an effective date."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "la-roosevelt",
+    "name": "Roosevelt Golf Course (9-hole executive)",
+    "state": "CA",
+    "match": [
+      "Roosevelt Municipal Golf",
+      "Roosevelt Golf Course"
+    ],
+    "exclude": [],
+    "operator": "City of Los Angeles",
+    "ratesUrl": "https://golf.lacity.gov/rates/",
+    "teeTimesUrl": "https://golf.lacity.gov/request_tt/",
+    "membershipUrl": "https://golf.lacity.gov/golf_player_card_information/",
+    "membershipLabel": "Player Card",
+    "sourceUrl": "https://golf.lacity.gov/rates/",
+    "lastVerified": "2026-12-12",
+    "sheets": [
+      {
+        "title": "Green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Weekdays",
+          "Weekends & holidays",
+          "Weekends & holidays before 9 AM"
+        ],
+        "rows": [
+          {
+            "label": "9 holes",
+            "prices": [
+              19,
+              24,
+              27
+            ]
+          },
+          {
+            "label": "Twilight",
+            "prices": [
+              13,
+              16,
+              null
+            ]
+          },
+          {
+            "label": "Junior",
+            "prices": [
+              5,
+              10,
+              null
+            ]
+          },
+          {
+            "label": "9 holes, senior (60+)",
+            "prices": [
+              12,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line (weekdays after 12 PM)",
+            "prices": [
+              9.5,
+              null,
+              null
+            ]
+          }
+        ],
+        "fees": [
+          "Push cart: $6",
+          "L.A. City Golf Player Card: $25 a year, bought in person at any city course"
+        ],
+        "notes": [
+          "Weekend rounds cost more before 9 AM (premium weekend rate).",
+          "Senior rates are for golfers 60 and over, and each golfer needs an L.A. City Golf Player Card.",
+          "Player Card holders book up to 9 days ahead.",
+          "The city's page doesn't give an effective date."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "la-penmar",
+    "name": "Penmar Golf Course (9-hole executive)",
+    "state": "CA",
+    "match": [
+      "Penmar"
+    ],
+    "exclude": [],
+    "operator": "City of Los Angeles",
+    "ratesUrl": "https://golf.lacity.gov/rates/",
+    "teeTimesUrl": "https://golf.lacity.gov/request_tt/",
+    "membershipUrl": "https://golf.lacity.gov/golf_player_card_information/",
+    "membershipLabel": "Player Card",
+    "sourceUrl": "https://golf.lacity.gov/rates/",
+    "lastVerified": "2026-12-12",
+    "sheets": [
+      {
+        "title": "Green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Weekdays",
+          "Weekends & holidays",
+          "Weekends & holidays before 9 AM"
+        ],
+        "rows": [
+          {
+            "label": "9 holes",
+            "prices": [
+              19,
+              24,
+              27
+            ]
+          },
+          {
+            "label": "Twilight",
+            "prices": [
+              13,
+              16,
+              null
+            ]
+          },
+          {
+            "label": "Junior",
+            "prices": [
+              5,
+              10,
+              null
+            ]
+          },
+          {
+            "label": "9 holes, senior (60+)",
+            "prices": [
+              12,
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line (weekdays after 12 PM)",
+            "prices": [
+              9.5,
+              null,
+              null
+            ]
+          }
+        ],
+        "fees": [
+          "Push cart: $6",
+          "L.A. City Golf Player Card: $25 a year, bought in person at any city course"
+        ],
+        "notes": [
+          "Weekend rounds cost more before 9 AM (premium weekend rate).",
+          "Senior rates are for golfers 60 and over, and each golfer needs an L.A. City Golf Player Card.",
+          "Player Card holders book up to 9 days ahead.",
+          "The city's page doesn't give an effective date."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "la-rancho-park-par3",
+    "name": "Rancho Park 3-Par Course (9 holes)",
+    "state": "CA",
+    "match": [
+      "Rancho Park 3 Par",
+      "Rancho Park 3-Par",
+      "Rancho Park Par 3",
+      "Rancho Park Par-3"
+    ],
+    "exclude": [],
+    "operator": "City of Los Angeles",
+    "ratesUrl": "https://golf.lacity.gov/rates/",
+    "teeTimesUrl": "https://golf.lacity.gov/request_tt/",
+    "membershipUrl": "https://golf.lacity.gov/golf_player_card_information/",
+    "membershipLabel": "Player Card",
+    "sourceUrl": "https://golf.lacity.gov/rates/",
+    "lastVerified": "2026-12-12",
+    "sheets": [
+      {
+        "title": "Green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Weekdays",
+          "Weekends & holidays"
+        ],
+        "rows": [
+          {
+            "label": "9 holes",
+            "prices": [
+              12,
+              14
+            ]
+          },
+          {
+            "label": "Junior",
+            "prices": [
+              4,
+              5
+            ]
+          },
+          {
+            "label": "9 holes, senior (60+)",
+            "prices": [
+              9,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line (weekdays after 12 PM)",
+            "prices": [
+              6,
+              null
+            ]
+          }
+        ],
+        "fees": [
+          "Push cart: $4",
+          "L.A. City Golf Player Card: $25 a year, bought in person at any city course"
+        ],
+        "notes": [
+          "Senior rates are for golfers 60 and over, and each golfer needs an L.A. City Golf Player Card.",
+          "Player Card holders book up to 9 days ahead.",
+          "The city's page doesn't give an effective date."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "la-los-feliz",
+    "name": "Los Feliz 3-Par Course (9 holes)",
+    "state": "CA",
+    "match": [
+      "Los Feliz"
+    ],
+    "exclude": [],
+    "operator": "City of Los Angeles",
+    "ratesUrl": "https://golf.lacity.gov/rates/",
+    "teeTimesUrl": "https://golf.lacity.gov/request_tt/",
+    "membershipUrl": "https://golf.lacity.gov/golf_player_card_information/",
+    "membershipLabel": "Player Card",
+    "sourceUrl": "https://golf.lacity.gov/rates/",
+    "lastVerified": "2026-12-12",
+    "sheets": [
+      {
+        "title": "Green fees",
+        "effective": "",
+        "pdfUrl": null,
+        "columns": [
+          "Weekdays",
+          "Weekends & holidays"
+        ],
+        "rows": [
+          {
+            "label": "9 holes",
+            "prices": [
+              11,
+              13
+            ]
+          },
+          {
+            "label": "Junior",
+            "prices": [
+              4,
+              5
+            ]
+          },
+          {
+            "label": "9 holes, senior (60+)",
+            "prices": [
+              8,
+              null
+            ]
+          },
+          {
+            "label": "Senior Life Line (weekdays after 12 PM)",
+            "prices": [
+              5.5,
+              null
+            ]
+          }
+        ],
+        "fees": [
+          "Push cart: $4",
+          "L.A. City Golf Player Card: $25 a year, bought in person at any city course"
+        ],
+        "notes": [
+          "Senior rates are for golfers 60 and over, and each golfer needs an L.A. City Golf Player Card.",
+          "Player Card holders book up to 9 days ahead.",
+          "The city's page doesn't give an effective date."
+        ]
+      }
+    ]
+  },
+  {
     "id": "atl-chastain",
     "name": "Chastain Park Golf Course",
     "state": "GA",
