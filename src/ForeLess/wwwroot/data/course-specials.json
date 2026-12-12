@@ -121,5 +121,40 @@
     "ratesUrl": "https://www.baconparkgolf.com/rates-fees/",
     "sourceUrl": "https://www.baconparkgolf.com/rates-fees/",
     "lastVerified": "2026-12-08"
+  },
+  {
+    "id": "los-angeles-city-golf",
+    "operator": "City of Los Angeles",
+    "state": "CA",
+    "courseNames": [
+      "Rancho Park Golf Course",
+      "Rancho Park 3",
+      "Rancho Park Par",
+      "Wilson Golf Course",
+      "Harding Golf Course",
+      "Encino Municipal Golf",
+      "Encino Golf Course",
+      "Balboa Municipal Golf",
+      "Balboa Golf Course",
+      "Hansen Dam",
+      "Woodley Lakes",
+      "Harbor Park Municipal Golf",
+      "Harbor Park Golf",
+      "Roosevelt Municipal Golf",
+      "Roosevelt Golf Course",
+      "Penmar",
+      "Los Feliz"
+    ],
+    "specials": [
+      "Twilight and super twilight rates later in the day",
+      "Senior rates (60 and over) with an L.A. City Golf Player Card (annual fee)",
+      "Senior Life Line rates on weekday afternoons after 12 PM",
+      "Player Card holders book 9 days ahead and get twilight rates 1 hour early",
+      "Junior rates every day",
+      "10% off select merchandise for Player Card holders"
+    ],
+    "ratesUrl": "https://golf.lacity.gov/rates/",
+    "sourceUrl": "https://golf.lacity.gov/golf_player_card_information/",
+    "lastVerified": "2026-12-12"
   }
 ]
