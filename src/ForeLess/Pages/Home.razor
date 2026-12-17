@@ -12,7 +12,7 @@
 <section class="hero">
     <div class="hero-copy">
         <p class="eyebrow">Tee times for the frugal golfer</p>
-        <h1>Play more. Play <em>for</em> less.</h1>
+        <h1>Less green for <em>more greens.</em></h1>
         <p class="lede">
             Pick a state and ZIP code to find public courses near you, see green fees from official rate sheets,
             jump straight to each course's rates and tee time pages, and keep a scorecard of the best prices you find.
@@ -20,7 +20,7 @@
     </div>
 
     <form class="search-card" @onsubmit="SearchAsync" @onsubmit:preventDefault>
-        <h2 class="search-title"><Icon Name="flag" /> Find your tee box</h2>
+        <h2 class="search-title"><Icon Name="search" /> Find your tee box</h2>
 
         <div class="field">
             <label for="state">State</label>
@@ -53,7 +53,7 @@
         <p class="hint small">No ZIP code? We'll list public courses across the whole state.</p>
 
         <button type="submit" class="btn btn-primary btn-block" disabled="@busy">
-            <Icon Name="tee" />
+            <Icon Name="golf" />
             <span>@(busy ? "Lining up the putt…" : "Tee it up")</span>
         </button>
     </form>
@@ -231,9 +231,9 @@ else if (State.HasSearched)
                             </a>
                             <div class="link-row">
                                 <a class="btn btn-small btn-ghost" href="@LinkBuilder.TeeTimes(c, known)" target="_blank" rel="noopener"
-                                   aria-label="Book tee times at @c.Name (opens in a new tab)"><Icon Name="tee" />Tee times</a>
+                                   aria-label="Book tee times at @c.Name (opens in a new tab)"><Icon Name="calendar" />Tee times</a>
                                 <a class="btn btn-small btn-ghost" href="@LinkBuilder.CourseSpecials(c, known)" target="_blank" rel="noopener"
-                                   aria-label="Look for specials from @c.Name (opens in a new tab)"><Icon Name="tag" />Specials</a>
+                                   aria-label="Look for specials from @c.Name (opens in a new tab)"><Icon Name="price" />Specials</a>
                                 <a class="btn btn-small btn-ghost" href="@LinkBuilder.Membership(c, known)" target="_blank" rel="noopener"
                                    aria-label="@(known?.MembershipLabel ?? "Memberships") at @c.Name (opens in a new tab)"><Icon Name="card" />@(known?.MembershipLabel ?? "Memberships")</a>
                             </div>
@@ -267,12 +267,19 @@ else if (State.HasSearched)
 else
 {
     <section class="sheet how">
-        <h2>How to shoot under par on green fees</h2>
+        <div class="how-head">
+            <div>
+                <h2>How to shoot under par on green fees</h2>
+                <p class="lede">Spend less green on the tee sheet and more time on the greens.</p>
+            </div>
+            <img class="how-photo" src="images/feature.webp" width="1200" height="675" loading="lazy" decoding="async"
+                 alt="A golf ball resting on a green beside the flagstick, with the ocean behind." />
+        </div>
         <ol class="steps">
-            <li><strong>Find your courses.</strong> Search by state, or add a ZIP code to see what's closest.</li>
-            <li><strong>See the prices.</strong> Checked green fees show right on the card, and one tap opens the course's own rates, tee time or membership page.</li>
-            <li><strong>Keep score.</strong> Log the rates you find and Fore Less ranks them, lowest first.</li>
-            <li><strong>Check the Pro Shop.</strong> Course specials and money-saving tips are on <a href="specials">Pro Shop Specials</a>. Third-party sites are on <a href="booking-sites">Booking Sites</a>.</li>
+            <li><Icon Name="search" Class="step-icon" /><strong>Find your courses.</strong> Search by state, or add a ZIP code to see what's closest.</li>
+            <li><Icon Name="price" Class="step-icon" /><strong>See the prices.</strong> Checked green fees show right on the card, and one tap opens the course's own rates, tee time or membership page.</li>
+            <li><Icon Name="compare" Class="step-icon" /><strong>Keep score.</strong> Log the rates you find and Fore Less ranks them, lowest first.</li>
+            <li><Icon Name="calendar" Class="step-icon" /><strong>Check the Pro Shop.</strong> Course specials and money-saving tips are on <a href="specials">Pro Shop Specials</a>. Third-party sites are on <a href="booking-sites">Booking Sites</a>.</li>
         </ol>
     </section>
 }
