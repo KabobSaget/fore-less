@@ -1,9 +1,14 @@
 /* =========================================================
    Fore Less: on-the-course theme
-   Sky and rolling fairway up top, mowed fairway stripes below,
-   white "scorecard paper" sheets for content.
+   Course photo up top, a soft fairway photo behind the page,
+   white "scorecard paper" sheets for content, navy clubhouse bars
+   that match the app icon.
    ========================================================= */
 :root {
+  --navy: #18212a;         /* app icon and logo background */
+  --navy-2: #222d38;
+  --brand: #65a34b;        /* logo green */
+  --brand-light: #8cc56f;
   --ink: #0e3b2c;          /* clubhouse green */
   --ink-2: #155540;
   --fairway: #2f7a48;
@@ -44,9 +49,10 @@ body {
   font: 16px/1.55 var(--body);
   color: var(--text);
   -webkit-tap-highlight-color: transparent;
-  /* Fairway mowing stripes */
+  /* Fairway photo under a green tint so text on the sheets stays easy to read */
   background:
-    repeating-linear-gradient(115deg, var(--fairway) 0 90px, var(--fairway-2) 90px 180px),
+    linear-gradient(rgba(20, 62, 40, .78), rgba(14, 46, 32, .86)),
+    url("../images/background.webp") center / cover no-repeat,
     var(--fairway);
 }
 
@@ -75,11 +81,10 @@ h1:focus, h1:focus-visible { outline: none; }
 /* ---------- Top bar (clubhouse) ---------- */
 .topbar {
   position: relative; z-index: 5;
-  background: linear-gradient(180deg, #0b3125, var(--ink));
+  background: linear-gradient(180deg, var(--navy-2), var(--navy));
   color: var(--chalk);
   padding-top: var(--safe-top);
-  border-bottom: 3px solid var(--sand);
-  box-shadow: 0 2px 0 var(--fairway);
+  border-bottom: 3px solid var(--brand);
 }
 .topbar-inner {
   max-width: 1200px; margin: 0 auto;
@@ -87,9 +92,8 @@ h1:focus, h1:focus-visible { outline: none; }
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
 }
 .brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--chalk); text-decoration: none; min-height: var(--tap); }
-.brand-mark { width: 42px; height: 42px; flex: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
-.brand-text { white-space: nowrap; font-family: var(--display); font-size: 1.7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1; }
-.brand-accent { color: #7fd497; }
+.brand-mark { width: 40px; height: 40px; flex: none; color: var(--brand); }
+.brand-text { white-space: nowrap; font-family: var(--body); font-size: 1.55rem; font-weight: 700; letter-spacing: .01em; line-height: 1; color: #fff; }
 
 .nav { display: flex; gap: .3rem; }
 .nav-link {
@@ -106,10 +110,16 @@ h1:focus, h1:focus-visible { outline: none; }
 .course { position: relative; flex: 1; isolation: isolate; }
 .scene {
   position: absolute; inset: 0 0 auto 0; z-index: -1;
+  display: block;
   height: clamp(440px, 40vw, 560px);
   overflow: hidden; pointer-events: none;
 }
-.scene svg { display: block; width: 100%; height: 100%; }
+.scene img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+.scene::after {
+  /* fade the photo into the page background */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(14, 46, 32, 0) 55%, rgba(14, 46, 32, .9) 100%);
+}
 
 .page {
   width: 100%; max-width: 1200px; margin: 0 auto;
@@ -126,6 +136,13 @@ h1:focus, h1:focus-visible { outline: none; }
 .small { font-size: .86rem; }
 
 .page-head { margin-bottom: 1.5rem; max-width: 760px; }
+/* Light panel behind headings that sit on the photo */
+.hero-copy, .page-head {
+  background: rgba(251, 248, 239, .88);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  border-radius: var(--radius); padding: 1.1rem 1.25rem .6rem;
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .6);
+}
 .page-head h1, .hero h1 { text-shadow: 0 1px 0 rgba(255, 255, 255, .6); }
 
 /* Scorecard-paper sheet for content that sits on the fairway */
@@ -150,7 +167,7 @@ h1:focus, h1:focus-visible { outline: none; }
   gap: 2rem; align-items: start;
   margin: .5rem 0 2.25rem;
 }
-.hero-copy { padding-top: 1.75rem; }
+.hero-copy { margin-top: 1.25rem; }
 .hero h1 em { font-style: normal; color: var(--flag); }
 
 .search-card {
@@ -409,10 +426,11 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
   background: var(--ink); color: var(--chalk); padding: .5rem .9rem .5rem .75rem;
   clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
 }
-.steps li::after {
-  content: ""; position: absolute; top: .55rem; right: .8rem;
-  width: 14px; height: 10px; background: var(--flag); clip-path: polygon(0 0, 100% 50%, 0 100%);
-}
+.steps .step-icon { position: absolute; top: .45rem; right: .7rem; width: 1.45rem; height: 1.45rem; color: var(--fairway); }
+
+.how-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 360px); gap: 1.25rem; align-items: center; margin-bottom: 1.25rem; }
+.how-head .lede { margin-bottom: 0; }
+.how-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
 
 /* ---------- Deals ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.25rem; }
@@ -467,7 +485,7 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
 .notes-grid > .panel:first-child { grid-column: 1 / -1; }
 
 /* ---------- Footer ---------- */
-.footer { background: #0b3125; color: #cfe0d6; border-top: 3px solid var(--sand); font-size: .86rem; }
+.footer { background: var(--navy); color: #d3dbe2; border-top: 3px solid var(--brand); font-size: .86rem; }
 .footer-inner { max-width: 1200px; margin: 0 auto; padding: 1.25rem max(1.25rem, var(--safe-right)) calc(1.25rem + var(--safe-bottom)) max(1.25rem, var(--safe-left)); }
 .footer a { color: #fff; }
 .footer p:last-child { margin-bottom: 0; }
@@ -475,7 +493,7 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
 /* ---------- Boot + error UI ---------- */
 .boot {
   flex: 1; display: grid; place-content: center; justify-items: center; gap: .75rem; min-height: 100vh; min-height: 100dvh;
-  background: radial-gradient(circle at 50% 40%, #155540, #0b3125 70%); color: var(--chalk);
+  background: radial-gradient(circle at 50% 40%, var(--navy-2), var(--navy) 70%); color: var(--chalk);
   font-family: var(--display); letter-spacing: .08em; text-transform: uppercase;
 }
 .boot-mark { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
@@ -569,7 +587,8 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; gap: 1.25rem; }
-  .hero-copy { padding-top: .5rem; }
+  .hero-copy { margin-top: .5rem; }
+  .how-head { grid-template-columns: 1fr; }
   .search-card { max-width: 560px; }
 }
 
@@ -583,9 +602,9 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
   .nav {
     position: fixed; z-index: 40; left: 0; right: 0; bottom: 0;
     display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
-    background: rgba(11, 49, 37, .97);
+    background: rgba(24, 33, 42, .97);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    border-top: 2px solid var(--sand);
+    border-top: 2px solid var(--brand);
     padding: .3rem max(.25rem, var(--safe-left)) calc(.3rem + var(--safe-bottom)) max(.25rem, var(--safe-right));
   }
   .nav-link {
@@ -601,11 +620,7 @@ select:disabled { background-color: #f1eee5; color: var(--muted); }
   #blazor-error-ui { bottom: calc(62px + var(--safe-bottom)); }
 
   .scene { height: 520px; }
-  .hero-copy, .page-head {
-    background: rgba(251, 248, 239, .82);
-    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-    border-radius: var(--radius); padding: 1rem 1rem .5rem;
-  }
+  .hero-copy, .page-head { padding: 1rem 1rem .5rem; }
   .hero h1 { font-size: 2.05rem; }
   .hero-copy { padding-bottom: 1rem; }
   .lede { font-size: 1rem; }

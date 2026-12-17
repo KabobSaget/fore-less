@@ -1,4 +1,5 @@
-@* Small line icons used across the app. Decorative only, so they are hidden from screen readers. *@
+@* Small line icons used across the app. Decorative only, so they are hidden from screen readers.
+   search, price, pin, compare, calendar and golf come from the Fore Less brand icon set (stroke 1.7). *@
 <svg class="icon @Class" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     @switch (Name)
@@ -8,8 +9,9 @@
             <path d="M5 4h12l-2.5 4L17 12H5" />
             break;
         case "tag":
-            <path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" />
-            <circle cx="7.5" cy="7.5" r="1.5" />
+        case "price":
+            <path d="M3 4h9l9 9-8 8-10-10z" stroke-width="1.7" />
+            <circle cx="7" cy="8" r="1" stroke-width="1.7" />
             break;
         case "card":
             <rect x="4" y="3" width="16" height="18" rx="2" />
@@ -26,16 +28,31 @@
             <path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z" />
             break;
         case "pin":
-            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
-            <circle cx="12" cy="9.5" r="2.5" />
+            <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z" stroke-width="1.7" />
+            <circle cx="12" cy="10" r="2" stroke-width="1.7" />
+            break;
+        case "search":
+            <circle cx="10" cy="10" r="6" stroke-width="1.7" />
+            <path d="m15 15 5 5" stroke-width="1.7" />
+            break;
+        case "compare":
+            <path d="M5 4v16m7-12v12m7-16v16" stroke-width="1.7" />
+            break;
+        case "calendar":
+            <rect x="4" y="5" width="16" height="15" rx="2" stroke-width="1.7" />
+            <path d="M8 3v4m8-4v4M4 10h16" stroke-width="1.7" />
+            break;
+        case "golf":
+            <circle cx="12" cy="7" r="4" stroke-width="1.7" />
+            <path d="M7 13h10l-5 4v4" stroke-width="1.7" />
             break;
         case "pencil":
             <path d="M4 20h4L19 9l-4-4L4 16v4z" />
             <path d="M13.5 6.5l4 4" />
             break;
         case "tee":
-            <circle cx="12" cy="7.5" r="4.5" />
-            <path d="M8.5 13.5h7l-2 2.2V21h-3v-5.3z" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="7" r="4" />
+            <path d="M7 13h10l-5 4v4" />
             break;
         case "download":
             <path d="M12 4v11" />

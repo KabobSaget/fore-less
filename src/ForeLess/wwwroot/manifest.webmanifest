@@ -1,13 +1,13 @@
 {
   "name": "Fore Less: Cheaper Tee Times",
   "short_name": "Fore Less",
-  "description": "Find public golf courses by state and ZIP code, get rates and specials from each course's website, and track the best prices.",
+  "description": "Less green for more greens. Find public golf courses by state and ZIP code, see green fees from official rate sheets, and track the best prices.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0e3b2c",
-  "theme_color": "#0e3b2c",
+  "background_color": "#18212a",
+  "theme_color": "#18212a",
   "categories": [ "sports", "lifestyle", "travel" ],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

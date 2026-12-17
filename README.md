@@ -1,6 +1,9 @@
-# ⛳ Fore Less
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
+  <img alt="Fore Less" src="docs/brand/logo-light.svg" width="380">
+</picture>
 
-**Play more. Play *for* less.** Fore Less helps everyday golfers find public courses by state and ZIP code, go straight to each course's own website for exact rates and specials, and keep a scorecard of the cheapest rates they find.
+**Less green for more greens.** Fore Less helps everyday golfers find public courses by state and ZIP code, see green fees copied from official rate sheets, jump straight to each course's rates and tee time pages, and keep a scorecard of the cheapest rates they find.
 
 Built with **C# and HTML** (Blazor WebAssembly on .NET 10) and hosted free on **GitHub Pages** at https://foreless.pixelpeaktools.com. It works in desktop browsers and on iPad, Android tablets, iPhone and Android phones, and can be added to a home screen like an app.
 
@@ -110,12 +113,22 @@ src/ForeLess/
   Services/CourseService.cs  Course search (OpenStreetMap / Overpass)
   Services/AppServices.cs    Data files, scorecard storage, live rates, links
   Pages/                     Clubhouse (Home), Specials, Booking Sites, Scorecard, Caddie Notes, Not Found
-  Layout/                    Header, course scene, logo and icons
+  Layout/                    Header, course photo, logo mark and icons
   wwwroot/                   index.html, CSS, JS helper, app icons, manifest, data files, appsettings.json
+  wwwroot/images/            Course photos (hero, hero-mobile, background, feature) and the social preview
+docs/brand/                  Logo (light and dark), mark, GitHub social preview image
 .github/workflows/deploy.yml Build check on pull requests; build and deploy on main
 .github/dependabot.yml       Weekly NuGet, .NET SDK and GitHub Actions updates (stays on .NET 10)
 global.json                  .NET SDK version (10.0.x)
 ```
+
+## Brand
+
+- **Name and tagline:** Fore Less · "Less green for more greens."
+- **Mark:** a golf ball on a tee, logo green `#65a34b` on navy `#18212a` (the app icon). Files: [`docs/brand/`](docs/brand/).
+- **Icons:** `search`, `price`, `pin`, `compare`, `calendar` and `golf` in `Layout/Icon.razor` come from the Fore Less icon set (24 × 24, 1.7 stroke).
+- **Photos:** `wwwroot/images/` (hero 1600 × 900, mobile hero 720 × 720, background 960 × 540, feature 1200 × 675, social preview 1200 × 630).
+- **GitHub social preview:** upload `docs/brand/github-social-preview.jpg` (1280 × 640) on GitHub under **Settings → General → Social preview → Edit → Upload an image**.
 
 ## Community
 

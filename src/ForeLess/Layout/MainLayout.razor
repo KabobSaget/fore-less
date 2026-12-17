@@ -6,11 +6,11 @@
     <div class="topbar-inner">
         <a class="brand" href="" aria-label="Fore Less home">
             <BrandMark />
-            <span class="brand-text">Fore <span class="brand-accent">Less</span></span>
+            <span class="brand-text">Fore Less</span>
         </a>
         <nav class="nav" aria-label="Main">
             <NavLink class="nav-link" href="" Match="NavLinkMatch.All"><Icon Name="flag" /><span>Clubhouse</span></NavLink>
-            <NavLink class="nav-link" href="specials"><Icon Name="tag" /><span><span class="nav-long">Pro Shop </span>Specials</span></NavLink>
+            <NavLink class="nav-link" href="specials"><Icon Name="price" /><span><span class="nav-long">Pro Shop </span>Specials</span></NavLink>
             <NavLink class="nav-link" href="booking-sites"><Icon Name="globe" /><span>Booking<span class="nav-long"> Sites</span></span></NavLink>
             <NavLink class="nav-link" href="scorecard"><Icon Name="card" /><span><span class="nav-long">My </span>Scorecard</span></NavLink>
             <NavLink class="nav-link" href="caddie-notes"><Icon Name="info" /><span><span class="nav-long">Caddie </span>Notes</span></NavLink>
@@ -19,7 +19,11 @@
 </header>
 
 <div class="course">
-    <CourseScene />
+    @* Course photo behind the top of every page. Decorative, so it has no alt text. *@
+    <picture class="scene" aria-hidden="true">
+        <source media="(max-width: 640px)" srcset="images/hero-mobile.webp" width="720" height="720" />
+        <img src="images/hero.webp" width="1600" height="900" alt="" decoding="async" fetchpriority="high" />
+    </picture>
     <main id="main" class="page">
         @Body
     </main>
@@ -34,11 +38,13 @@
         </p>
         <p>
             Fore Less is an independent project and is not affiliated with any golf course or with GolfNow, TeeOff, GolfPass,
-            Supreme Golf, Chronogolf (Lightspeed) or Golf18 Network. Exact prices are on each course's own website.
+            Supreme Golf, Chronogolf (Lightspeed) or Golf18 Network. Prices shown here are copied from each course's own
+            rates page; always confirm when you book.
         </p>
         <p>
             <a href="https://github.com/KabobSaget/fore-less" target="_blank" rel="noopener">Source on GitHub</a> ·
             <a href="https://github.com/KabobSaget/fore-less/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of Conduct</a> ·
+            <a href="https://github.com/KabobSaget/fore-less/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What's new</a> ·
             <a href="https://github.com/KabobSaget/fore-less/issues" target="_blank" rel="noopener">Report a bad lie (bug)</a> ·
             A <a href="https://pixelpeaktools.com/" target="_blank" rel="noopener"><b>Pixel Peak Tools</b></a> project
         </p>
